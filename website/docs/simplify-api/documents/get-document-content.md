@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Content
 
 Returns one version of the content of a document visible to the authenticated caller as a file. Set `type` to `Original` (default), `Xml`, `EdiAck`, `Parent` or `Response`. Returns 404 if the requested version does not exist.

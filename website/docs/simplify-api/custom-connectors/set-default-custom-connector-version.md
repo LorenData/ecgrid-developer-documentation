@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Set Default Custom Connector Version
 
 Makes one version the default of a custom connector owned by the authenticated caller. If flow steps use actions the new default no longer offers, it is not applied unless `force` is `true`; the response then lists the affected steps. A disabled version cannot be the default.

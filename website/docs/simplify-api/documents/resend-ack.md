@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Resend an Acknowledgement
 
 Sends the stored EDI acknowledgement of a received document to its sender again over the flow's connection, and records the new send time. Returns 400 if the document is not an eligible trigger document or acknowledgements are not enabled for it.

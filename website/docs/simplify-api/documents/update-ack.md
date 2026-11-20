@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update an Acknowledgement Status
 
 Sets the acknowledgement status of an EDI document sent by the authenticated caller's account, and updates its integration status to match. Returns 404 if the document has no EDI details, and 400 if the document failed.

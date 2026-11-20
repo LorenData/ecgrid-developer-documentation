@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update Map Standalone Setting
 
 Sets whether a map can be called on its own through the transform API. Only the Host and system partners can change it, and others get 403; a system partner can change only its own copy.

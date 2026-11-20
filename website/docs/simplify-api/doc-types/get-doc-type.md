@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Document Type
 
 Returns one document type, including its format, delimiters, partner XPath, and whether it is owned by the authenticated caller's account. Returns 404 if the document type does not exist.

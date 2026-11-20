@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Test Parsing a File with a Document Type
 
 Parses a sample file using the structure of a document type and returns the parsed result. Pass `useDetector` to first check that the file is detected as this document type, optionally with a custom `regexDetector` or `pathDetector`. Nothing is saved; failures are reported in the response body.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update an Email Template
 
 Updates the subject and content of a certification program email template owned by the authenticated caller's account. Pass `createdBy` to update a template owned by a user the caller manages. The template is matched by both id and type, and the template type cannot be changed.

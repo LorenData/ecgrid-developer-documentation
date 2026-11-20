@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Restore a Map from a Backup
 
 Restores a map owned by the authenticated caller from one of its saved snapshots. Set `isRevertMap` to restore the links and `isRevertSourceRule` or `isRevertDestRule` to restore the source or destination rules; only items that still match the current structures are restored. The map must be compiled again afterwards.

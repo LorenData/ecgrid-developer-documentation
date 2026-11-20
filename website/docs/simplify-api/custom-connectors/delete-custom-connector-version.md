@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Custom Connector Version
 
 Deletes one version of a custom connector owned by the authenticated caller, and the actions only that version offers. Fails for the default version or a version used by connections. If flow steps use its actions, nothing is deleted and the response lists those steps.

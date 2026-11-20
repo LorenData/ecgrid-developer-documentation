@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Group Permissions
 
 Returns all permission names assigned to a group owned by the authenticated caller's account, in a single response. The list is empty if the group does not exist or is not owned by the caller's account.

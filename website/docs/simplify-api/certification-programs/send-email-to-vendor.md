@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Send an Email to Vendors
 
 Sends an email with the given subject and body to the listed vendor addresses, with optional CC recipients.

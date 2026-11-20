@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Completed Documents Report
 
 Returns, for each day of the selected period, the number of documents of completed flow runs visible to the authenticated caller, split into inbound and outbound documents. Optionally narrow by `partnerId` or `integrationId`.

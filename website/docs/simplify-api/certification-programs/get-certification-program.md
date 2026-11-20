@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Certification Program
 
 Returns one certification program visible to the authenticated caller, with its flows. Returns 404 if it is not found.

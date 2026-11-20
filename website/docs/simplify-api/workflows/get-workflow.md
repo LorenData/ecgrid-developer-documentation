@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Transformation Result
 
 Returns the status of a transformation the authenticated caller submitted. For a whole job it lists the produced documents with their errors; for a single produced document it returns its errors and, when completed, the result content. Pass `includeContent=true` to include each produced document's content in a job response. Returns 403 if the transformation does not exist or was submitted by another account.

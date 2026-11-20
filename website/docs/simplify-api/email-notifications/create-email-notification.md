@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create an Email Notification
 
 Creates an email notification owned by the authenticated caller and returns it. The notification is for flow errors or connection errors and sends to the listed email addresses. The name must be unique among the caller's notifications of the same type.

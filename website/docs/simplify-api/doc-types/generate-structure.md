@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Generate a Structure from a Sample File
 
 Reads a sample XML, JSON, CSV or Epicor file and returns the structure tree of its fields. Pass `normalizeFieldNames` to normalize the field names. Nothing is saved.

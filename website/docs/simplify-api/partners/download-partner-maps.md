@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Partner Maps
 
 Returns the maps of trading partners visible to the authenticated caller as a CSV file. Callers other than the host see only maps of partners shared across all accounts and of partners in their own organization.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Custom Process
 
 Creates a custom process from a source file for a document type and returns it. Non-host callers must also send a test file; the process then waits for approval and the developers are notified by email. Returns 400 if the same class name already exists for the document type.

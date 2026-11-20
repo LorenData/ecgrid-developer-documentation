@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create Access Token
 
 Exchanges a client id and client secret for a short-lived access token using the `client_credentials` grant. Send the values as form fields (`application/x-www-form-urlencoded`). Failures return an error object with `error` and `error_description`.

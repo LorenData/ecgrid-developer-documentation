@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update an Email Notification
 
 Replaces the name, type, recipients, enabled state and configuration of an email notification. The name must stay unique among the authenticated caller's notifications of the same type.

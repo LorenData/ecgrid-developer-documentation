@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle User Ban
 
 Bans a user the authenticated caller manages, or unbans the user if already banned. A banned user can no longer obtain access tokens or sign in.

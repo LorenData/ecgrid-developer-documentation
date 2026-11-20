@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Integrations
 
 Returns all enabled integrations with their actions in a single response, except the built-in system integration. Custom connectors are included only when visible to the authenticated caller.

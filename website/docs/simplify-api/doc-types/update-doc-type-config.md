@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update Document Type Settings
 
 Replaces the file settings of a document type that were created by the authenticated caller's account with the values supplied. Identifies the settings by the `id` in the body.

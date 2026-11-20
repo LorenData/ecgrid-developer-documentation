@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Personal Access Token
 
 Creates a personal access token for the authenticated caller, with full access or limited to selected permissions the caller holds. The token value is returned only in this response. The name must be unique among the caller's non-revoked tokens.

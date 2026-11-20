@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle Flows in Bulk
 
 Switches the enabled state or the internal testing mode of several flows of the authenticated caller's account to the opposite of their current value, and returns the new state of each flow. Flows with fewer than two steps and flows not found are skipped. The `actionType` in the path must match the body.

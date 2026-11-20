@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Personal Access Token
 
 Returns the details of a personal access token owned by the authenticated caller, including its status and scopes. The token value is never returned. Returns 404 if the token is not the caller's.

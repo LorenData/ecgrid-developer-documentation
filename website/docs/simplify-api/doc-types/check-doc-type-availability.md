@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Check Document Type Availability
 
 Checks whether a document type name and alias are unused in the authenticated caller's account and returns a flag for each. Nothing is created. Available to hosts and resellers only.

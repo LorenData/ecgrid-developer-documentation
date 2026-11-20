@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Flow Step
 
 Updates the configuration, condition, action, connection or document type of a step. When the action or document type changes, the step and its system steps are replaced. If the flow is enabled and the action or connection changes, the new webhook is registered and the old one removed.

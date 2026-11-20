@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Compile a Custom Process
 
 Compiles the source file of a custom process owned by the authenticated caller's account, runs it once on the file sent in the body, and saves the compiled result. Returns 400 if the code does not compile or the test run produces an empty result.

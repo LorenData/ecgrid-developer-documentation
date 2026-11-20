@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download a Custom Connector SDK File
 
 Downloads one file of the custom connector SDK package, identified by `fileName`. Returns 404 if the file does not exist.

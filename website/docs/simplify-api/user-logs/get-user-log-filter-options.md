@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get User Log Filter Options
 
 Returns the users, routes and actions that can be used to filter the user activity log for the authenticated caller. The users listed are limited to those the caller can see in the log.

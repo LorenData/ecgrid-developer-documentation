@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update User
 
 Updates the profile, email and groups of a user the authenticated caller manages. Billing and contact details are replaced only when the caller is a host. A request without `logo` removes the current logo, and `assignedGroupIds` replaces all groups. Returns 403 when disabling two-factor authentication that policy requires.

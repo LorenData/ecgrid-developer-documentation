@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Map by Document Types
 
 Returns the map that applies to the authenticated caller for a source and destination document type, optionally for a trading partner, with its two most recent backups. Returns 404 if no such map exists.

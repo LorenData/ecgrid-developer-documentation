@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Users with Filtering and Pagination
 
 Returns a paginated list of the users the authenticated caller manages, excluding the caller. Hosts see top-level non-customer accounts, resellers see their own users and customers, and customers see their sub-users. Supports filtering and sorting by the fields of the result.

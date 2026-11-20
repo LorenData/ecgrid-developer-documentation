@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update Cloned Map Links
 
 Updates a cloned link tree in a map owned by the authenticated caller: adds listed links that are missing, removes links that are no longer listed, and marks the map for recompilation. Returns the updated tree.

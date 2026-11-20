@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Connection Authorization URL
 
 Returns the URL where the user signs in to the external service to authorize a connection. Pass `id` when re-authorizing an existing connection. Returns 400 if another connection of the authenticated caller's account already has the given `name`. For custom connectors, `customConnectorVersionId` selects the version.

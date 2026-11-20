@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Flow Not Matched Report
 
 Returns, as a CSV file, the documents visible to the authenticated caller that were rejected because no flow matched them in the selected period. Pass `period` (with `from` and `to` for a date range). Pass `userId` to report on behalf of another user the caller may act for.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Flow Step
 
 Returns one step of a flow with its configuration, condition and connection. Returns 404 if the flow or step is not found.

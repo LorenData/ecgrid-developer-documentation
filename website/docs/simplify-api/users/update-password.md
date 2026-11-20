@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Set User Password
 
 Sets a new password for a user the authenticated caller manages and requires the user to choose a new one at the next sign-in. Returns 400 if the target is the caller's own account; use the change-password endpoint for that.

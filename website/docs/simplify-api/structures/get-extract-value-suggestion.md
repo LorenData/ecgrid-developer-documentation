@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Extracted Value Suggestions
 
 Returns up to five suggested fields of a document type's structure to extract as values, each with suggested friendly names, most commonly used names first. Returns an empty list when the structure already has extracted values.

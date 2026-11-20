@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Notification Detail
 
 Returns the banner message and full body of a notification, and marks it as viewed by the authenticated caller. Returns 404 if the notification does not exist or has no detail content.

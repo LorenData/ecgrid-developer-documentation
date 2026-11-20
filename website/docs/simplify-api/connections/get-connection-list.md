@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Connections
 
 Returns all connections owned by the authenticated caller's account in a single response; for a reseller, all connections of its customers. Pass `integrationId` to list only one integration. Each entry names the trigger actions used by enabled flows.

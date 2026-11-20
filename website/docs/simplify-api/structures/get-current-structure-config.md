@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Structure Settings
 
 Returns the structure settings visible to the authenticated caller for several document types, keyed by document type id. Pass `docTypeIds` as a comma-separated list to choose the document types; without it, the document types used by the caller's active flows are used.

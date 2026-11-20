@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Personal Access Tokens with Filtering and Pagination
 
 Returns a paginated list of the personal access tokens owned by the authenticated caller. Revoked tokens are not listed, and tokens expired for more than 30 days drop off the list. Supports filtering and sorting by the fields of the result.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Upload a Custom Connector Version
 
 Uploads a new version of a custom connector owned by the authenticated caller, checks and builds it, and adds it without changing the default version. The version number must be new. A rejected package is recorded in the upload history. Returns any declared hosts that were not approved.

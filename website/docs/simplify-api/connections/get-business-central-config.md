@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Business Central Connection Setup Data
 
 Exchanges the Microsoft authorization `code` for access and refresh tokens and returns them with the companies available in the given `tenant`. Use it while setting up a Business Central connection; nothing is saved. Returns an empty result if `code` or `tenant` is blank.

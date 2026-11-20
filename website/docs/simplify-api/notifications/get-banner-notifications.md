@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Banner Notifications
 
 Returns all banner notifications that are currently active and apply to the authenticated caller, in a single response. Pass `unreadOnly=true` to return only banners the caller has not viewed. Returns an empty list for host and partner users.

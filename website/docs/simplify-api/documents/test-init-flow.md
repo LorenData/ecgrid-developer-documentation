@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Trigger a Flow with a Test Document
 
 Uploads a file as a test document for the authenticated caller's account and starts the flow triggered by the given connection and receive action. Returns the external ID, generated when not supplied. Processing runs in the background.

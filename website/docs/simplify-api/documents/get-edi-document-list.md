@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List EDI Documents Sent to a VAN
 
 Returns all completed EDI documents that flows of the authenticated caller's account sent to a VAN, with their acknowledgement status, oldest first. By default only unacknowledged documents are returned; pass `acknowledged=true` for acknowledged ones. Pass `dateRange` to limit results to the last given number of hours.

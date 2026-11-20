@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone a Structure
 
 Copies a structure into the account of the authenticated caller for the same document type, replacing the caller's existing structure for that document type if there is one.

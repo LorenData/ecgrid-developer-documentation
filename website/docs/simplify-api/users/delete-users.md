@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete User
 
 Deletes a user the authenticated caller manages, together with the user's sub-users. Deleting a top-level reseller account deletes its whole tenant. The users' related flows are disabled.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Rule
 
 Updates the type, value, required flag and business note of a rule owned by the authenticated caller's account. The id in the path must match the id in the body. Returns 404 if the rule belongs to another account.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Regenerate a Custom Connector Webhook Secret
 
 Creates a new webhook secret for a custom connector connection owned by the authenticated caller's account and returns the new webhook URLs. The old URLs stop working immediately, so update them in the external service. Returns 400 for other integrations.

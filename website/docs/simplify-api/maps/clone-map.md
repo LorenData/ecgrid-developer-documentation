@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone a Map
 
 Copies a map with its links and rules for the authenticated caller, optionally for a trading partner. A Host cloning for a partner creates a copy owned by that partner, which keeps the standalone setting. Returns 400 if that copy already exists and 404 if the map is not one the caller may copy.

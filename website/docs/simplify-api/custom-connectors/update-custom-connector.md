@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Custom Connector
 
 Updates the name, description and logo of a custom connector owned by the authenticated caller, and the integration entry that represents it. Pass `isResetLogo` to remove the logo. Returns the new logo path. Returns 404 if the connector is not owned by the caller.

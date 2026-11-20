@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete Integration Keys of a Partner Link
 
 Deletes all integration keys of one document type (`docTypeId`) from a partner link owned by the authenticated caller's account. Returns 404 if the link has no keys for that document type.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create an EDI Configuration
 
 Creates an EDI configuration for the authenticated caller's account with its separators and partner identifiers, and returns it. Set `docTypeId` for one EDI document type, or omit it to create the account's default configuration.

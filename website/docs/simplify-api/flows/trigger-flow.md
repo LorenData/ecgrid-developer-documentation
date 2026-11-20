@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Trigger a Flow
 
 Starts the pull trigger of an active flow immediately instead of waiting for its schedule. The run is queued in the background. Returns 400 if the trigger job is not idle or the flow's trigger is already running.

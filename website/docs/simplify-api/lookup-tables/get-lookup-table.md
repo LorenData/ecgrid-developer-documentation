@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Lookup Table
 
 Returns one lookup table visible to the authenticated caller, including global tables and tables shared by the caller's reseller. Returns 404 if the table is not visible to the caller.

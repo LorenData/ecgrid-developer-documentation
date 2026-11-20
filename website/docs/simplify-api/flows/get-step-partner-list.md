@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Step Partners
 
 Returns the partners with the given ids, each with the integration keys the authenticated caller's account has set up for them for the given document type, in a single response.

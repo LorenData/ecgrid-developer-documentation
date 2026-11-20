@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download a Custom Process File
 
 Returns the content of the source file, test file or compiled file of a custom process as text, chosen by `fileType`. Returns 404 if the process or file is not found.

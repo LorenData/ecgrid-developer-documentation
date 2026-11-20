@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Flow Run Grid Settings
 
 Returns the saved column and layout settings of the flow runs grid for the authenticated caller, as a JSON string. The string is empty when nothing has been saved.

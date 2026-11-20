@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download a Windows Service Installer
 
 Returns a zip with the Windows service installer for a Windows service or SAP connection visible to the authenticated caller, and a `config.json` that signs the installed service in as the caller. Returns 404 if the connection is not found or is not a Windows service or SAP connection.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Lookup Value
 
 Deletes a value from a lookup table owned by the authenticated caller's account. If the value was the table's default, the default is cleared.

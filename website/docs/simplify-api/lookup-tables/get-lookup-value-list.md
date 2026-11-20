@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Lookup Values with Field Filtering and Pagination
 
 Returns a paginated list of values of a lookup table visible to the authenticated caller. Supports filtering and sorting by the fields of the result; a filter on `value` matches the value only, not the name.

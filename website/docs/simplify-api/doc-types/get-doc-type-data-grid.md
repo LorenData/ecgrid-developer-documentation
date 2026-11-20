@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Types with Filtering and Pagination
 
 Returns a paginated list of document types visible to the authenticated caller. Supports filtering and sorting by the fields of the result. Customers see only the document types used by their active flows.

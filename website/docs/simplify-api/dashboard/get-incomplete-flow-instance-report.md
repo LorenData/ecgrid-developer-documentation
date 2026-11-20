@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Incomplete Flow Runs Report
 
 Returns counts for the selected period of pending flow runs, documents still waiting for an acknowledgement, and failed documents on the inbound and outbound side, visible to the authenticated caller.

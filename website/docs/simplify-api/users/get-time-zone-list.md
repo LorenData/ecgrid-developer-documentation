@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Time Zones
 
 Returns all time zones available for scheduling in a single response. Pass `clientTzId` to mark the entry that matches the caller's time zone as the default.

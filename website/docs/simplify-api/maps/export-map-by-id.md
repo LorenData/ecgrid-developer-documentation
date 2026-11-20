@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Export a Map
 
 Returns one map visible to the authenticated caller with its links and rules, as JSON by default or as a ZIP of CSV files when the Accept header asks for `application/zip`. Returns 406 for any other Accept value.

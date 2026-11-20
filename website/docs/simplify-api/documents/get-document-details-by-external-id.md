@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Details by External ID
 
 Returns the documents sent by the authenticated caller's account with the given external ID, with the status, extracted values and error details of each. Documents that belong to a flow run are grouped by run; set `includeSystemSteps` to true to include system steps. Returns 404 if none match.

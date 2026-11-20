@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Dashboard Report Documents
 
 Returns all documents behind a dashboard report visible to the authenticated caller, in a single response, for the `reportType` and period given. Each item shows its flow, partner, integration and status. Returns 400 for an unsupported report type.

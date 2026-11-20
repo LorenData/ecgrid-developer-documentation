@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Remove a Document from the Batch Release Queue
 
 Takes a suspended document of a flow owned by the authenticated caller's account out of the batch release queue by marking it as ignored, so it is not released with the batch. Returns 400 if the document is no longer suspended.

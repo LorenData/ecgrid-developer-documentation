@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Document Type Detector
 
 Returns one detector of a document type, including whether it is owned by the authenticated caller's account. Returns 404 if the detector does not exist.

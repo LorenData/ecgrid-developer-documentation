@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Execute a Standalone Map
 
 Queues an uploaded file, sent as multipart form data, for transformation with a standalone map and returns an external ID to poll for the result. Set `IncludeRuleValidation` to false to skip rule validation. If the map cannot run through this endpoint, the response has status Rejected and lists the reasons instead of queuing the file; returns 404 if the map is not available.

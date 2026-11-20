@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Certification Program
 
 Creates a certification program for the authenticated caller, or for a user the caller manages when `userId` is given, and returns it. Returns 400 if that user already has a program with the same name.

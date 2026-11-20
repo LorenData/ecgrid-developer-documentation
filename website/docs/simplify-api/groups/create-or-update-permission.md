@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Set Group Permissions
 
 Replaces all permissions of a group with the given list of permission names and returns the new list. The group id in the path must match the body, and every name must be a known permission.

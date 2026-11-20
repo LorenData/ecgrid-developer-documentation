@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle a Flow
 
 Switches a flow of the authenticated caller's account on when it is off and off when it is on, and returns its new state. Switching on registers the flow's webhooks and requires a detector for the trigger document type. A flow needs a trigger and at least one action.

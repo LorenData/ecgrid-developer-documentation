@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create Scheduled Document Report
 
 Creates a report that is emailed on a schedule with the matching documents attached as a CSV or XLSX file. Returns 400 if the caller's account already has a report with the same name.

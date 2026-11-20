@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Custom Connector Schema
 
 Returns what is needed to create a connection for a custom connector visible to the authenticated caller: authentication type and fields, triggers, and the active versions that can be chosen. `integrationId` accepts the connector's integration ID or its alias. Returns 404 if not found and 400 if it has no default version.

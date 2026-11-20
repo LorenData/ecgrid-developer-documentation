@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Flow Trigger Options
 
 Returns all trigger actions used by the not-deleted flows of the authenticated caller's account in a single response, each with the document types it is used with.

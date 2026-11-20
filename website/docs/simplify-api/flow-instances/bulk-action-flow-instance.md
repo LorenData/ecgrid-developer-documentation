@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Execute Bulk Action on Flow Runs
 
 Applies one action to several flow runs or documents at once: reprocess, delete or mark failure resolved, as set by `actionType`, which must match the body. Reprocessing runs in the background and skips items that cannot be reprocessed. Only flow runs owned by the caller are changed; others are ignored.

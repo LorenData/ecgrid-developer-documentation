@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Connections with Filtering and Pagination
 
 Returns a paginated list of connections owned by the authenticated caller's account, each with the non-deleted flows that use it. Custom connector connections appear only while the connector is enabled. Supports filtering and sorting by the fields of the result.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Lookup Table
 
 Deletes a lookup table owned by the authenticated caller's account, together with its values and the rules that use it. Returns 404 if the table is not owned by the caller's account.

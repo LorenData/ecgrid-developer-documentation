@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Revoke a Personal Access Token
 
 Revokes a personal access token owned by the authenticated caller so it can no longer be used, and frees its name for reuse. Returns 400 if the token is already revoked.

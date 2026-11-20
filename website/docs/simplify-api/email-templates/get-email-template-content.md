@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Email Template Content
 
 Returns the content of a certification program email template visible to the authenticated caller. Returns 404 if the template is not visible to the caller or is not a certification program template.

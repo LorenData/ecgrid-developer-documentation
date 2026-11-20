@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create User
 
 Creates a user in the authenticated caller's account, marks the password as temporary, and emails the login details to the new user. Billing, contact and document counter settings in the request are applied only when the caller is a host.

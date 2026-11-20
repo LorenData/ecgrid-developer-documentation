@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get VAN Acknowledgement Report
 
 Returns all documents sent by the authenticated caller's account that have an acknowledgement status, with flow name, status, processed time and extracted values. Pass `vanStatuses` to limit by acknowledgement status and `dayRange` to limit to the last given number of days.

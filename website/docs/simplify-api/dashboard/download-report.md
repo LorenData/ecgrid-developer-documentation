@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Dashboard Report Documents
 
 Returns, as a CSV file, the documents behind a dashboard report visible to the authenticated caller, for the `reportType` and period given. Optionally narrow by `partnerId`, `integrationId` or a single `date`. Returns 400 for an unsupported report type.

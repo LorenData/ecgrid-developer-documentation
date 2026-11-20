@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Type Settings
 
 Returns the file settings that apply to a document type for the authenticated caller, such as the output file name pattern and XML declaration. Returns an empty response if no settings exist.

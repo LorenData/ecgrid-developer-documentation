@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Maps with Filtering and Pagination
 
 Returns a paginated list of the maps visible to the authenticated caller. A customer sees only its own maps and the maps matching the document type pairs of its flows. Supports filtering and sorting by the fields of the result.

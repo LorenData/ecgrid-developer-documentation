@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Document Content as Text
 
 Returns the content of a document visible to the authenticated caller as text with a suggested file name, and sets the document's status to completed. Returns 400 if the content is empty.

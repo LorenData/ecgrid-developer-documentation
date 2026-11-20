@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Built-in Step
 
 Adds a built-in step such as a map to a flow, after the step identified by `stepId`, and returns it. A map step also gets its validation and value-extraction steps. Returns 404 if the flow, step or action is not found.

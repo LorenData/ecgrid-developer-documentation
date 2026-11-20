@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Search ECGrid Trading Partners
 
 Returns up to 10 ECGrid trading partners matching the `text` parameter against ISA id or description. Exact ISA id matches come first, then ids that start with the text, then the rest by name. Available to host and reseller accounts only.

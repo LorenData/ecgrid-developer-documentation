@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Regenerate Signing Key
 
 Replaces the signing key of the authenticated caller's account with a new one and returns its details. Signatures made with the previous key can no longer be verified with the new public key.

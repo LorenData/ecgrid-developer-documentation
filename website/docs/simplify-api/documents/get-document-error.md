@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Document's Error
 
 Returns the error recorded for a document visible to the authenticated caller when its processing failed. The error is empty when the document has none.

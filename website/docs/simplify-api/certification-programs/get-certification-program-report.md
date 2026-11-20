@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Certification Program Report
 
 Returns the number of vendors enrolled, not started, in progress and completed. Pass `certificationProgramId` to report on one program or `userId` for a user the caller manages; otherwise all vendors visible to the authenticated caller are counted.

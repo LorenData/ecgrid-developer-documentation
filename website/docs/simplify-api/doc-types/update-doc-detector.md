@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Document Type Detector
 
 Replaces the settings of a detector created by the authenticated caller's account. The ids in the path must match the body. A change that makes it identical to another detector is rejected.

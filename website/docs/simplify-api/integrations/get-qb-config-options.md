@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List QuickBooks Account Options
 
 Returns the accounts of a QuickBooks connection of the authenticated caller's account, grouped as payment, asset, revenue and expense accounts, for use when configuring a flow.

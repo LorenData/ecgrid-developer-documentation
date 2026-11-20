@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Document Content as Base64
 
 Returns the content of a document sent by the authenticated caller's account, base64 encoded, with a suggested file name. For documents delivered through a Windows service or Global Product Access connection, or a Simplify API connection while the document waits for confirmation, it also marks the document as completed.

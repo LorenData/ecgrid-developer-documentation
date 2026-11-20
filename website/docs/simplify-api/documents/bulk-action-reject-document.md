@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Reprocess Documents in Bulk
 
 Sends each listed document through processing again and returns the IDs of the documents that were queued. Documents that cannot be reprocessed, such as pending or accepted ones, are skipped and left out of the response. `actionType` must be `Reprocess` and match the body.

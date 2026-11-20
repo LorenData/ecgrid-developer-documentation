@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone a Flow
 
 Creates a copy of an active flow of the authenticated caller's account with all its steps, and returns the new flow id. The copy is named after the original with a ` - Copy` suffix, numbered when needed. Returns 404 if the flow is not found or is deleted.

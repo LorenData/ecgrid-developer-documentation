@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Actions
 
 Returns all enabled actions of all integrations in a single response, with the document types each action supports. Pass `actionType` to list only triggers or only actions. Actions of custom connectors are included only when the connector is visible to the authenticated caller.

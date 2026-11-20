@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download User Log as CSV
 
 Exports the user activity log entries visible to the authenticated caller and matching the given filters as a CSV file named user-log.csv. The export is not limited to one page. Supports filtering and sorting by the fields of the result.

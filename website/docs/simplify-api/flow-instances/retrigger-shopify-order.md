@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Retrigger a Shopify Order
 
 Downloads the latest version of the Shopify order behind a flow run owned by the authenticated caller and runs the flow's later steps again in the background. Returns 400 if the flow run is still pending or was not started by a Shopify updated-order trigger.

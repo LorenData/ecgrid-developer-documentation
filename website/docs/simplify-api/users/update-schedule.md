@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update User Scheduled Report
 
 Creates or updates the scheduled report of the given target for a user the authenticated caller manages, including recipients, period, delivery hour and time zone.

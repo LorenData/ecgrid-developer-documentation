@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Groups with Filtering and Pagination
 
 Returns a paginated list of groups owned by the authenticated caller's account, each with the number of users assigned to it. Supports filtering and sorting by the fields of the result.

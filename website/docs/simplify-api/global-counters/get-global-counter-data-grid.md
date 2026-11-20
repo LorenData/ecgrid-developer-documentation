@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Global Counters with Filtering and Pagination
 
 Returns a paginated list of global counters visible to the authenticated caller: its own, its reseller's and those provided by the platform. Supports filtering and sorting by the fields of the result.

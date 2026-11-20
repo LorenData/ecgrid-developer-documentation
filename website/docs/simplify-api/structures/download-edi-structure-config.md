@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download an EDI Structure File
 
 Downloads the structure, schema or code list file, selected by the `type` parameter, of a structure created by the authenticated caller, as text.

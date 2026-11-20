@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get an HTML Template
 
 Returns the details of an HTML template of a document type visible to the authenticated caller. The template file is not included; use the download endpoint for it.

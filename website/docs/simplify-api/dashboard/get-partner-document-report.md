@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Top Partners Report
 
 Returns the five trading partners with the most documents visible to the authenticated caller for the `reportType` and period given, with their document counts. Returns 400 for an unsupported report type.

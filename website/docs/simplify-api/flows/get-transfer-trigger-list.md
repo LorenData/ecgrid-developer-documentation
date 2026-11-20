@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List FTP and SFTP Triggers
 
 Returns all FTP and SFTP trigger steps of the enabled flows of the authenticated caller's account in a single response, with their connection and folder. Use it to find flows that read from the same folder.

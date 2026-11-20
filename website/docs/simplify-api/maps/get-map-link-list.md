@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Map Link Tree
 
 Returns the links of a map visible to the authenticated caller as a tree that follows the destination document structure. Destination elements without a saved link appear as virtual links with a negative id. Fails if the destination structure cannot be found.

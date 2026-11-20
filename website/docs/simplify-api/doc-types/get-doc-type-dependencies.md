@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Type Dependencies
 
 Returns what uses a document type owned by the authenticated caller's account: documents, maps, EDI configurations, integration keys, HTML templates and flows. `canDelete` is true only when nothing uses it. Returns 404 if the document type is not owned by the caller's account. Available to hosts and resellers only.

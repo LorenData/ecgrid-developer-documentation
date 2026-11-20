@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Structure
 
 Saves a changed field tree and settings for a structure created by the authenticated caller. Renamed fields are updated and removed fields are deleted in the rules and map links that use them; for a Host or reseller admin this also covers the accounts that inherit the structure. Nothing is saved if a step fails.

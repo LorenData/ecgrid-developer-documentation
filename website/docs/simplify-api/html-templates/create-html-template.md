@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create an HTML Template
 
 Uploads an HTML template for a document type, owned by the authenticated caller. The name must be unique for that document type among the caller's templates, and the content must pass the template checks.

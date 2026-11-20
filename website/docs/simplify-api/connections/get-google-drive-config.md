@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Google Drive Connection Setup Data
 
 Exchanges the Google authorization `code` for access and refresh tokens and returns them with the user's email and the list of Google Drive folders, sorted by path. Use it while setting up a Google Drive connection; nothing is saved. Returns an empty result if `code` is blank.

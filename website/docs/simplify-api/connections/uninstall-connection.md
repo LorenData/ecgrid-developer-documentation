@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Connection
 
 Deletes a connection owned by the authenticated caller's account and runs the integration's own clean-up. Returns 400 if a flow that is not deleted still uses the connection; steps of deleted flows are detached from it.

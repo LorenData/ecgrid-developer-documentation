@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Partner Links with Filtering and Pagination
 
 Returns a paginated list of the partner links owned by the authenticated caller's account, with their integration keys. Filtering by partner name also matches integration keys. Supports filtering and sorting by the fields of the result.

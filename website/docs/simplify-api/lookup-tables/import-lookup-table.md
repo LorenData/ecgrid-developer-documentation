@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Import Lookup Table Values
 
 Loads values from a CSV file without a header row (name, value, description) into a lookup table owned by the authenticated caller's account. Pass `isAppend` to replace only the existing values whose name appears in the file; otherwise all existing values are replaced. The import is all or nothing.

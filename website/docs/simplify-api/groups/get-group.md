@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Group
 
 Returns a group owned by the authenticated caller's account, including the number of users assigned to it. Returns 404 if the group does not exist or is not owned by the caller's account.

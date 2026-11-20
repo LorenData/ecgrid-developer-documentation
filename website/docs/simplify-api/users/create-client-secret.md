@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create Client Secret
 
 Creates a client secret for a user the caller manages and returns it, including the secret value. The value is shown only in this response.

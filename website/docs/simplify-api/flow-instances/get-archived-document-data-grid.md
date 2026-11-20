@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Archived Documents with Filtering and Pagination
 
 Returns a paginated list of archived documents visible to the authenticated caller. Filter by flow, partner, status, creation date range or identifiers, or pass `globalFilter` to search identifiers. Supports sorting by the fields of the result.

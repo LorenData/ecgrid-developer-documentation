@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Reprocess a Rejected Document
 
 Sends a document visible to the authenticated caller through processing again: its error and EDI details are cleared, its status is set back to pending and it is queued. Returns 400 if the document is already pending or accepted, or cannot be traced to its trigger connection.

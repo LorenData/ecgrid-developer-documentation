@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Upload a Document
 
 Uploads a document, supplied base64 encoded, to a connection of the authenticated caller's account and queues it for processing; the call returns as soon as it is queued. Without `connectionId` and `actionAlias`, the account's Simplify API connection and its receive action are used.

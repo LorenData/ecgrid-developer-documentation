@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Entities Related to a Log Entry
 
 Returns the flows, flow steps or maps that a user log entry refers to, with their current names. Returns at most 20 items; `truncated` is true when more were referenced. Returns 404 if the log entry is not visible to the caller.

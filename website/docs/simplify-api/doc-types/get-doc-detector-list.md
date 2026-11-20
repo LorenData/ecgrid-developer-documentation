@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Document Type Detectors
 
 Returns all detectors that apply to a document type for the authenticated caller in a single response: the global defaults, those of the caller's reseller, and the caller's own.

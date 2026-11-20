@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Custom Processes with Filtering and Pagination
 
 Returns a paginated list of custom processes visible to the authenticated caller: all of them for a host, otherwise enabled ones available to the caller's account plus the caller's own disabled ones. Supports filtering and sorting by the fields of the result.

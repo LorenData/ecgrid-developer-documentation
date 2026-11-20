@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Import Certification Program Vendors
 
 Creates or updates vendors of the certification program's owner from a CSV file with the columns FirstName, LastName, Email and TaskNames (comma-separated flow names). The whole file is rejected if any line is invalid. Vendors whose flows changed receive a welcome email.

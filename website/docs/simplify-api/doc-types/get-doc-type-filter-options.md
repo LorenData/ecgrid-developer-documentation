@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Document Type Filter Options
 
 Returns the id and name of the document types used by flows, in a single response. Resellers get those used by their customers; other callers get those used by their own flows.

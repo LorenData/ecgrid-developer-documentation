@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Custom Connector Webhook URLs
 
 Returns the webhook URLs of a custom connector connection owned by the authenticated caller's account, one for each webhook trigger. Paste them into the external service's webhook settings.

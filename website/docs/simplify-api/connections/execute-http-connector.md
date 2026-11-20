@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Execute an HTTP Connector Request
 
 Sends one HTTP request defined by the HTTP connector settings in `metadata` and returns the status code and body of the reply. Pass `connectionId` of an HTTP connector connection owned by the caller's account to send it with that connection; omit it to test the request settings alone.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Users
 
 Returns all users visible to the authenticated caller in a single response, excluding the caller and partner accounts, ordered by display name. Hosts see all users, resellers see their own users and customers, and customers see their sub-users.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Certification Program Vendor
 
 Adds a vendor with the selected flows and optional vendor keys to the owner of the certification program, and sends the vendor a welcome email. Returns 400 if a vendor with the same first and last name already exists.

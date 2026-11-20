@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Document Types
 
 Returns all document types visible to the authenticated caller in a single response. Pass `id` (comma-separated), `hasPartnerXPathOnly` or `hasUserIdentifierOnly` to narrow the result. Each item shows whether it has a detector and, when `sourceDocTypeId` is given, whether a map exists from that source.

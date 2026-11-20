@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Documents Waiting for Download
 
 Returns up to 100 documents waiting for confirmation on the Simplify API connections of the authenticated caller's account, oldest first, each with a download URL. Narrow with `connectionName`, `documentType`, `createdAfter` and `createdBefore`.

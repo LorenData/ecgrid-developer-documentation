@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Document's Integration Status
 
 Reports whether the receiving system accepted or failed a document sent by the authenticated caller's account. Only completed, non-EDI documents produced by an action step can be updated; `failureReason` is required when the status is `Failed`. Returns the resulting status and whether a notification was triggered.

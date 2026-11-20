@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Custom Connector Versions
 
 Returns all versions of a custom connector visible to the authenticated caller, newest first, in a single response. Each item shows its status, whether it is the default, its action and trigger keys, the number of connections using it and its build outcome. Returns 404 if the connector is not visible.

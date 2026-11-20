@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Enabled Custom Processes
 
 Returns the id and class name of all enabled custom processes available to the authenticated caller in a single response. Pass `docTypeId` to limit to one document type.

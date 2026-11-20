@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Custom Connector
 
 Returns a custom connector visible to the authenticated caller, with its default version, authentication type, action and trigger keys, uploader and the outcome of the default version's build. Includes whether the caller can edit it. Returns 404 if not visible.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update Action Document Types
 
 Sets which document types an action supports, either all of them or a specific list; document types not in the list are removed from the action. The id in the path must match the `id` in the body.

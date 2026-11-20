@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete Scheduled Document Report
 
 Deletes a scheduled document report of the authenticated caller's account. The report is no longer sent.

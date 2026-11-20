@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update an EDI Configuration
 
 Replaces the separators, document type and partner identifiers of an EDI configuration owned by the authenticated caller's account.

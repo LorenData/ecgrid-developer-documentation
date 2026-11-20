@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Export Map Links and Rules
 
 Downloads a ZIP of CSV files with the links of the maps visible to the authenticated caller for a source and destination document type, plus the rules of both document types. Returns 404 if no map exists for the pair.

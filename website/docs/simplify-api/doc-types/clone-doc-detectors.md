@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone Document Type Detectors
 
 Copies the detectors that apply to a document type for the authenticated caller into the caller's own account, so they can be changed independently. Existing detectors are not replaced.

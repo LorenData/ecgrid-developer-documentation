@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Shopify Metafields
 
 Returns the metafield definitions of a Shopify connection of the authenticated caller's account for one kind of Shopify object, such as orders or products, in a single response.

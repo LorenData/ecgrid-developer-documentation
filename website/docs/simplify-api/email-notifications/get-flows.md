@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Flows for Email Notifications
 
 Returns all flows, excluding deleted ones, that an email notification of the authenticated caller can watch, in a single response. A reseller gets the flows of all its customers; other callers get their own account's flows.

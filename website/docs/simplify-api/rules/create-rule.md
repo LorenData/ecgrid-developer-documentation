@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Rule
 
 Creates a validation or transformation rule for a field of a document type, owned by the authenticated caller's account, and returns it. Pass `partnerId` to scope the rule to one trading partner. The rule value is checked against the rule type.

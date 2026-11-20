@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Enable or Disable a Custom Connector
 
 Enables or disables a custom connector owned by the authenticated caller, without changing its versions' own statuses. Disabling a connector used by flow steps is not applied unless `force` is `true`; the response then lists the affected steps.

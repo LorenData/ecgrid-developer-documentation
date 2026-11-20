@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Rules by Level
 
 Returns all rules of a document type that apply to the authenticated caller, grouped by field path and then by the level that owns each rule (global, reseller, partner, customer or custom partner), in a single response.

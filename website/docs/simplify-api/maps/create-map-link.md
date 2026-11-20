@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Map Link
 
 Adds a link to a destination path in a map owned by the authenticated caller and marks the map for recompilation. Code in the link is checked before it is saved. Fails if the destination path already has a link.

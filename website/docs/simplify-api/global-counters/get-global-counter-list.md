@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Global Counters
 
 Returns all global counters visible to the authenticated caller in a single response: its own, its reseller's and those provided by the platform. Each item shows its creator and whether the caller owns it.

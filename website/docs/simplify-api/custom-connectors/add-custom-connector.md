@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Custom Connector
 
 Uploads a custom connector package under a unique alias, checks and builds it, and registers the connector with the first version as its default. Returns the connector and version IDs, and any declared hosts that were not approved. A rejected package is recorded in the upload history and the alias stays available.

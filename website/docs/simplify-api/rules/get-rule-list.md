@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Rules of a Document Type
 
 Returns all rules of a document type that apply to the authenticated caller, grouped by field path and then by the role of the rule's owner, in a single response. Pass `xpath` to limit to one field and `partnerId` to include rules specific to that trading partner.

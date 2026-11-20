@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle a Custom Process
 
 Enables a disabled custom process or disables an enabled one owned by the authenticated caller's account. Enabling requires a source file and a compiled result.

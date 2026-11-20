@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Available Token Permissions
 
 Returns all permission names held by the authenticated caller in a single response, which are the permissions a personal access token of the caller can be limited to.

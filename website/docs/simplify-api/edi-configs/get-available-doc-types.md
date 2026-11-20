@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Available EDI Document Types
 
 Returns all X12 and EDIFACT document types for which the authenticated caller's account has no EDI configuration yet, sorted by name, in a single response. A "Default EDI Configs" entry with no ID is added first when the account has no default configuration.

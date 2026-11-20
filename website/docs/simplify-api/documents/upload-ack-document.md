@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Upload an Acknowledgement for a Document
 
 Uploads an EDI acknowledgement file for a document sent by the authenticated caller's account, and updates the document's acknowledgement status from the file's contents. Returns 400 if the document failed.

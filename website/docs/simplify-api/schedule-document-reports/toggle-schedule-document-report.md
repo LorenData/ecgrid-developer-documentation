@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle Scheduled Document Report
 
 Enables a scheduled document report of the authenticated caller's account, or disables it if already enabled.

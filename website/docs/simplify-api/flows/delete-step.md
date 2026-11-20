@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Flow Step
 
 Deletes a step of a flow with its child steps and system steps. Deleting the trigger step deletes all steps; if the flow is enabled and only the trigger would remain, the flow is switched off. Documents that referenced the deleted steps are kept without a step.

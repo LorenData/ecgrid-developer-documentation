@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Maps
 
 Returns all maps visible to the authenticated caller in a single response, with document type names, owner and trading partner where one applies. Pass `flowRelatedOnly=true` to limit a customer's list to maps matching its flows; a customer's list also includes its own partner-specific maps.

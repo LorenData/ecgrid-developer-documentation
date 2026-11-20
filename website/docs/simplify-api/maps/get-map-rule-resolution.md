@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Map Rule Resolution Report
 
 Reports which rules apply when a map runs through the transform API and where each rule comes from, with warnings and blockers. Pass `assumePartnerId` on a global map to report for the copy a partner would get. Available to the Host and to system partners for their own copy or the global map they are about to clone; others get 403.

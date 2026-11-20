@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone Map Links
 
 Creates cloned links under a parent link of a map owned by the authenticated caller, optionally copying their code and rules, and marks the map for recompilation. Returns the new tree of links.

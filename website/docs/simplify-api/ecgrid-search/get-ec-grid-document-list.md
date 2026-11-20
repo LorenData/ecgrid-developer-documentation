@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Search ECGrid Documents
 
 Returns interchanges or parcels from the authenticated caller's ECGrid mailbox for a date range and direction, each linked to the matching Simplify flow instance when one exists. Returns 400 if the caller has no ECGrid API key.

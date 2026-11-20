@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Enable Certification Program
 
 Enables the certification program for the listed users that the authenticated caller manages. Listed users outside the caller's scope are ignored.

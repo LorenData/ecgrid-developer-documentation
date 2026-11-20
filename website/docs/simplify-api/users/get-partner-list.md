@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Partner Names
 
 Returns the id and name of every trading partner available to the authenticated caller in a single response: partners shared across all accounts and partners in the caller's organization. Pass `connectedOnly` to keep only partners linked to the caller's customers, or `docTypeId` to keep only partners that have integration keys for that document type.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Document Type
 
 Deletes a document type owned by the authenticated caller's account. Returns 409 if the document type is in use, and 504 if the delete times out, in which case nothing is deleted. Available to hosts and resellers only.

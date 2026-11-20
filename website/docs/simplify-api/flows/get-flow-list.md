@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Flows with Runs
 
 Returns all flows that have at least one flow run in a single response, as id, name and owner. Pass `isDeletedFlow=true` to list deleted flows instead of existing ones. A reseller gets the flows of all its customers.

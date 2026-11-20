@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle Flow Test Mode
 
 Switches the internal testing mode of a flow of the authenticated caller's account on when it is off and off when it is on, and returns its new state. A flow needs a trigger and at least one action.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Download Signing Public Key
 
 Downloads the public key of the authenticated caller's signing key as a file, in PEM format by default or Base64 encoded. Returns 404 if no signing key exists.

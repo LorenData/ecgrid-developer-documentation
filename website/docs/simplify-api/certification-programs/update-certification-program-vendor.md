@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Certification Program Vendor
 
 Updates a vendor's name, email, flows and vendor keys. Setting `status` to NotStarted or Completed applies it to the vendor's flows in this program. A welcome email is sent when the flows changed.

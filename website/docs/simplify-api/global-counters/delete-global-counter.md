@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Global Counter
 
 Deletes a global counter owned by the authenticated caller, together with the document counter rules that use it. Platform-provided counters can be deleted only by the host. Returns 404 if the counter does not exist or is not owned by the caller.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete a Flow Run
 
 Deletes a flow run owned by the authenticated caller. The flow run no longer appears in activity lists. Returns 404 if the flow run does not exist or is not owned by the caller.

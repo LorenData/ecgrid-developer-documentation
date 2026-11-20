@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Test a Connection
 
 Checks that a connection visible to the authenticated caller can still reach its external service. A failed test is returned as a normal response with the reason rather than as an error. Returns 400 for custom connector connections, which cannot be tested.

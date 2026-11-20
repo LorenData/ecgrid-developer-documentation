@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Import Integration Keys
 
 Imports integration keys for one document type into a partner link owned by the authenticated caller's account from a CSV file with one key per row and no header. Pass `isOverwrite` to replace the existing keys of that document type; otherwise keys that already exist are skipped.

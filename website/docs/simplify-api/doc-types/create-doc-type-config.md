@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create Document Type Settings
 
 Creates the caller's own file settings for a document type and returns them. Fails if the authenticated caller's account already has settings for this document type. The document type id in the path must match the body.

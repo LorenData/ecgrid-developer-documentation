@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Replace Certification Program Flows
 
 Replaces the flows of a certification program with the list sent in the body. The id in the path must match the id in the body.

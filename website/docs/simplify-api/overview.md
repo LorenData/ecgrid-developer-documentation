@@ -1,3 +1,8 @@
+---
+sidebar_position: 0
+---
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Simplify API Overview
 
 The Simplify API lets your systems work with your Simplify account: manage flows, maps, structures and connections, send and track documents, and run transformations.

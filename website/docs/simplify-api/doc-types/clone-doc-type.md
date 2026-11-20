@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Clone a Document Type
 
 Creates a copy of a document type in the authenticated caller's account and returns the new document type id. The copy gets a generated name and alias derived from `docTypeName` and includes the structure, detectors and settings; rules are not copied. Available to hosts and resellers only.

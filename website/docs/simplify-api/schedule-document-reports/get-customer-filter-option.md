@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Report Filter Customers
 
 Returns the customers that the authenticated caller can select as senders in a report filter, in a single response. The list is empty unless the caller is a reseller, who gets all of its top-level customers.

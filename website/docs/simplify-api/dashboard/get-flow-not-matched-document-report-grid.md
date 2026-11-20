@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Report's Flow Not Matched Documents with Filtering and Pagination
 
 Returns a paginated list of documents visible to the authenticated caller that were rejected in the selected period because no flow matched them, newest first. The period and other report options are passed in `reportRequest`.

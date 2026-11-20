@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Flows Using a Custom Connector
 
 Returns all flows in a single response that use connections of a custom connector visible to the authenticated caller, with the connector version each uses and the owning account name. Deleted flows are excluded. Returns 404 if the connector is not visible to the caller.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update User Settings
 
 Updates the settings of a user the authenticated caller manages. Currently the only setting controls whether the user can view all lookup tables.

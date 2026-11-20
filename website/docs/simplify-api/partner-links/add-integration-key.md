@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update Integration Keys of a Partner Link
 
 Sets the integration keys of a partner link owned by the authenticated caller's account for one document type. Keys in the list that are new are added, and existing keys for that document type that are missing from the list are removed.

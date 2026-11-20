@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Custom Process
 
 Updates the class name, document type, source file, test file and recipients of a custom process owned by the authenticated caller's account. Changing the source file, class name or document type clears the compiled result and disables the process; non-host callers must then wait for approval again and the developers are notified.

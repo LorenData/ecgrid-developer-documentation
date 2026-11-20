@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Trigger Pull Acknowledgement
 
 Starts the pull acknowledgement job for an active flow that has a step waiting for acknowledgement, instead of waiting for its schedule. The job runs in the background. Returns 404 if the flow has no such step.

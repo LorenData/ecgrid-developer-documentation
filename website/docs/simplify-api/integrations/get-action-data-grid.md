@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Actions with Filtering and Pagination
 
 Returns a paginated list of actions of all integrations except the built-in system integration, with the document types each action supports. Actions of custom connectors are included only when the connector is visible to the authenticated caller. Supports filtering and sorting by the fields of the result.

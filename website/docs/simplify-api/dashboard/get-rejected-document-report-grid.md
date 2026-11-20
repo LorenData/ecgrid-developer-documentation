@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Report's Rejected Documents with Filtering and Pagination
 
 Returns a paginated list of documents visible to the authenticated caller that were rejected in the selected period, newest first, excluding those rejected because no flow matched. The period and other report options are passed in `reportRequest`.

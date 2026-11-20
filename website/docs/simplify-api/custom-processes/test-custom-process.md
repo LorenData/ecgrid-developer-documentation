@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Test a Custom Process
 
 Runs the compiled custom process on the file sent in the body and returns the transformed file. With `isReview=true`, an uncompiled process is compiled on the fly and the stored test file is used when no file is sent. A host can test processes of any account.

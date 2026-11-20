@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create an EDI Document Type
 
 Creates an ANSI X12 or EDIFACT document type for the given version and transaction tag, generates its structure, adds default rules, and returns the document type. Pass `root` to use a custom structure instead of the generated one. Available to hosts and resellers only.

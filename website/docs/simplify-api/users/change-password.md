@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Change Password
 
 Changes the password of the authenticated caller. The new password must not contain the caller's username or match any of the last 10 passwords, and the password can be changed only once per day.

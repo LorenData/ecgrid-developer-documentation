@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Generate an EDI Acknowledgement
 
 Generates an acknowledgement (997 for X12, or the EDIFACT equivalent) for an EDI file supplied in the request and returns it as a file. Pass `status` and reject reasons to generate a rejection. Nothing is stored. Returns 400 if the file is not EDI.

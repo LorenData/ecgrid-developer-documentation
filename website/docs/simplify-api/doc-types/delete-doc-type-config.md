@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete Document Type Settings
 
 Deletes the file settings of a document type created by the authenticated caller's account. The document type then uses the settings of the reseller or the defaults. Returns 404 if the settings are not owned by the caller's account.

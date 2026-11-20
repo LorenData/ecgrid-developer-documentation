@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Connection
 
 Updates a connection owned by the authenticated caller's account with the settings in the request body, then discards its cached access tokens so the new settings apply immediately. The body shape depends on the integration.

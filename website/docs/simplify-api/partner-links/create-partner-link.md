@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Partner Link
 
 Creates a link between the authenticated caller's account and a trading partner, so that integration keys can be used to recognize that partner's documents, and returns it. Returns 404 if the partner is not visible to the caller.

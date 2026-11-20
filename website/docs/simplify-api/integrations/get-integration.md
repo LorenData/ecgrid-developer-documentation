@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Integration
 
 Returns one integration with its actions. Returns 404 if the integration is not found or is a custom connector that is not visible to the authenticated caller.

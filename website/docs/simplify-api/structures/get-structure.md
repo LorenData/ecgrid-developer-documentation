@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Structure
 
 Returns the structure of a document type that applies to the authenticated caller: the tree of fields and the structure settings. Returns 404 if no structure exists.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Import a Structure
 
 Builds the structure of a document type from a sample file and saves it as the authenticated caller's structure, replacing the existing one. Default rules are added for the new structure, and the caller's rules and links that no longer match it are removed. The response lists the added rules.

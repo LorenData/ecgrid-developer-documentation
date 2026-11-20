@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Partner
 
 Creates a trading partner with its own integration key, optionally with an EDI configuration, and returns it. When `email` is provided, the partner receives its login details by email; when it is omitted (an EDI configuration is then required), a placeholder address is generated and nothing is sent.

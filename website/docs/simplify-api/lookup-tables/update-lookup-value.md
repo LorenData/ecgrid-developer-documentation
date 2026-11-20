@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Lookup Value
 
 Updates the name, value and description of a value in a lookup table owned by the authenticated caller's account. The ids in the path must match the body, and the name must be unique within the table.

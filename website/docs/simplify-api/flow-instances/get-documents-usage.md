@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Document Usage
 
 Returns the number of documents used by the authenticated caller in the current counting period, with the count type, the document allowance and the date of the period counter. Returns empty values if no usage record applies.

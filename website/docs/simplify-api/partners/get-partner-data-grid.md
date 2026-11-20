@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Partners with Details
 
 Returns all trading partners visible to the authenticated caller in a single response, sorted by name, with each partner's email, logo, integration key, EDI settings and maps. A host sees every partner; other callers see partners shared across all accounts and partners in their own organization.

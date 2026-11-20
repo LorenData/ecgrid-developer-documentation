@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Certification Programs
 
 Returns all certification programs visible to the authenticated caller, each with its flows, in a single response. Pass `userId` to return only the programs of a user the caller manages; returns 404 if the caller does not manage that user.

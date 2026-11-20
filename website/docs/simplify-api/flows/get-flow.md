@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Flow
 
 Returns one flow of the authenticated caller's account with its steps, trigger configuration and status. Returns 404 if the flow is not found.

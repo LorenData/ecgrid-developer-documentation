@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Export Lookup Table Values
 
 Downloads the values of a lookup table owned by the authenticated caller's account as a CSV file with no header row. Each row holds the name, value and description. Returns 404 if the table is not owned by the caller's account.

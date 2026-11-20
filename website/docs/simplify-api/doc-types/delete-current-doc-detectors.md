@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Delete Document Type Detectors
 
 Deletes all detectors of a document type that were created by the authenticated caller's account. Detectors from the reseller and the global defaults are not affected.

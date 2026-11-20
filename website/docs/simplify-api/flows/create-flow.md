@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Flow
 
 Creates an empty flow in the authenticated caller's account and returns it. Steps are added afterwards with the step endpoints. The name must be unique among the account's flows.

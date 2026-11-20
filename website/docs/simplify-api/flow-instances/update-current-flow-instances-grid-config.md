@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Save Flow Run Grid Settings
 
 Saves the column and layout settings of the flow runs grid for the authenticated caller, replacing any earlier settings. The settings are stored as the JSON string provided.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Rejected Documents with Filtering and Pagination
 
 Returns a paginated list of rejected documents sent by the authenticated caller's account. Pass `rejectType` to narrow to one rejection reason; otherwise documents rejected because no flow matched are excluded. Filter values and the global filter are search words matched against external ID, document type name and extracted values.

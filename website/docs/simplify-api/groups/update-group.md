@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Update a Group
 
 Renames a group owned by the authenticated caller's account. The id in the path must match the body, and the name must be unique among the caller's groups.

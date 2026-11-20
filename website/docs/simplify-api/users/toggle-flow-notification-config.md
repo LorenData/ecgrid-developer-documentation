@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Toggle Flow Notification Setting
 
 Switches a flow notification setting of the authenticated caller between enabled and disabled. The type is `Rejected` or `FlowNotMatched`.

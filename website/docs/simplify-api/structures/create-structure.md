@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Structure
 
 Creates the structure of a document type for the authenticated caller from the field tree in the request. Fails if the caller already has a structure for that document type.

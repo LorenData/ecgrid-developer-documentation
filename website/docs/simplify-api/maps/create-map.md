@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Map
 
 Creates a map for the authenticated caller that converts documents of a source document type into a destination document type. Fails if a global map or one of the caller's maps already exists for the same pair.

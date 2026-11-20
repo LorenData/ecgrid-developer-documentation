@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Maps of a Linked Partner
 
 Returns all maps in a single response that belong to the partner of a link owned by the authenticated caller, or that the caller cloned for that partner, limited to the document type pairs used in the caller's flows. One map is returned per source and destination document type pair.

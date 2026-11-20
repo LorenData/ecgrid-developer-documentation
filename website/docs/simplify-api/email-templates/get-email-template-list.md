@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Email Templates
 
 Returns all certification program email templates visible to the authenticated caller in a single response, without their content; the caller's own templates come first. Pass `userId` to list the templates visible to a user the caller manages instead.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Compile a Map
 
 Compiles the links of a map owned by the authenticated caller against the destination structure so the map can run. Pass `isSnapshot` to also save a restorable snapshot of the links and rules. Fails if the compilation reports errors.

@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Flow Run and Document Counts
 
 Returns counts visible to the authenticated caller: flow runs, flow runs of removed flows, rejected documents, documents rejected because no flow matched, and archived documents. Rejected documents exclude those that matched no flow.

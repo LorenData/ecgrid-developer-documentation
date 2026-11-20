@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Infor Connection Setup Data
 
 Exchanges the Infor authorization `code` for access and refresh tokens and returns them. Use it while setting up an Infor connection; nothing is saved. Returns an empty result if `code` or `tenant` is blank.

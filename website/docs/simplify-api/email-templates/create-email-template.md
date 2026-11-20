@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create an Email Template
 
 Creates a certification program email template for the authenticated caller's account and returns it. Pass `createdBy` to create it for a user the caller manages instead. Each user can have only one template per type.

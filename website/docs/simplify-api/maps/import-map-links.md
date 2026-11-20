@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Import Map Links
 
 Replaces the links of the authenticated caller's map for a source and destination document type, and optional partner, with links read from a CSV file or copied from another map, creating the map if it does not exist. Links that do not match the current structures are skipped. The map must be compiled again afterwards.

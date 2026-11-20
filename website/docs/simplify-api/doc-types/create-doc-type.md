@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Create a Document Type
 
 Creates a document type in the authenticated caller's account and returns it. EDI formats (ANSI X12, EDIFACT) are rejected; use the EDI document type endpoint instead. Available to hosts and resellers only.

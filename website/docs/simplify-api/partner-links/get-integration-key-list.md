@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get a Partner Link's Integration Keys with Filtering and Pagination
 
 Returns a paginated list of the integration keys of a partner link owned by the authenticated caller's account, grouped by document type, with the partner XPath configured for each document type. Supports filtering and sorting by the fields of the result.

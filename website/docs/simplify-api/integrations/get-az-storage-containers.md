@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # List Azure Storage Containers
 
 Returns the names of the containers in the Azure Storage account behind an Azure Storage connection of the authenticated caller's account, in a single response.

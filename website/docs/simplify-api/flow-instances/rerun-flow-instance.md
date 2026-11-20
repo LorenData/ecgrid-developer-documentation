@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Reprocess a Flow Run Document
 
 Resets the document and the steps after it in the flow run owned by the authenticated caller, then runs them again in the background. Returns 404 if the flow run or document is not found, and 400 if the document cannot be reprocessed, for example when it is still pending or is a trigger document.

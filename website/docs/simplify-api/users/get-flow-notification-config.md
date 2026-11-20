@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Get Flow Notification Setting
 
 Returns whether the given flow notification setting is enabled for the authenticated caller. The type is `Rejected` or `FlowNotMatched`; a setting that was never saved reads as disabled.

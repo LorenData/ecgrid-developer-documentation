@@ -1,3 +1,5 @@
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+
 # Resolve Document Validation Errors
 
 Applies corrected values to a failed document of a flow run owned by the authenticated caller, then validates it again. If it passes, the rest of the flow runs in the background. Returns 400 with the remaining validation errors if the document is still invalid, or if it cannot be resolved (pending, accepted or trigger document).
