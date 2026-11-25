@@ -1,30 +1,68 @@
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 | 2026-11-25: Rewrite as SDK landing page per PR review comment - NguyenLeVy13 */}
 
-# Download a Custom Connector SDK File
+# Custom Connector SDK
+
+The Simplify custom connector SDK lets you build your own connector for Simplify. You write a .NET class library that declares how the connector authenticates, which triggers it listens to or polls, and which actions it offers. You then upload the package with the API calls below. Simplify checks and builds it, and the connector becomes available for connections and flows.
+
+> 📝 **Guide:** [How to Build a Custom Connector Using Simplify.Connectors.SDK (SimplifyV2 Integration Guide)](https://ecgrid.freshdesk.com/support/solutions/articles/6000286651)
+
+## API Calls
+
+These are the API calls for working with custom connectors and their versions.
+
+### Download the SDK
+
+- [Download an SDK File](#download-an-sdk-file)
+
+### Create and Manage Connectors
+
+- [Create a Custom Connector](add-custom-connector.md)
+- [List Custom Connectors](get-custom-connector-list.md)
+- [Get a Custom Connector](get-custom-connector-detail.md)
+- [Get a Custom Connector Schema](get-custom-connector-schema.md)
+- [Update a Custom Connector](update-custom-connector.md)
+- [Enable or Disable a Custom Connector](toggle-custom-connector.md)
+- [List Flows Using a Custom Connector](get-custom-connector-dependent-flows.md)
+- [Delete a Custom Connector](delete-custom-connector.md)
+
+### Manage Versions
+
+- [Upload a Custom Connector Version](upload-custom-connector-version.md)
+- [List Custom Connector Versions](get-custom-connector-versions.md)
+- [Set Default Custom Connector Version](set-default-custom-connector-version.md)
+- [Set Custom Connector Version Status](set-custom-connector-version-status.md)
+- [Delete a Custom Connector Version](delete-custom-connector-version.md)
+
+### Review Uploads
+
+- [Get Custom Connector Uploads with Filtering and Pagination](get-custom-connector-upload-history-grid.md)
+- [List Failed Custom Connector Uploads](get-custom-connector-failed-build-attempts.md)
+
+## Download an SDK File
 
 Downloads one file of the custom connector SDK package, identified by `fileName`. Returns 404 if the file does not exist.
 
-## Endpoint
+### Endpoint
 
 `GET /api/custom-connectors/download-sdk`
 
-## Access
+### Access
 
 | | |
 |---|---|
 | Account token | `read`: needs the `simplify:read` scope |
 
-## Query Parameters
+### Query Parameters
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `fileName` | string | Yes | The name of the SDK file. Any folder part is ignored. |
 
-## Response
+### Response
 
 `200 OK` with the file as the response body (`application/octet-stream`).
 
-## Errors
+### Errors
 
 | Status | When |
 |---|---|
@@ -32,9 +70,9 @@ Downloads one file of the custom connector SDK package, identified by `fileName`
 
 Authentication and permission errors are listed in the [overview](../overview.md#errors).
 
-## Code Examples
+### Code Examples
 
-### cURL
+#### cURL
 
 ```bash
 curl "https://{host}/api/custom-connectors/download-sdk?fileName={fileName}" \
@@ -42,7 +80,7 @@ curl "https://{host}/api/custom-connectors/download-sdk?fileName={fileName}" \
   -H "Authorization: Bearer {token}"
 ```
 
-### C#
+#### C#
 
 ```csharp
 using var client = new HttpClient { BaseAddress = new Uri("https://{host}") };
@@ -54,7 +92,7 @@ var bytes = await response.Content.ReadAsByteArrayAsync();
 await File.WriteAllBytesAsync("sdk-file", bytes);
 ```
 
-### Java
+#### Java
 
 ```java
 import java.net.URI;
@@ -75,7 +113,7 @@ if (response.statusCode() >= 400) {
 }
 ```
 
-### Node.js
+#### Node.js
 
 ```javascript
 import { writeFile } from "node:fs/promises";
@@ -91,7 +129,7 @@ if (!response.ok) {
 await writeFile("sdk-file", Buffer.from(await response.arrayBuffer()));
 ```
 
-### Python
+#### Python
 
 ```python
 import requests
@@ -106,9 +144,8 @@ with open("sdk-file", "wb") as f:
     f.write(response.content)
 ```
 
-## See Also
+### See Also
 
 - [Create a Custom Connector](add-custom-connector.md)
 - [Get a Custom Connector Schema](get-custom-connector-schema.md)
 - [API Overview](../overview.md)
-- [How to Build a Custom Connector Using Simplify.Connectors.SDK (SimplifyV2 Integration Guide)](https://ecgrid.freshdesk.com/support/solutions/articles/6000286651)
