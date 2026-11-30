@@ -1,8 +1,4 @@
----
-title: Receive a Custom Connector Webhook
-sidebar_position: 1
----
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-05: Add trial Simplify API webhook page - NguyenLeVy13 */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 */}
 
 # Receive a Custom Connector Webhook
 
@@ -47,7 +43,7 @@ Any content, up to 1 MB. The body is saved as received and handed to the connect
 |---|---|
 | `400` | `connectionId` is not a valid GUID, or the body cannot be read or queued. |
 
-Authentication and permission errors follow the standard Problem Details format described in the Simplify API overview.
+Authentication and permission errors are listed in the [overview](../overview.md#errors).
 
 ## Code Examples
 
@@ -127,3 +123,6 @@ response.raise_for_status()
 print(response.status_code)
 ```
 
+## See Also
+
+- [API Overview](../overview.md)
