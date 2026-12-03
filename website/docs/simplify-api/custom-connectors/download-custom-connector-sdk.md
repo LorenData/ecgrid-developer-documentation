@@ -1,3 +1,6 @@
+---
+title: "Custom Connector SDK"
+---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-20: Add Simplify API reference page - NguyenLeVy13 | 2026-11-25: Rewrite as SDK landing page per PR review comment - NguyenLeVy13 */}
 
 # Custom Connector SDK
