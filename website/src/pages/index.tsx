@@ -6,130 +6,173 @@
 // 2026-05-12: Add Catalog API card, hero badge/button, quick link - Greg Kolinski
 // 2026-07-06: Add MCP card, hero badge/button, quick link, and badge/card variants - Greg Kolinski
 // 2026-07-20: Update MCP card bullets for multi-credential model (GPA DataSync) - Greg Kolinski
+// 2026-11-30: New face — homepage in the ECGrid family look (mcp.ecgrid.io, developer.ecgrid.com, ecgrid.com): full-screen hero, solution-first capability cards, ecgrid.com hover behavior; every live link kept - Charles
+// 2026-11-30: Answer-engine readiness: descriptive page title, Organization/WebSite JSON-LD, word spaces before line breaks in headings - Charles
+// 2026-12-07: Promote Transformation API to hero button; point Transformation API card at /docs/simplify-api/overview (matches REST/SOAP pattern) - Greg Kolinski
 
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
 /* ------------------------------------------------------------------ */
-/* Hero — logo as the focal point                                        */
+/* Shared bits                                                           */
 /* ------------------------------------------------------------------ */
 
-function Hero() {
-  const logoSrc = useBaseUrl('/img/ecgrid-network.svg');
+function Eyebrow({ children }: { children: ReactNode }): ReactNode {
+  return <p className={styles.eyebrow}>{children}</p>;
+}
+
+type Target = { to?: string; href?: string };
+
+function SmartLink({ to, href, className, children }: Target & { className?: string; children: ReactNode }): ReactNode {
+  return href ? (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+  ) : (
+    <Link className={className} to={to!}>{children}</Link>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: fills the first screen below the navbar                         */
+/* ------------------------------------------------------------------ */
+
+const heroApis: (Target & { label: string })[] = [
+  { label: 'Data Sync & Catalog API', href: 'https://globalproductaccess.com/swagger/index.html' },
+  { label: 'ECGrid MCP', to: '/docs/mcp/overview' },
+];
+
+function Hero(): ReactNode {
   return (
-    <header className={styles.hero}>
+    <header className={clsx(styles.band, styles.hero)}>
       <div className={clsx('container', styles.heroInner)}>
-        <div className={styles.heroLogoWrap}>
-          <img src={logoSrc} alt="ECGrid" className={styles.heroLogoImg} />
-        </div>
-        <p className={styles.heroEyebrow}>ECGrid B2B Integration Platform</p>
-
+        <Eyebrow>Programmable Services for Supply Chains and B2B</Eyebrow>
         <Heading as="h1" className={styles.heroTitle}>
-          API-first B2B.<br />Build without limits.
+          Stop building the <em>network layer.</em>
         </Heading>
-
-        <p className={styles.heroSubtitle}>
-          Connect your application to the global ECGrid B2B network — provision mailboxes,
+        <p className={styles.heroSub}>
+          Connect your application to the global ECGrid B2B network: provision mailboxes,
           route any-to-any documents, transform and map EDI between standards, and embed
           enterprise integration directly into your platform.
         </p>
-
         <div className={styles.heroButtons}>
-          <Link className="button button--primary button--lg" to="/docs/getting-started/platform-overview">
+          <Link className={clsx(styles.btn, styles.btnPrimary, styles.btnArrow)} to="/docs/getting-started/platform-overview">
             Get Started
           </Link>
-          <Link className="button button--outline button--lg" to="/docs/rest-api/overview">
+          <Link className={clsx(styles.btn, styles.btnGhost)} to="/docs/rest-api/overview">
             REST API Reference
           </Link>
-          <Link className="button button--outline button--lg" to="/docs/soap-api/overview">
+          <Link className={clsx(styles.btn, styles.btnGhost)} to="/docs/soap-api/overview">
             SOAP API Reference
           </Link>
-          <a className="button button--outline button--lg" href="https://simplify.ecgrid.com/swagger/index.html" target="_blank" rel="noopener noreferrer">
-            Transformation API
-          </a>
-          <a className="button button--outline button--lg" href="https://globalproductaccess.com/swagger/index.html" target="_blank" rel="noopener noreferrer">
-            Data Sync & Catalog API
-          </a>
-          <Link className="button button--outline button--lg" to="/docs/mcp/overview">
-            ECGrid MCP
+          <Link className={clsx(styles.btn, styles.btnGhost)} to="/docs/simplify-api/overview">
+            Transformation API Reference
           </Link>
         </div>
-
-        <p className={styles.heroBadge}>
-          <span className={styles.restPill}>REST API v2.6 — Active</span>
-          <span className={styles.soapPill}>ECGridOS SOAP v4.1 — Established</span>
-          <span className={styles.transformPill}>Simplify v1 — Active</span>
-          <span className={styles.catalogPill}>Catalog v1 — New</span>
-          <span className={styles.mcpPill}>ECGrid MCP — New</span>
+        <p className={styles.heroMore}>
+          <span>Also:</span>
+          {heroApis.map((a) => (
+            <SmartLink key={a.label} to={a.to} href={a.href} className={styles.heroMoreLink}>
+              {a.label}
+            </SmartLink>
+          ))}
         </p>
       </div>
-
+      <a className={styles.scrollCue} href="#capabilities" aria-label="Scroll to capabilities">
+        <span aria-hidden="true" />
+      </a>
     </header>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* API path cards                                                        */
+/* Capabilities: lead with the solution; the problem it solves follows.  */
+/* Body text is the live capability text, unchanged.                     */
 /* ------------------------------------------------------------------ */
 
-type ApiCardProps = {
-  badge: string;
-  badgeVariant: 'active' | 'legacy' | 'new' | 'catalog' | 'mcp';
-  title: string;
-  description: string;
-  bullets: string[];
-  to?: string;
-  href?: string;
-  linkLabel: string;
-};
+type Capability = { solution: string; answer: string; problem: string; capability: string };
 
-function ApiCard({ badge, badgeVariant, title, description, bullets, to, href, linkLabel }: ApiCardProps): ReactNode {
-  const cardVariantClass =
-    badgeVariant === 'active'  ? styles.cardActive :
-    badgeVariant === 'new'     ? styles.cardNew :
-    badgeVariant === 'catalog' ? styles.cardCatalog :
-    badgeVariant === 'mcp'     ? styles.cardMcp :
-    styles.cardLegacy;
+const capabilities: Capability[] = [
+  {
+    solution: 'One API for every trading partner connection.',
+    answer: 'AS2, SFTP, FTPS, OFTP, X.400, ebXML, and X12.56 VAN interconnects, unified behind a single API.',
+    problem: 'Every trading partner wants a different connection.',
+    capability: 'Protocol Support',
+  },
+  {
+    solution: 'Route any format to any partner.',
+    answer: 'Route X12, EDIFACT, XML, JSON, and custom formats between trading partners without conversion constraints.',
+    problem: 'Every partner sends a different format.',
+    capability: 'Format Flexibility',
+  },
+  {
+    solution: 'Onboard partners in code.',
+    answer: 'Create, configure, and manage trading partner mailboxes programmatically. No support tickets, no waiting.',
+    problem: 'Onboarding a partner waits on a ticket.',
+    capability: 'Mailbox Management',
+  },
+  {
+    solution: 'See every document, end to end.',
+    answer: 'Track every interchange end-to-end. Eliminate blind spots with live status, delivery receipts, and event callbacks.',
+    problem: 'Nobody can say where a document went.',
+    capability: 'Document Tracking',
+  },
+  {
+    solution: 'B2B that looks like your product.',
+    answer: 'Brand the experience as your own. Embed provisioning, monitoring, and operations directly into your platform UI.',
+    problem: 'Your customers want B2B inside your product.',
+    capability: 'Platform Integration',
+  },
+  {
+    solution: 'Let events drive the workflow.',
+    answer: 'Define workflows triggered by document arrival, error conditions, or trading partner events via callbacks.',
+    problem: 'Exceptions still need a person watching.',
+    capability: 'Automation',
+  },
+];
 
-  const badgeVariantClass =
-    badgeVariant === 'legacy'  ? styles.badgeLegacy :
-    badgeVariant === 'new'     ? styles.badgeNew :
-    badgeVariant === 'catalog' ? styles.badgeCatalog :
-    badgeVariant === 'mcp'     ? styles.badgeMcp :
-    undefined;
-
+function Capabilities(): ReactNode {
   return (
-    <div className={clsx('col col--3', styles.cardCol)}>
-      <div className={clsx(styles.card, cardVariantClass)}>
-        <span className={clsx(styles.badge, badgeVariantClass)}>
-          {badge}
-        </span>
-        <Heading as="h3" className={styles.cardTitle}>{title}</Heading>
-        <p className={styles.cardDesc}>{description}</p>
-        <ul className={styles.cardBullets}>
-          {bullets.map((b, i) => <li key={i}>{b}</li>)}
-        </ul>
-        <div className={styles.cardFooter}>
-          {href ? (
-            <a className="button button--primary button--sm" href={href} target="_blank" rel="noopener noreferrer">{linkLabel}</a>
-          ) : (
-            <Link className="button button--primary button--sm" to={to!}>{linkLabel}</Link>
-          )}
-        </div>
+    <section id="capabilities" className={styles.section}>
+      <div className="container">
+        <Eyebrow>Why build on ECGrid</Eyebrow>
+        <Heading as="h2" className={styles.sectionTitle}>
+          The hard parts of B2B, <em>already built.</em>
+        </Heading>
+        <p className={styles.sectionSub}>
+          ECGrid functions as an API-first EDI communication switch serving ISVs, SaaS platforms, and integration providers.
+        </p>
+        <ol className={styles.capGrid}>
+          {capabilities.map((c, i) => (
+            <li key={c.capability} className={clsx(styles.card, styles.paperCard)}>
+              <span className={styles.cardIndex}>{`${String(i + 1).padStart(2, '0')} · ${c.capability}`}</span>
+              <Heading as="h3" className={styles.capTitle}>{c.solution}</Heading>
+              <p className={styles.capAnswer}>{c.answer}</p>
+              <p className={styles.capProblem}><span>Solves</span>{c.problem}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+    </section>
   );
 }
 
-const apiCards: ApiCardProps[] = [
+/* ------------------------------------------------------------------ */
+/* Choose your API (card text from the live portal)                      */
+/* ------------------------------------------------------------------ */
+
+type ApiCard = Target & {
+  title: string;
+  description: string;
+  bullets: string[];
+  linkLabel: string;
+};
+
+const apiCards: ApiCard[] = [
   {
-    badge: 'v2.6 — Active',
-    badgeVariant: 'active',
     title: 'REST API',
     description: 'JSON over HTTPS, stateless, and callable from any language or platform. Actively developed with new features and endpoints.',
     bullets: [
@@ -139,11 +182,9 @@ const apiCards: ApiCardProps[] = [
       'Base URL: rest.ecgrid.io',
     ],
     to: '/docs/rest-api/overview',
-    linkLabel: 'REST API Reference →',
+    linkLabel: 'REST API Reference',
   },
   {
-    badge: 'v4.1 — Established',
-    badgeVariant: 'legacy',
     title: 'ECGridOS SOAP API',
     description: 'Full WSDL-based SOAP API with equivalent coverage across all platform resources. Stable and production-ready.',
     bullets: [
@@ -153,11 +194,9 @@ const apiCards: ApiCardProps[] = [
       'Base URL: os.ecgrid.io/v4.1/prod/ECGridOS.asmx',
     ],
     to: '/docs/soap-api/overview',
-    linkLabel: 'SOAP API Reference →',
+    linkLabel: 'SOAP API Reference',
   },
   {
-    badge: 'v1 — Active',
-    badgeVariant: 'new',
     title: 'Transformation API',
     description: 'AI-powered EDI transformation, mapping, and business process automation. Connect ERPs, automate document flows, and manage trading partner certifications.',
     bullets: [
@@ -166,12 +205,10 @@ const apiCards: ApiCardProps[] = [
       'ERP connections: SAP, Business Central, Infor, Zoho',
       'Base URL: simplify.ecgrid.com',
     ],
-    href: 'https://simplify.ecgrid.com/swagger/index.html',
-    linkLabel: 'Transformation API Reference →',
+    to: '/docs/simplify-api/overview',
+    linkLabel: 'Transformation API Reference',
   },
   {
-    badge: 'v1 — New',
-    badgeVariant: 'catalog',
     title: 'Data Sync & Catalog API',
     description: 'Product catalog management and B2B data sharing. Publish product catalogs, manage subscriptions, and synchronize product data with trading partners.',
     bullets: [
@@ -181,104 +218,90 @@ const apiCards: ApiCardProps[] = [
       'Base URL: globalproductaccess.com',
     ],
     href: 'https://globalproductaccess.com/swagger/index.html',
-    linkLabel: 'Catalog API Reference →',
+    linkLabel: 'Catalog API Reference',
   },
   {
-    badge: 'New',
-    badgeVariant: 'mcp',
     title: 'ECGrid MCP',
-    description: 'Connect any MCP-compatible AI tool directly to your ECGrid account. Natural language access to ECGrid Connectivity, GPA DataSync, and Translation services — one connection, every product.',
+    description: 'Connect any MCP-compatible AI tool directly to your ECGrid account. Natural language access to ECGrid Connectivity, GPA DataSync, and Translation services: one connection, every product.',
     bullets: [
-      '37 Connectivity tools · 5 GPA DataSync tools · mcp.ecgrid.io',
+      'Connectivity, GPA DataSync, and Translation tools · mcp.ecgrid.io',
       'Interactive UI components in Claude Desktop and Claude.ai',
     ],
     to: '/docs/mcp/overview',
-    linkLabel: 'MCP Reference →',
+    linkLabel: 'MCP Reference',
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Capability cards                                                      */
-/* ------------------------------------------------------------------ */
-
-type CapabilityProps = {
-  icon: string;
-  title: string;
-  description: string;
-};
-
-function CapabilityCard({ icon, title, description }: CapabilityProps): ReactNode {
+function Apis(): ReactNode {
   return (
-    <div className={clsx('col col--4', styles.capCol)}>
-      <div className={styles.capCard}>
-        <span className={styles.capIcon}>{icon}</span>
-        <strong className={styles.capTitle}>{title}</strong>
-        <p className={styles.capDesc}>{description}</p>
+    <section className={clsx(styles.section, styles.sectionAlt)}>
+      <div className="container">
+        <Eyebrow>The reference</Eyebrow>
+        <Heading as="h2" className={clsx(styles.sectionTitle, styles.sectionTitleWide)}>
+          APIs across every plane. <em>One programmable infrastructure.</em>
+        </Heading>
+        <div className={styles.apiGrid}>
+          {apiCards.map((c) => (
+            <SmartLink key={c.title} to={c.to} href={c.href} className={clsx(styles.card, styles.surfaceCard, styles.apiCard)}>
+              <Heading as="h3" className={styles.apiTitle}>{c.title}</Heading>
+              <p className={styles.apiDesc}>{c.description}</p>
+              <ul className={styles.apiBullets}>
+                {c.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+              <span className={styles.cardLink}>{c.linkLabel}</span>
+            </SmartLink>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-const capabilities: CapabilityProps[] = [
-  {
-    icon: '📦',
-    title: 'Mailbox Management',
-    description: 'Create, configure, and manage trading partner mailboxes programmatically. No support tickets, no waiting.',
-  },
-  {
-    icon: '📡',
-    title: 'Document Tracking',
-    description: 'Track every interchange end-to-end. Eliminate blind spots with live status, delivery receipts, and event callbacks.',
-  },
-  {
-    icon: '🔗',
-    title: 'Protocol Support',
-    description: 'AS2, SFTP, FTPS, OFTP, X.400, ebXML, and X12.56 VAN interconnects — unified behind a single API.',
-  },
-  {
-    icon: '🔄',
-    title: 'Format Flexibility',
-    description: 'Route X12, EDIFACT, XML, JSON, and custom formats between trading partners without conversion constraints.',
-  },
-  {
-    icon: '🏗️',
-    title: 'Platform Integration',
-    description: 'Brand the experience as your own. Embed provisioning, monitoring, and operations directly into your platform UI.',
-  },
-  {
-    icon: '⚡',
-    title: 'Automation',
-    description: 'Define workflows triggered by document arrival, error conditions, or trading partner events via callbacks.',
-  },
+/* ------------------------------------------------------------------ */
+/* Proof (heading as on ecgrid.com; metrics verbatim from the ECGrid brand guide) */
+/* ------------------------------------------------------------------ */
+
+const metrics = [
+  { value: '400K+', label: 'Trading relationships' },
+  { value: '25,000+', label: 'Hosted Endpoints' },
+  { value: '25+', label: 'Years in production' },
+  { value: '99.996%', label: '2025 network uptime' },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Nav cards + quick links                                               */
-/* ------------------------------------------------------------------ */
-
-type NavCardProps = { title: string; description: string; to: string };
-
-function NavCard({ title, description, to }: NavCardProps): ReactNode {
+function Proof(): ReactNode {
   return (
-    <div className={clsx('col col--4', styles.navCardCol)}>
-      <Link className={styles.navCard} to={to}>
-        <strong>{title}</strong>
-        <span>{description}</span>
-      </Link>
-    </div>
+    <section className={clsx(styles.band, styles.proof)}>
+      <div className="container">
+        <Heading as="h2" className={styles.proofTitle}>
+          Infrastructure-grade reliability.{' '}<br /><em>More than 25 years of proof.</em>
+        </Heading>
+        <dl className={styles.metrics}>
+          {metrics.map((m) => (
+            <div key={m.label} className={styles.metric}>
+              <dt className={styles.metricValue}>{m.value}</dt>
+              <dd className={styles.metricLabel}>{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 
-const navCards: NavCardProps[] = [
+/* ------------------------------------------------------------------ */
+/* Start here: nav cards + quick links (live text)                       */
+/* ------------------------------------------------------------------ */
+
+const navCards = [
   { title: 'Getting Started', description: 'Platform overview, API keys, and quick-start guides', to: '/docs/getting-started/platform-overview' },
   { title: 'Common Operations', description: 'Step-by-step workflows: poll, upload, download, onboard', to: '/docs/common-operations/overview' },
   { title: 'Code Samples', description: 'Six .NET 10 sample projects for REST and SOAP', to: '/docs/code-samples/overview' },
 ];
 
 const quickLinks = [
-  { label: 'Quick Start — REST', to: '/docs/getting-started/quick-start-rest' },
-  { label: 'Quick Start — SOAP', to: '/docs/getting-started/quick-start-soap' },
-  { label: 'Quick Start — MCP', to: '/docs/mcp/quick-start' },
+  { label: 'Quick Start · REST', to: '/docs/getting-started/quick-start-rest' },
+  { label: 'Quick Start · SOAP', to: '/docs/getting-started/quick-start-soap' },
+  { label: 'Quick Start · MCP', to: '/docs/mcp/quick-start' },
   { label: 'Authentication & API Keys', to: '/docs/getting-started/authentication' },
   { label: 'Poll Inbound Files', to: '/docs/common-operations/poll-inbound-files' },
   { label: 'Upload EDI Files', to: '/docs/common-operations/upload-a-file' },
@@ -286,67 +309,103 @@ const quickLinks = [
   { label: 'Error Codes', to: '/docs/appendix/error-codes' },
 ];
 
+function StartHere(): ReactNode {
+  return (
+    <section className={styles.section}>
+      <div className="container">
+        <Eyebrow>Start here</Eyebrow>
+        <Heading as="h2" className={styles.sectionTitle}>
+          From first call <em>to production.</em>
+        </Heading>
+        <div className={styles.navGrid}>
+          {navCards.map((n, i) => (
+            <Link key={n.title} className={clsx(styles.card, styles.surfaceCard, styles.navCard)} to={n.to}>
+              <span className={styles.cardIndex}>{`Step ${String(i + 1).padStart(2, '0')}`}</span>
+              <strong>{n.title}</strong>
+              <span className={styles.navDesc}>{n.description}</span>
+            </Link>
+          ))}
+        </div>
+        <Heading as="h3" className={styles.quickHeading}>Quick Links</Heading>
+        <div className={styles.quickGrid}>
+          {quickLinks.map((l) => (
+            <Link key={l.label} to={l.to} className={styles.quickLink}>{l.label}</Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Closing CTA                                                           */
+/* ------------------------------------------------------------------ */
+
+function Closing(): ReactNode {
+  return (
+    <section className={clsx(styles.band, styles.closing)}>
+      <div className={clsx('container', styles.closingInner)}>
+        <Heading as="h2" className={styles.closingTitle}>
+          Build on <em>25+ years{' '}<br />of production infrastructure.</em>
+        </Heading>
+        <div className={styles.heroButtons}>
+          <Link className={clsx(styles.btn, styles.btnPrimary, styles.btnArrow)} to="/docs/getting-started/platform-overview">
+            Get Started
+          </Link>
+          <a className={clsx(styles.btn, styles.btnGhost)} href="https://developer.ecgrid.com/developer-registration">
+            Join a Developer Program
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Page                                                                  */
 /* ------------------------------------------------------------------ */
 
+const SITE_DESCRIPTION =
+  'API-first EDI. Connect your application to the entire ECGrid network. REST and SOAP API documentation by Loren Data Corp.';
+
+// Structured data for search and answer engines. The Organization matches
+// the one ecgrid.com publishes (name ECGrid, url https://ecgrid.com/).
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://ecgrid.com/#organization',
+      name: 'ECGrid',
+      url: 'https://ecgrid.com/',
+      logo: 'https://api.ecgridos.io/img/favicon-192x192.png',
+      parentOrganization: { '@type': 'Organization', name: 'Loren Data Corp.' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://api.ecgridos.io/#website',
+      url: 'https://api.ecgridos.io/',
+      name: 'ECGrid Developer Documentation Portal',
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en',
+      publisher: { '@id': 'https://ecgrid.com/#organization' },
+    },
+  ],
+};
+
 export default function Home(): ReactNode {
   return (
-    <Layout
-      title="ECGrid Developer Documentation Portal"
-      description="API-first EDI. Connect your application to the entire ECGrid network. REST API v2.6 and ECGridOS SOAP API v4.1 documentation by Loren Data Corp.">
+    <Layout title="API-first EDI" description={SITE_DESCRIPTION}>
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      </Head>
       <Hero />
-
       <main>
-        {/* Choose your API */}
-        <section className={styles.apiSection}>
-          <div className="container">
-            <Heading as="h2" className={styles.sectionHeading}>Choose Your API</Heading>
-            <div className="row">
-              {apiCards.map((card, i) => <ApiCard key={i} {...card} />)}
-            </div>
-          </div>
-        </section>
-
-        {/* Platform capabilities — Dark Navy panel */}
-        <section className={styles.capSection}>
-          <div className="container">
-            <Heading as="h2" className={styles.sectionHeading}>Platform Capabilities</Heading>
-            <p className={styles.sectionSub}>
-              ECGrid functions as an API-first EDI communication switch serving ISVs, SaaS platforms, and integration providers.
-            </p>
-            <div className="row">
-              {capabilities.map((cap, i) => <CapabilityCard key={i} {...cap} />)}
-            </div>
-          </div>
-        </section>
-
-        {/* Navigation */}
-        <section className={styles.navSection}>
-          <div className="container">
-            <div className="row">
-              {navCards.map((card, i) => <NavCard key={i} {...card} />)}
-            </div>
-          </div>
-        </section>
-
-        {/* Quick links — Dark Navy band */}
-        <section className={styles.quickSection}>
-          <div className="container">
-            <Heading as="h2" className={styles.quickHeading}>Quick Links</Heading>
-            <div className={styles.quickGrid}>
-              {quickLinks.map((link, i) =>
-                link.href ? (
-                  <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className={styles.quickLink}>
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link key={i} to={link.to!} className={styles.quickLink}>{link.label}</Link>
-                )
-              )}
-            </div>
-          </div>
-        </section>
+        <Capabilities />
+        <Apis />
+        <Proof />
+        <StartHere />
+        <Closing />
       </main>
     </Layout>
   );

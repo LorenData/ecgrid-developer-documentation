@@ -11,6 +11,9 @@
 // 2026-05-14: Switch to custom domain api.ecgridos.io; add CNAME; set baseUrl to / - Greg Kolinski
 // 2026-07-06: Add MCP navbar item, footer Documentation entry, and footer Live References entry - Greg Kolinski
 // 2026-11-19: Replace Transformation API Swagger navbar link with a dropdown (API List and functions, SDK) - NguyenLeVy13
+// 2026-11-30: New face — ECGrid logo (light/dark variants), dark code theme matched to Carbon Network; nav, routes and footer links unchanged - Charles
+// 2026-11-30: ecgrid.com favicon set (favicon.ico, 32 and 192 PNG, apple-touch-icon) via favicon + headTags - Charles
+// 2026-12-07: Merge 2026-11-30 new-face patch onto main; preserve Transformation API dropdown - Greg Kolinski
 
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
@@ -20,6 +23,12 @@ const config: Config = {
   title: "ECGrid Developer Documentation Portal",
   tagline: "REST and SOAP API documentation for the ECGrid B2B platform",
   favicon: "img/favicon.ico",
+  // Same icon set as ecgrid.com.
+  headTags: [
+    { tagName: "link", attributes: { rel: "icon", type: "image/png", sizes: "32x32", href: "/img/favicon-32x32.png" } },
+    { tagName: "link", attributes: { rel: "icon", type: "image/png", sizes: "192x192", href: "/img/favicon-192x192.png" } },
+    { tagName: "link", attributes: { rel: "apple-touch-icon", sizes: "180x180", href: "/img/apple-touch-icon.png" } },
+  ],
 
   future: {
     v4: true,
@@ -99,8 +108,10 @@ const config: Config = {
       title: "Developer Portal",
       logo: {
         alt: "ECGrid",
-        src: "img/ecgrid-network.svg",
-        style: { height: "32px", width: "auto" },
+        src: "img/logo-ecgrid-primary-light.svg",
+        srcDark: "img/logo-ecgrid-primary-dark.svg",
+        width: 78,
+        height: 28,
       },
       items: [
         {
@@ -230,7 +241,7 @@ const config: Config = {
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ["csharp", "markup", "bash", "json"],
     },
   } satisfies Preset.ThemeConfig,

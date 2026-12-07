@@ -1,499 +1,451 @@
-/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: ECGrid branded homepage styles - Greg Kolinski
-   | 2026-05-08: Apply ECGrid UI Standards palette, logo-forward hero, section accents - Greg Kolinski
-   | 2026-05-12: Add Transformation API card variant (cardNew/badgeNew/newPill) - Greg Kolinski
-   | 2026-05-12: Add Catalog API card variant (cardCatalog/badgeCatalog/catalogPill) - Greg Kolinski
-   | 2026-07-06: Add MCP card variant (cardMcp/badgeMcp/mcpPill) - Greg Kolinski */
+/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic)
+   | 2026-11-30: New face — homepage styles in the ECGrid family look (Carbon Network tokens from src/css/custom.css); hover behavior, radii and hero scaling match ecgrid.com; replaces the 2026-05 to 2026-07 homepage styles - Charles */
 
 /* ---------------------------------------------------------------
-   ECGrid palette — local aliases
+   Dark bands (hero, proof, closing) stay dark in both themes,
+   like the family sites. Everything else follows the theme.
    --------------------------------------------------------------- */
-:local {
-  --navy:        #233746;
-  --teal:        #014f6e;
-  --blue:        #0080bc;
-  --silver:      #a3bcc4;
-  --yellow:      #b9bc10;
-  --olive:       #999500;
-  --red:         #e31d1a;
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--cn-primary-dark);
+  color: var(--cn-stone);
+  --band-ink-dim: rgba(241, 239, 233, 0.72);
+  --band-hairline: rgba(241, 239, 233, 0.1);
 }
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(241, 239, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 239, 233, 0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at center top, #000 0%, rgba(0, 0, 0, 0.25) 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center top, #000 0%, rgba(0, 0, 0, 0.25) 75%);
+  pointer-events: none;
+}
+.band > * { position: relative; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cn-eyebrow);
+  margin: 0 0 1rem;
+}
+.band .eyebrow { color: var(--cn-signal-green); }
+
+/* Italic green emphasis on the turn of phrase (as on ecgrid.com) */
+.section h2 em { font-style: italic; color: var(--cn-eyebrow); }
+.band h1 em, .band h2 em { font-style: italic; color: var(--cn-signal-green); }
 
 /* ---------------------------------------------------------------
-   Hero
+   Buttons (ecgrid.com .btn-primary / .btn-ghost)
+   --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+}
+.btnPrimary {
+  background: var(--cn-signal-green);
+  color: var(--cn-primary-dark) !important;
+  font-weight: 700;
+  border: 1px solid var(--cn-signal-green);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btnPrimary:hover { transform: translateY(-1px); box-shadow: 0 10px 32px rgba(34, 197, 94, 0.3); }
+.btnArrow::after { content: '→'; transition: transform 0.15s; }
+.btnArrow:hover::after { transform: translateX(3px); }
+.btnGhost {
+  background: transparent;
+  color: var(--cn-stone) !important;
+  font-weight: 400;
+  border: 1px solid rgba(241, 239, 233, 0.16);
+  transition: background 0.2s, border-color 0.2s;
+}
+.btnGhost:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.28); }
+
+/* ---------------------------------------------------------------
+   Hero: fills the first screen (1080p included) below the navbar,
+   type scales with the viewport height like ecgrid.com's hero.
    --------------------------------------------------------------- */
 .hero {
-  background: #233746; /* ECGrid Dark Navy */
-  color: white;
-  overflow: hidden;
-}
-
-.heroInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2.5rem 1rem 3rem;
-}
-
-/* Logo — white oval so native SVG colors show on Dark Navy */
-.heroLogoWrap {
-  margin-bottom: 1.75rem;
-  background: white;
-  border-radius: 8px;
-  padding: 3rem 4.5rem;
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  min-height: calc(100svh - var(--ifm-navbar-height));
   display: flex;
   align-items: center;
+  padding: clamp(3rem, 6vh, 5rem) 0 clamp(4.5rem, 9vh, 6.5rem);
+  border-bottom: 1px solid var(--band-hairline);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: min(900px, 90vw);
+  height: min(900px, 90vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.18) 0%, rgba(34, 197, 94, 0.08) 35%, transparent 75%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+.heroInner { text-align: center; max-width: 76rem; z-index: 1; }
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, min(7.2vw, 10.5vh), 8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--cn-stone);
+  margin: 0 auto clamp(1.5rem, 3.5vh, 2.75rem);
+}
+.heroTitle em { display: block; }
+.heroSub {
+  font-size: clamp(1.05rem, 2.1vh, 1.375rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--band-ink-dim);
+  max-width: 50rem;
+  margin: 0 auto clamp(1.75rem, 4.5vh, 3rem);
+}
+.heroButtons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.heroMore {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.4rem 1.25rem;
+  margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+  font-size: 0.95rem;
+  color: var(--band-ink-dim);
+}
+.heroMoreLink {
+  color: var(--cn-stone);
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 239, 233, 0.3);
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.heroMoreLink:hover { color: var(--cn-signal-green); text-decoration-color: currentColor; }
+.scrollCue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 1px solid rgba(241, 239, 233, 0.28);
+  border-radius: 14px;
+  z-index: 1;
+  transition: border-color 0.2s;
+}
+.scrollCue:hover { border-color: var(--cn-signal-green); }
+.scrollCue span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--cn-signal-green);
+  animation: cue 1.8s ease-in-out infinite;
+}
+@keyframes cue {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
 }
 
-.heroLogoImg {
-  width: 100%;
-  max-width: 320px;
+/* ---------------------------------------------------------------
+   Sections (follow the theme)
+   --------------------------------------------------------------- */
+.section { padding: 5.5rem 0; scroll-margin-top: var(--ifm-navbar-height); }
+.sectionAlt { border-top: 1px solid var(--cn-hairline); }
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 48rem;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+/* Long heading that should hold one line on desktop */
+.sectionTitleWide { max-width: none; }
+@media (min-width: 997px) { .sectionTitleWide { white-space: nowrap; } }
+.sectionSub {
+  max-width: 62rem;
+  text-wrap: pretty;
+  font-size: 1.05rem;
+  color: var(--ifm-color-content-secondary);
+  margin: 0 0 2.5rem;
+}
+
+.cardIndex {
   display: block;
-}
-
-.heroEyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a3bcc4; /* Silver Blue */
-  margin-bottom: 0.6rem;
-}
-
-.heroTitle {
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: white !important;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.heroSubtitle {
-  font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.65;
-  max-width: 620px;
-  margin-bottom: 2rem;
-}
-
-.heroButtons {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.heroButtons .button--outline {
-  color: white;
-  border-color: rgba(255, 255, 255, 0.5);
-}
-.heroButtons .button--outline:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #a3bcc4;
-}
-
-.heroBadge {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-}
-
-.restPill,
-.soapPill,
-.transformPill,
-.catalogPill,
-.mcpPill {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.25em 0.8em;
-  border-radius: 99px;
-}
-
-.restPill {
-  background: rgba(0, 128, 188, 0.3); /* ECGrid Blue tint */
-  color: #a3bcc4;
-  border: 1px solid rgba(0, 128, 188, 0.5);
-}
-
-.soapPill {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.transformPill {
-  background: rgba(185, 188, 16, 0.2); /* Yellow-Green tint */
-  color: #b9bc10;
-  border: 1px solid rgba(185, 188, 16, 0.45);
-}
-
-.catalogPill {
-  background: rgba(1, 79, 110, 0.3); /* Teal tint */
-  color: #a3bcc4;
-  border: 1px solid rgba(1, 79, 110, 0.6);
-}
-
-.mcpPill {
-  background: rgba(242, 101, 34, 0.25); /* ECGrid Orange tint */
-  color: #F26522;
-  border: 1px solid rgba(242, 101, 34, 0.5);
+  color: var(--cn-eyebrow);
+  margin-bottom: 0.9rem;
 }
 
 /* ---------------------------------------------------------------
-   Shared section heading + accent underline
+   Cards: ecgrid.com hover (lift, green border, shadow, 2px top rule)
    --------------------------------------------------------------- */
-.sectionHeading {
-  font-size: 1.6rem !important;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  display: inline-block; /* so ::after width matches text width */
-}
-
-/* Yellow-Green accent underline on headings */
-.sectionHeading::after {
-  content: '';
-  display: block;
-  width: 44px;
-  height: 3px;
-  background: #b9bc10; /* ECGrid Yellow-Green */
-  margin-top: 0.4rem;
-  border-radius: 2px;
-}
-
-.sectionSub {
-  color: var(--ifm-color-emphasis-600);
-  margin-bottom: 1.75rem;
-  max-width: 680px;
-}
-
-/* ---------------------------------------------------------------
-   API cards
-   --------------------------------------------------------------- */
-.apiSection {
-  padding: 3.5rem 0 2rem;
-  border-top: 4px solid #014f6e; /* ECGrid Teal top border */
-}
-
-.cardCol {
-  margin-bottom: 1.5rem;
-}
-
 .card {
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-left-width: 4px;
-  border-radius: 0 10px 10px 0;
-  padding: 1.75rem;
-  height: 100%;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  background: var(--ifm-card-background-color, #fff);
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  border-radius: 12px;
+  text-decoration: none !important;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-
-/* REST card — ECGrid Blue accent */
-.cardActive {
-  border-left-color: #0080bc;
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cn-signal-green);
+  opacity: 0;
+  transition: opacity 0.3s;
 }
+.card:hover { transform: translateY(-2px); }
+.card:hover::before { opacity: 1; }
 
-/* SOAP card — ECGrid Olive accent */
-.cardLegacy {
-  border-left-color: #999500;
+/* Paper cards (ecgrid.com .paper-card): stone in dark, white in light */
+.paperCard {
+  padding: 32px 28px;
+  background: #ffffff;
+  color: var(--cn-primary-dark);
+  border: 1px solid rgba(22, 26, 29, 0.12);
+  box-shadow: 0 1px 0 rgba(22, 26, 29, 0.08);
 }
-
-/* Transformation card — ECGrid Yellow-Green accent */
-.cardNew {
-  border-left-color: #b9bc10;
+html[data-theme='dark'] .paperCard { background: var(--cn-stone); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.paperCard:hover {
+  border-color: rgba(22, 163, 74, 0.5);
+  box-shadow: 0 12px 32px rgba(22, 26, 29, 0.14), 0 0 0 1px rgba(34, 197, 94, 0.18);
 }
-
-/* Catalog card — ECGrid Teal accent */
-.cardCatalog {
-  border-left-color: #014f6e;
+html[data-theme='dark'] .paperCard:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(34, 197, 94, 0.18);
 }
+.paperCard .cardIndex { color: var(--cn-green-ink); }
 
-/* MCP card — ECGrid Orange accent */
-.cardMcp {
-  border-top: 4px solid #F26522;
+/* Surface cards (ecgrid.com .nav-card / .ip-card) */
+.surfaceCard {
+  background: var(--ifm-card-background-color);
+  color: var(--ifm-color-content) !important;
+  border: 1px solid var(--cn-hairline-strong);
 }
-
-.card:hover {
-  box-shadow: 0 4px 20px rgba(35, 55, 70, 0.12);
-  border-color: var(--ifm-color-emphasis-300);
+.surfaceCard:hover {
+  border-color: rgba(34, 197, 94, 0.32);
+  box-shadow: 0 12px 32px rgba(22, 26, 29, 0.12);
 }
+html[data-theme='dark'] .surfaceCard:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
 
-.cardActive:hover {
-  border-left-color: #0080bc;
-}
-
-.cardLegacy:hover {
-  border-left-color: #999500;
-}
-
-.cardNew:hover {
-  border-left-color: #b9bc10;
-}
-
-.cardCatalog:hover {
-  border-left-color: #014f6e;
-}
-
-.cardMcp:hover {
-  border-top-color: #F26522;
-}
-
-.badge {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
+/* Card link label with nudging arrow (ecgrid.com .card-link) */
+.cardLink {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.25em 0.7em;
-  border-radius: 4px;
-  color: white;
-  width: fit-content;
+  color: var(--ifm-color-primary);
+}
+.cardLink::after { content: '→'; transition: transform 0.2s; }
+.card:hover .cardLink::after { transform: translateX(3px); }
+
+/* Capabilities */
+.capGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.capGrid > li { margin: 0; }
+.capTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--cn-primary-dark);
+  margin: 0 0 0.75rem;
+}
+.capAnswer { font-size: 0.98rem; line-height: 1.55; color: #3a4350; margin: 0 0 1.25rem; flex: 1; }
+.capProblem {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(22, 26, 29, 0.12);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--cn-mid-gray);
+}
+.capProblem span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-green-ink);
   margin-bottom: 0.25rem;
 }
 
-.badge:not(.badgeLegacy) {
-  background: #0080bc; /* ECGrid Blue */
+/* API cards: core APIs (REST, SOAP) wide, the other three below */
+.apiGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
 }
-
-.badgeLegacy {
-  background: #999500; /* ECGrid Olive */
-}
-
-.badge.badgeNew {
-  background: #b9bc10; /* ECGrid Yellow-Green */
-  color: #233746;      /* Dark navy for contrast */
-}
-
-.badge.badgeCatalog {
-  background: #014f6e; /* ECGrid Teal */
-  color: white;
-}
-
-.badge.badgeMcp {
-  background: #F26522; /* ECGrid Orange */
-  color: #fff;
-}
-
-.cardTitle {
-  font-size: 1.25rem !important;
-  margin: 0 !important;
-}
-
-.cardDesc {
-  color: var(--ifm-color-emphasis-700);
-  margin: 0;
-}
-
-.cardBullets {
-  flex: 1;
-  margin: 0.25rem 0 0;
-  padding-left: 1.1rem;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.875rem;
-}
-
-.cardBullets li {
-  margin-bottom: 0.3rem;
-}
-
-.cardFooter {
-  margin-top: 1.25rem;
-}
+.apiCard { grid-column: span 2; padding: 32px 28px; }
+.apiCard:nth-child(-n + 2) { grid-column: span 3; }
+.apiTitle { font-family: var(--font-display); font-weight: 500; font-size: 1.55rem; margin: 0 0 0.6rem; }
+.apiDesc { font-size: 0.97rem; color: var(--ifm-color-content-secondary); margin: 0 0 1rem; }
+.apiBullets { padding-left: 1.1rem; margin: 0 0 1.5rem; font-size: 0.9rem; }
+.apiBullets li { margin-bottom: 0.3rem; }
+.apiBullets li::marker { color: var(--ifm-color-primary); }
 
 /* ---------------------------------------------------------------
-   Platform capabilities — Dark Navy panel
+   Proof band
    --------------------------------------------------------------- */
-.capSection {
-  padding: 3rem 0 3.5rem;
-  background: #233746; /* ECGrid Dark Navy */
-  position: relative;
+.proof { padding: 5rem 0; border-top: 1px solid var(--band-hairline); border-bottom: 1px solid var(--band-hairline); }
+.proofTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cn-stone);
+  margin: 0 0 3rem;
 }
-
-/* Silver Blue top border */
-.capSection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #0080bc 0%, #a3bcc4 50%, #0080bc 100%);
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
 }
-
-/* Heading + sub on dark bg */
-.capSection .sectionHeading {
-  color: white;
-}
-
-.capSection .sectionSub {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.capCol {
-  margin-bottom: 1.25rem;
-}
-
-.capCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.25rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(163, 188, 196, 0.25); /* Silver Blue at low opacity */
-  height: 100%;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.capCard:hover {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(163, 188, 196, 0.5);
-}
-
-.capIcon {
-  font-size: 1.3rem;
+.metric { margin: 0; }
+.metricValue {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4rem);
   line-height: 1;
-  width: 2.4rem;
-  height: 2.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: rgba(0, 128, 188, 0.25); /* Blue tint */
-  border: 1px solid rgba(0, 128, 188, 0.35);
-  margin-bottom: 0.4rem;
+  color: var(--cn-stone);
+  margin: 0 0 0.6rem;
 }
-
-.capTitle {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #a3bcc4; /* ECGrid Silver Blue */
-}
-
-.capDesc {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
+.metricLabel {
   margin: 0;
-  line-height: 1.55;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--band-ink-dim);
 }
 
 /* ---------------------------------------------------------------
-   Navigation cards
+   Start here
    --------------------------------------------------------------- */
-.navSection {
-  padding: 2.5rem 0;
-  border-top: 4px solid #a3bcc4; /* Silver Blue top border */
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
 }
-
-.navCardCol {
-  margin-bottom: 1rem;
-}
-
-.navCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-top: 4px solid #014f6e; /* Teal top accent per card */
-  border-radius: 0 0 8px 8px;
-  background: var(--ifm-background-color);
-  color: var(--ifm-color-content) !important;
-  text-decoration: none !important;
-  height: 100%;
-  transition: box-shadow 0.15s ease, border-top-color 0.15s ease;
-}
-
-.navCard:hover {
-  box-shadow: 0 4px 16px rgba(35, 55, 70, 0.1);
-  border-top-color: #0080bc;
-}
-
-.navCard strong {
-  font-size: 1rem;
-  color: #014f6e; /* ECGrid Teal */
-}
-
-.navCard span {
-  font-size: 0.875rem;
-  color: var(--ifm-color-emphasis-700);
-}
-
-/* ---------------------------------------------------------------
-   Quick links — Dark Navy band
-   --------------------------------------------------------------- */
-.quickSection {
-  background: #233746; /* ECGrid Dark Navy */
-  padding: 2.5rem 0;
-  position: relative;
-}
-
-.quickSection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #b9bc10 0%, #999500 50%, #b9bc10 100%);
-}
-
+.navCard { gap: 0.4rem; padding: 28px 28px 26px; }
+.navCard strong { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; }
+.navDesc { color: var(--ifm-color-content-secondary); font-size: 0.95rem; }
 .quickHeading {
-  font-size: 1.2rem !important;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cn-eyebrow);
+  margin: 3.5rem 0 1rem;
 }
-
 .quickGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 0.5rem 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 1.5rem;
 }
-
+/* Rows slide in on hover (ecgrid.com .why-item) */
 .quickLink {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #a3bcc4 !important; /* Silver Blue on Dark Navy */
+  display: block;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--cn-hairline);
+  color: var(--ifm-color-content) !important;
   text-decoration: none !important;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid rgba(163, 188, 196, 0.2);
-  transition: color 0.1s ease, border-color 0.1s ease;
+  font-size: 0.98rem;
+  transition: padding-left 0.3s, color 0.2s, border-color 0.2s;
 }
+.quickLink::after { content: ' →'; color: var(--ifm-color-primary); }
+.quickLink:hover { padding-left: 12px; color: var(--ifm-color-primary) !important; border-bottom-color: var(--ifm-color-primary); }
 
-.quickLink:hover {
-  color: white !important;
-  border-bottom-color: #b9bc10; /* Yellow-Green on hover */
+/* ---------------------------------------------------------------
+   Closing CTA
+   --------------------------------------------------------------- */
+.closing { padding: 5rem 0; }
+.closingInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.closingTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cn-stone);
+  max-width: none;
+  margin: 0;
 }
 
 /* ---------------------------------------------------------------
-   Responsive
+   Responsive and reduced motion
    --------------------------------------------------------------- */
-@media screen and (max-width: 996px) {
-  .heroLogoImg {
-    max-width: 260px;
-  }
-
-  .heroSubtitle {
-    max-width: 100%;
-  }
+@media (max-width: 996px) {
+  .capGrid, .navGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apiCard, .apiCard:nth-child(-n + 2) { grid-column: span 1; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quickGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-@media screen and (max-width: 768px) {
-  .heroTitle {
-    font-size: 2.1rem;
-  }
-
-  .heroSubtitle {
-    font-size: 1rem;
-  }
+@media (max-width: 640px) {
+  .hero { min-height: 0; padding: 4rem 0 4.5rem; }
+  .scrollCue { display: none; }
+  .section { padding: 4rem 0; }
+  .capGrid, .navGrid, .quickGrid, .apiGrid { grid-template-columns: 1fr; }
+  .heroButtons { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .quickLink, .cardLink::after, .btnArrow::after { transition: none; }
+  .card:hover, .btnPrimary:hover { transform: none; }
+  .scrollCue span { animation: none; opacity: 1; }
 }

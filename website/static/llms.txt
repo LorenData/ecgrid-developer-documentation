@@ -1,0 +1,45 @@
+# ECGrid Developer Documentation Portal
+
+> API documentation for ECGrid, Loren Data Corp's B2B EDI value-added network (VAN). ECGrid functions as an API-first EDI communication switch. Connect an application to the ECGrid B2B network: provision mailboxes, route any-to-any documents, transform and map EDI between standards, and embed enterprise integration directly into a platform. Covers the ECGrid REST API, the ECGridOS SOAP API, the ECGrid MCP server, the Transformation API and the Data Sync & Catalog API.
+
+The REST API is the recommended starting point for new integrations. The SOAP API offers equivalent coverage for existing integrations. The ECGrid MCP server gives MCP-compatible AI tools natural language access to an ECGrid account.
+
+## Getting started
+
+- [Platform overview](https://api.ecgridos.io/docs/getting-started/platform-overview): What ECGrid does and how it routes EDI interchanges between trading partners
+- [Authentication](https://api.ecgridos.io/docs/getting-started/authentication): The REST and SOAP authentication models, credential types and session lifecycle
+- [Quick start: REST](https://api.ecgridos.io/docs/getting-started/quick-start-rest): Check the inbox, download a file and confirm delivery with the REST API
+- [Quick start: SOAP](https://api.ecgridos.io/docs/getting-started/quick-start-soap): SOAP 1.1 over HTTPS, callable from any HTTP client in any language
+- [REST vs SOAP](https://api.ecgridos.io/docs/getting-started/rest-vs-soap): Choosing the right API
+- [Migrating SOAP to REST](https://api.ecgridos.io/docs/getting-started/migrating-soap-to-rest): Moving an existing SOAP integration to REST
+- [Error handling and troubleshooting](https://api.ecgridos.io/docs/getting-started/error-handling-troubleshooting)
+
+## API reference
+
+- [REST API](https://api.ecgridos.io/docs/rest-api/overview): JSON over HTTPS; base URL https://rest.ecgrid.io; OpenAPI at https://rest.ecgrid.io/swagger/index.html
+- [ECGridOS SOAP API](https://api.ecgridos.io/docs/soap-api/overview): XML/SOAP over HTTPS; service at https://os.ecgrid.io/v4.1/prod/ECGridOS.asmx
+- [ECGrid MCP](https://api.ecgridos.io/docs/mcp/overview): MCP server at https://mcp.ecgrid.io; [quick start](https://api.ecgridos.io/docs/mcp/quick-start), [tools](https://api.ecgridos.io/docs/mcp/tools/overview)
+- [Transformation API](https://simplify.ecgrid.com/swagger/index.html): EDI transformation, mapping and business process automation
+- [Data Sync & Catalog API](https://globalproductaccess.com/swagger/index.html): Product catalog management and B2B data sharing
+
+## Common operations
+
+- [Common operations overview](https://api.ecgridos.io/docs/common-operations/overview): Step-by-step workflows to poll, upload, download and onboard, with REST and SOAP side by side
+- [Code samples](https://api.ecgridos.io/docs/code-samples/overview): .NET sample projects for REST and SOAP
+
+## Reference tables
+
+- [Error codes](https://api.ecgridos.io/docs/appendix/error-codes)
+- [Enums](https://api.ecgridos.io/docs/appendix/enums)
+- [Interchange status codes](https://api.ecgridos.io/docs/appendix/interchange-status-codes)
+- [Parcel status codes](https://api.ecgridos.io/docs/appendix/parcel-status-codes)
+
+## Optional
+
+- [REST changelog](https://api.ecgridos.io/docs/changelog/rest-changelog)
+- [SOAP revision history](https://api.ecgridos.io/docs/changelog/soap-revision-history)
+- [MCP release notes](https://api.ecgridos.io/docs/changelog/mcp-release-notes)
+- [Developer program registration](https://developer.ecgrid.com/developer-registration)
+- [ECGrid](https://ecgrid.com)
+
+<!-- AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-30: llms.txt for AI answer engines; summary from the home page, links to section overviews - Charles -->

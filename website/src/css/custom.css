@@ -1,99 +1,342 @@
 /* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: ECGrid brand color overrides replacing Docusaurus defaults - Greg Kolinski
    | 2026-05-08: Apply ECGrid UI Standards — Roboto Condensed font, official palette colors - Greg Kolinski
-   | 2026-07-06: Add mcpPill class for ECGrid MCP hero badge strip - Greg Kolinski */
+   | 2026-07-06: Add mcpPill class for ECGrid MCP hero badge strip - Greg Kolinski
+   | 2026-11-30: New face — Carbon Network palette, EB Garamond display, JetBrains Mono code; fixes dark-mode illegibility (body color was hard-coded #4a4a4a in both themes) - Charles */
 
 /* ---------------------------------------------------------------
-   Roboto Condensed — ECGrid standard typeface (UI Standards §1)
+   Type: the ECGrid brand type stack. Same request the family
+   sites load (mcp.ecgrid.io, developer.ecgrid.com).
    --------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,400&display=swap');
-
-/**
- * ECGrid Developer Documentation Portal — global CSS overrides.
- *
- * Official ECGrid brand palette (ECGrid-UI-Standards-Guide.md):
- *   Dark Navy:    #233746   Silver Blue: #a3bcc4
- *   Teal:         #014f6e   Blue:        #0080bc
- *   Red:          #e31d1a   Olive:       #999500
- *   Yellow-Green: #b9bc10
- *
- * Text colors:
- *   Primary text:  #4a4a4a   Links/emphasis: #014f6e
- *   Secondary:     #7a7a7a   Reverse (dark): #ffffff
- */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,400&family=Roboto:wght@300;400;700&display=swap');
 
 /* ---------------------------------------------------------------
-   Root (light mode) variables
+   Carbon Network tokens (ECGrid brand colors).
+   Rule for this file: text colors come from --ifm-* variables that
+   rebind per theme. Never set a fixed text color on body or prose.
    --------------------------------------------------------------- */
 :root {
-  /* Teal is the link/emphasis color per UI Standards §3 */
-  --ifm-color-primary:         #014f6e;
-  --ifm-color-primary-dark:    #013f58;
-  --ifm-color-primary-darker:  #013750;
-  --ifm-color-primary-darkest: #012536;
-  --ifm-color-primary-light:   #015f84;
-  --ifm-color-primary-lighter: #01678e;
-  --ifm-color-primary-lightest: #017aaa;
+  --cn-canvas: #0e1214;
+  --cn-primary-dark: #161a1d;
+  --cn-surface: #2b3138;
+  --cn-surface-2: #21262b;
+  --cn-surface-3: #1b2024;
+  --cn-mid-gray: #4a5568;
+  --cn-signal-green: #1cb454;
+  --cn-green-light: #bbf7d0;
+  --cn-green-deep: #16a34a;
+  --cn-green-ink: #157d3d;
+  --cn-stone: #f1efe9;
+  --cn-stone-2: #e8e4da;
+  --cn-alert: #ef4444;
 
-  --ifm-font-family-base: 'Roboto Condensed', 'Roboto', sans-serif;
-  --ifm-heading-font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+  --font-display: 'EB Garamond', 'Goudy Old Style', Georgia, serif;
+  --font-sans: 'Roboto Condensed', 'Roboto', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light mode = document register: stone canvas, primary-dark ink, green-ink accent */
+  --ifm-color-primary:          #157d3d;
+  --ifm-color-primary-dark:     #137138;
+  --ifm-color-primary-darker:   #126a34;
+  --ifm-color-primary-darkest:  #0f572b;
+  --ifm-color-primary-light:    #178942;
+  --ifm-color-primary-lighter:  #189046;
+  --ifm-color-primary-lightest: #1ba34f;
+
+  --ifm-background-color: var(--cn-stone);
+  --ifm-background-surface-color: var(--cn-stone);
+  --ifm-color-content: var(--cn-primary-dark);
+  --ifm-color-content-secondary: var(--cn-mid-gray);
+  --ifm-heading-color: var(--cn-primary-dark);
+  --ifm-link-color: var(--cn-green-ink);
+  --ifm-link-hover-color: #0f572b;
+  --ifm-menu-color: #2f3742;
+  --ifm-menu-color-active: var(--cn-green-ink);
+  /* green-ink only clears AA on plain stone, so no tint behind active or striped text in light */
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: rgba(22, 26, 29, 0.05);
+  --ifm-toc-link-color: var(--cn-mid-gray);
+  --ifm-toc-border-color: rgba(22, 26, 29, 0.12);
+  --ifm-hr-background-color: rgba(22, 26, 29, 0.12);
+  --ifm-table-border-color: rgba(22, 26, 29, 0.14);
+  --ifm-table-head-background: var(--cn-stone-2);
+  --ifm-table-stripe-background: transparent;
+  --ifm-code-background: var(--cn-stone-2);
+  --ifm-card-background-color: #ffffff;
+  --ifm-navbar-background-color: var(--cn-stone);
+  --ifm-navbar-link-color: var(--cn-primary-dark);
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: var(--cn-primary-dark);
+
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-heading-font-family: var(--font-display);
+  --ifm-font-family-monospace: var(--font-mono);
   --ifm-font-weight-bold: 700;
+  --ifm-heading-font-weight: 400;
+  --ifm-code-font-size: 88%;
+  --ifm-global-radius: 6px;
+  --ifm-button-border-radius: 4px;
 
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(1, 79, 110, 0.1);
-
-  /* ECGrid palette tokens */
-  --ecgrid-navy:        #233746;
-  --ecgrid-silver-blue: #a3bcc4;
-  --ecgrid-teal:        #014f6e;
-  --ecgrid-blue:        #0080bc;
-  --ecgrid-red:         #e31d1a;
-  --ecgrid-olive:       #999500;
-  --ecgrid-yellow:      #b9bc10;
+  --cn-hairline: rgba(22, 26, 29, 0.12);
+  --cn-hairline-strong: rgba(22, 26, 29, 0.22);
+  --cn-eyebrow: var(--cn-green-ink);
+  --cn-code-block-bg: #ffffff;
+  --docusaurus-highlighted-code-line-bg: rgba(21, 125, 61, 0.1);
 }
 
-/* ---------------------------------------------------------------
-   Dark mode
-   --------------------------------------------------------------- */
+/* Dark mode = screen register: primary-dark frame, stone ink, signal-green accent */
 html[data-theme='dark'] {
-  --ifm-color-primary:          #a3bcc4;
-  --ifm-color-primary-dark:     #8dadb7;
-  --ifm-color-primary-darker:   #84a7b2;
-  --ifm-color-primary-darkest:  #6a96a2;
-  --ifm-color-primary-light:    #b5c9d0;
-  --ifm-color-primary-lighter:  #bccfd5;
-  --ifm-color-primary-lightest: #d0dde1;
+  --ifm-color-primary:          #1cb454;
+  --ifm-color-primary-dark:     #19a24c;
+  --ifm-color-primary-darker:   #189947;
+  --ifm-color-primary-darkest:  #137e3b;
+  --ifm-color-primary-light:    #1fc65c;
+  --ifm-color-primary-lighter:  #21d262;
+  --ifm-color-primary-lightest: #3ae07a;
 
-  --docusaurus-highlighted-code-line-bg: rgba(163, 188, 196, 0.15);
+  --ifm-background-color: var(--cn-primary-dark);
+  --ifm-background-surface-color: var(--cn-primary-dark);
+  --ifm-color-content: var(--cn-stone);
+  --ifm-color-content-secondary: rgba(241, 239, 233, 0.72);
+  --ifm-heading-color: var(--cn-stone);
+  --ifm-link-color: var(--cn-signal-green);
+  --ifm-link-hover-color: var(--cn-green-light);
+  --ifm-menu-color: rgba(241, 239, 233, 0.78);
+  --ifm-menu-color-active: var(--cn-signal-green);
+  --ifm-menu-color-background-active: rgba(28, 180, 84, 0.1);
+  --ifm-menu-color-background-hover: rgba(241, 239, 233, 0.05);
+  --ifm-toc-link-color: rgba(241, 239, 233, 0.7);
+  --ifm-toc-border-color: rgba(241, 239, 233, 0.1);
+  --ifm-hr-background-color: rgba(241, 239, 233, 0.1);
+  --ifm-table-border-color: rgba(241, 239, 233, 0.12);
+  --ifm-table-head-background: var(--cn-surface-2);
+  --ifm-table-stripe-background: rgba(241, 239, 233, 0.02);
+  --ifm-code-background: var(--cn-surface-2);
+  --ifm-card-background-color: var(--cn-surface-2);
+  --ifm-navbar-background-color: var(--cn-canvas);
+  --ifm-navbar-link-color: var(--cn-stone);
+  --ifm-footer-background-color: var(--cn-canvas);
+  --ifm-color-emphasis-600: rgba(241, 239, 233, 0.7);
+  --ifm-color-emphasis-700: rgba(241, 239, 233, 0.8);
+
+  --cn-hairline: rgba(241, 239, 233, 0.08);
+  --cn-hairline-strong: rgba(241, 239, 233, 0.16);
+  --cn-eyebrow: var(--cn-signal-green);
+  --cn-code-block-bg: var(--cn-surface-3);
+  --docusaurus-highlighted-code-line-bg: rgba(28, 180, 84, 0.14);
 }
 
 /* ---------------------------------------------------------------
-   Global body — Roboto Condensed, ECGrid text color
+   Base
    --------------------------------------------------------------- */
+html { background: var(--ifm-background-color); }
 body {
-  font-family: 'Roboto Condensed', 'Roboto', sans-serif;
-  color: #4a4a4a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+::selection { background: rgba(28, 180, 84, 0.28); }
+:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; }
 
 /* ---------------------------------------------------------------
    Navbar
    --------------------------------------------------------------- */
 .navbar {
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-  border-bottom: 3px solid var(--ecgrid-teal);
+  border-bottom: 1px solid var(--cn-hairline-strong);
+  backdrop-filter: saturate(1.2) blur(8px);
 }
+.navbar__logo { height: 28px; margin-right: 0.75rem; }
+.navbar__logo img { height: 28px !important; }
+.navbar__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-eyebrow);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--cn-hairline-strong);
+}
+.navbar__link {
+  font-size: 0.94rem;
+  font-weight: 400;
+}
+.navbar__link--active { color: var(--ifm-color-primary); box-shadow: inset 0 -2px 0 var(--ifm-color-primary); }
+.navbar__item.navbar__link { padding-top: 0.35rem; padding-bottom: 0.35rem; }
 
 /* ---------------------------------------------------------------
-   Code blocks
+   Sidebar, breadcrumbs, table of contents
    --------------------------------------------------------------- */
-.prism-code {
-  border-radius: 6px;
+.theme-doc-sidebar-container { border-right-color: var(--cn-hairline) !important; }
+.menu { font-size: 0.95rem; }
+.menu__link { border-radius: 4px; }
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 700;
+  box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+  border-radius: 0 4px 4px 0;
 }
+.breadcrumbs__link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-content-secondary);
+  background: transparent;
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--cn-eyebrow);
+  background: transparent;
+}
+.table-of-contents { font-size: 0.85rem; }
+.table-of-contents__link--active { color: var(--ifm-color-primary); font-weight: 700; }
 
 /* ---------------------------------------------------------------
-   API badge pills — hero strip (global, shared across pages)
+   Prose
+   --------------------------------------------------------------- */
+.markdown { --ifm-h1-font-size: 2.75rem; --ifm-h2-font-size: 1.95rem; --ifm-h3-font-size: 1.4rem; }
+.markdown h1, .markdown h2, .markdown h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.markdown h1 { letter-spacing: -0.02em; line-height: 1.1; }
+.markdown h3 { font-weight: 500; }
+.markdown h4, .markdown h5, .markdown h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.markdown h2 {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cn-hairline);
+}
+.markdown header + p, .markdown h1 + p { font-size: 1.08rem; color: var(--ifm-color-content-secondary); }
+.markdown a { text-underline-offset: 2px; }
+.markdown blockquote {
+  border-left-color: var(--ifm-color-primary);
+  color: var(--ifm-color-content-secondary);
+}
+
+/* Inline code */
+:not(pre) > code {
+  border: 1px solid var(--cn-hairline);
+  padding: 0.08rem 0.35rem;
+  color: var(--ifm-color-content);
+  vertical-align: baseline;
+}
+
+/* Code blocks */
+.prism-code { border-radius: 6px; font-size: 0.86rem; }
+.theme-code-block {
+  border: 1px solid var(--cn-hairline-strong);
+  box-shadow: none !important;
+}
+.theme-code-block pre, .theme-code-block .prism-code {
+  background-color: var(--cn-code-block-bg) !important;
+}
+[class*='codeBlockTitle'] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--ifm-table-head-background) !important;
+  border-bottom: 1px solid var(--cn-hairline-strong) !important;
+}
+
+/* Tables */
+.markdown table {
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+.markdown table thead tr { border-bottom: 1px solid var(--cn-hairline-strong); }
+.markdown table th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ifm-color-content-secondary);
+}
+.markdown table tr:nth-child(2n) { background-color: var(--ifm-table-stripe-background); }
+
+/* Tabs (language switchers on endpoint pages) */
+.tabs { border-bottom: 1px solid var(--cn-hairline-strong); }
+.tabs__item {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-radius: 0;
+  padding: 0.5rem 0.9rem;
+}
+.tabs__item--active { border-bottom-color: var(--ifm-color-primary); color: var(--ifm-color-primary); }
+
+/* Admonitions: one quiet treatment, colored rule per kind */
+.theme-admonition {
+  border: 1px solid var(--cn-hairline-strong);
+  border-left-width: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+  background: var(--ifm-card-background-color);
+  color: var(--ifm-color-content);
+  --ifm-alert-foreground-color: var(--ifm-color-content);
+}
+.theme-admonition [class*='admonitionHeading'] {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+.theme-admonition-tip, .theme-admonition-info, .theme-admonition-note { border-left-color: var(--ifm-color-primary); }
+.theme-admonition-warning, .theme-admonition-caution { border-left-color: #b7791f; }
+.theme-admonition-danger { border-left-color: var(--cn-alert); }
+.theme-admonition a { color: var(--ifm-link-color); text-decoration-color: currentColor; }
+
+/* Edit link, pagination */
+.theme-edit-this-page { font-size: 0.85rem; }
+.pagination-nav__link {
+  border-color: var(--cn-hairline-strong);
+  border-radius: 8px;
+  background: transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+/* as ecgrid.com post navigation */
+.pagination-nav__link:hover { border-color: rgba(34, 197, 94, 0.4); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .pagination-nav__link:hover { transform: none; } }
+.pagination-nav__sublabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ifm-color-content-secondary);
+}
+.pagination-nav__label { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
+
+/* Buttons */
+.button { font-weight: 700; letter-spacing: 0.02em; }
+.button--primary { color: #ffffff; }
+html[data-theme='dark'] .button--primary { color: var(--cn-primary-dark); }
+
+/* ---------------------------------------------------------------
+   Footer (always dark, both modes)
+   --------------------------------------------------------------- */
+.footer {
+  --ifm-footer-link-color: rgba(241, 239, 233, 0.72);
+  --ifm-footer-link-hover-color: var(--cn-signal-green);
+  --ifm-footer-title-color: var(--cn-stone);
+  --ifm-footer-color: rgba(241, 239, 233, 0.72);
+  background-color: var(--cn-canvas);
+  border-top: 1px solid rgba(241, 239, 233, 0.08);
+}
+.footer__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-signal-green);
+}
+.footer__copyright { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+/* ---------------------------------------------------------------
+   Kept for any MDX page that still uses it (was the hero badge strip)
    --------------------------------------------------------------- */
 .mcpPill {
-  background: #F26522;
+  background: var(--ifm-color-primary);
   color: #fff;
   border-radius: 4px;
   padding: 2px 10px;

@@ -1,0 +1,6 @@
+# AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-11-30: robots.txt; all crawlers allowed, including AI search and AI training crawlers; sitemap pointer - Charles
+
+User-agent: *
+Allow: /
+
+Sitemap: https://api.ecgridos.io/sitemap.xml
