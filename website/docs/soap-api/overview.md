@@ -2,7 +2,8 @@
 title: SOAP API Overview
 sidebar_position: 1
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API overview page - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API overview page - Greg Kolinski
+    2026-12-08: Rewrite API Section Coverage table to reflect expanded v4.1 prod coverage (154 pages, Ex/A variants collapsed) - Greg Kolinski */}
 
 # SOAP API Overview
 
@@ -64,22 +65,25 @@ Sessions expire automatically after a period of inactivity. Always call `Logout(
 
 ## API Section Coverage
 
-| Section | Methods | Notes |
+Coverage below is against the live v4.1 prod WSDL. `Ex`, `A`, `Short`, and `Desc` variants are documented as `### Variants` subsections on the base operation page rather than separate pages.
+
+| Section | Pages | Scope |
 |---|---|---|
-| [Auth & Sessions](./auth/login.md) | — | Login, Logout, WhoAmI, SessionLog, Version |
-| [Networks](./networks/network-info.md) | — | NetworkInfo, NetworkList, NetworkUpdate, NetworkStatusSummary |
-| [Mailboxes](./mailboxes/mailbox-info.md) | — | MailboxInfo, MailboxList, MailboxAdd, MailboxDescription, MailboxDeleteOnDownload, MailboxInboxTimeout, MailboxX12Delimiters, MailboxManaged |
-| [IDs](./ids/tp-info.md) | — | TPInfo, TPList, TPAdd, TPSearch, TPMove, TPAddVAN |
-| [Partners](./partners/interconnect-info.md) | — | InterconnectInfo, InterconnectAdd, InterconnectListByStatus, InterconnectListByECGridID, InterconnectCancel, InterconnectCount, InterconnectNote |
-| [Parcels](./parcels/parcel-inbox.md) | — | ParcelInbox, ParcelUpload, ParcelDownload, ParcelDownloadConfirm, ParcelInfo, ParcelResend |
-| [Interchanges](./interchanges/interchange-inbox.md) | 7 | InterchangeInbox, InterchangeOutbox, InterchangeInfo, InterchangeManifest, InterchangeHeaderInfo, InterchangeResend, InterchangeCancel |
-| [Callbacks](./callbacks/callback-add.md) | 7 | CallBackAdd, CallBackEventInfo, CallBackEventList, CallBackPendingList, CallBackFailedList, CallBackQueueInfo, CallBackTest |
-| [Carbon Copies](./carbon-copies/carbon-copy-add.md) | 6 | CarbonCopyAdd, CarbonCopyInfo, CarbonCopyList, CarbonCopyActivate, CarbonCopySuspend, CarbonCopyTerminate |
-| [Certificates](./certificates/certificate-add-public.md) | 5 | CertificateAddPublic, CertificateAddPrivate, CertificateCreatePrivate, CertificateRenewPrivate, CertificateTerminate |
-| [Comms](./comms/comm-info.md) | 8 | CommInfo, CommList, CommFind, CommAdd, CommUpdate, CommPair, CommSetPair, CommDefaultMailbox |
-| [Users](./users/user-info.md) | 10 | UserInfo, UserList, UserAdd, UserUpdate, UserSetAuthLevel, UserGetAPIKey, UserPassword, UserReset, UserSuspend, UserTerminate |
-| [Keys](./keys/key-get.md) | 5 | KeyGet, KeySet, KeyList, KeyRemove, GenerateAPIKey |
-| [Reports](./reports/report-instant-stats.md) | 5 | ReportInstantStats, ReportInterchangeStats, ReportMailboxStats, ReportTrafficStats, ReportMonthly |
+| [Auth & Sessions](./auth/login.md) | 10 | Login, Logout, WhoAmI, SessionLog, SessionLogEx, Version, ChangePassword, GeneratePassword, NowUTC, X400Format |
+| [Networks](./networks/network-info.md) | 10 | Info, List, Update, StatusSummary, GetContact, SetContact, SetWebsite, X12Delimiters, OutageList, RootDeleteOnDownload |
+| [Mailboxes](./mailboxes/mailbox-info.md) | 14 | Info, List, Add, Description, DeleteOnDownload, InBoxTimeout, X12Delimiters, Managed, Activate, Name, SetContact, Suspend, Terminate, Use |
+| [IDs](./ids/tp-info.md) | 16 | TPInfo, TPList, TPAdd, TPSearch, TPMove, TPAddVAN, TPActivate, TPSuspend, TPTerminate, TPFind, TPGetMailboxDefault, TPMoveMailbox, TPSetMailboxDefault, TPUpdateDataEMail, TPUpdateDescription, TPX12Delimiters |
+| [Partners](./partners/interconnect-info.md) | 8 | InterconnectInfo (+GUID variant), Add, ListByStatus, ListByECGridID, Cancel, Count, Note, NoteList |
+| [Parcels](./parcels/parcel-inbox.md) | 24 | Inbox + variants, Upload (+MFT), Download (+Cancel, Confirm, NoUpdate, Reset, S3), Info, Resend, AcknowledgmentNote, FindMailbagControlID (+To), InBoxArchive (+Ex/Short/Desc), InBoxStatus, Manifest, NoteList, OutBoxArchive, OutBoxError, OutBoxInProcess, SetMailbagControlID, Test, UpdateStatus (+LocalStatus) |
+| [Interchanges](./interchanges/interchange-inbox.md) | 15 | InBox, OutBox, Info, Manifest, HeaderInfo (+B), Resend, Cancel, Date, InBoxArchive, InBoxPending, InBoxBlocked, OutBoxArchive, OutBoxPending, OutBoxBlocked, OutBoxNoRoute |
+| [Callbacks](./callbacks/callback-add.md) | 8 | Add, EventInfo, EventList, PendingList, FailedList, QueueInfo, Test, EventSetStatus |
+| [Carbon Copies](./carbon-copies/carbon-copy-add.md) | 6 | Add, Info, List, Activate, Suspend, Terminate |
+| [Certificates](./certificates/certificate-add-public.md) | 5 | AddPublic, AddPrivate, CreatePrivate, RenewPrivate, Terminate |
+| [Comms](./comms/comm-info.md) | 9 | Info, List, Find, Add, Update, Pair, SetPair, DefaultMailbox, SetStatus |
+| [Users](./users/user-info.md) | 15 | Info, List, Add, Update, SetAuthLevel, GetAPIKey, Password, Reset, Suspend, Terminate, Activate, InfobyLogin, SendSMS, SetNetworkMailbox, ListLockedOut |
+| [Keys](./keys/key-get.md) | 5 | Get, Set (+Minutes variant), List, Remove, GenerateAPIKey |
+| [Reports](./reports/report-instant-stats.md) | 8 | InstantStats, InterchangeStats, MailboxStats, TrafficStats, Monthly, ByDate, MailboxInterchangeStats, TrafficStatsPublic |
+| [Status Lists](./status-lists/status-list.md) | 1 | StatusList |
 
 ## For New Integrations
 

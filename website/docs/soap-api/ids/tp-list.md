@@ -3,7 +3,8 @@ title: TPList
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of TPList SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add TPListExPaged variant subsection from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -90,6 +91,31 @@ Extends `TPList` with an additional `RoutingGroup` filter parameter, allowing re
 ```
 ArrayOfECGridIDInfo TPListEx(string SessionID, int NetworkID, int MailboxID, Status Status, RoutingGroup RoutingGroup, short PageNo, short RecordsPerPage)
 ```
+
+### TPListExPaged
+
+Returns a paged result envelope that includes total record and page counts alongside the ID list, making it easier to drive UI pagination without a separate count call. The `ShowInactive` flag replaces the `Status` enum filter — pass `true` to include Suspended and Terminated IDs.
+
+```
+TPListExPagedResult TPListExPaged(string SessionID, int NetworkID, int MailboxID, bool ShowInactive, short PageSize, short PageNumber)
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `ShowInactive` | bool | Include Suspended and Terminated IDs when `true` |
+| `PageSize` | short | Number of records per page |
+| `PageNumber` | short | 1-based page number |
+
+**Response Object — TPListExPagedResult**
+
+| Field | Type | Description |
+|---|---|---|
+| `PageSize` | short | Records per page echoed from request |
+| `PageNumber` | short | Current page number echoed from request |
+| `Count` | int | Number of records on this page |
+| `TotalRecords` | int | Total matching records across all pages |
+| `TotalPages` | short | Total number of pages available |
+| `ECGridIDInfoList` | ArrayOfECGridIDInfo | Collection of `ECGridIDInfo` records for this page |
 
 ## ENUMs
 

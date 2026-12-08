@@ -51,6 +51,27 @@ KeyIDInfo KeySet(string SessionID, int UserID, KeyVisibility Visibility)
 </KeyIDInfo>
 ```
 
+## Variants
+
+### KeySetMinutes
+
+Creates or updates a key-value pair bound to a specific system object with an explicit time-to-live in minutes. Use this when the key should expire automatically — for example, a one-time webhook signing secret or a short-lived handoff token — rather than persisting until manually removed.
+
+```
+bool KeySetMinutes(string SessionID, string Key, Objects SystemObject,
+    long ObjectID, KeyVisibility Visibility, string Value, string Meta,
+    int MinutesToLive)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `Key` | string | Key name to create or update |
+| `SystemObject` | Objects | Object type the key is bound to (for example `Mailbox`, `Interconnect`, `Parcel`) |
+| `ObjectID` | long | Numeric identifier of the object the key is bound to |
+| `Value` | string | Value to store under the key |
+| `Meta` | string | Optional metadata string stored alongside the value |
+| `MinutesToLive` | int | Lifetime of the key in minutes — after this window the key is automatically removed |
+
 ## ENUMs
 
 ### KeyVisibility

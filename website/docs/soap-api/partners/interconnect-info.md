@@ -52,6 +52,20 @@ InterconnectIDInfo InterconnectInfo(string SessionID, int InterconnectID)
 </InterconnectInfoResult>
 ```
 
+## Variants
+
+### InterconnectInfoGUID
+
+Returns the same `InterconnectIDInfo` object as the base method, but keyed by the interconnect's GUID (`UniqueID`) rather than its numeric `InterconnectID`. Use this when the only reference you have is the external unique identifier — for example, when correlating a webhook payload or a partner-supplied reference back to an interconnect record.
+
+```
+InterconnectIDInfo InterconnectInfoGUID(string SessionID, string UniqueID)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `UniqueID` | string | GUID uniquely identifying the interconnect record |
+
 ## ENUMs
 
 ### Status

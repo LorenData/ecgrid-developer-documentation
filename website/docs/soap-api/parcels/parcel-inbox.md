@@ -90,15 +90,32 @@ ArrayOfParcelIDInfo ParcelInBoxEx(string SessionID, int NetworkID, int MailboxID
 
 ### ParcelInBoxArchive
 
-Searches the parcel archive using a separate date range, allowing retrieval of older delivered parcels beyond the standard inbox retention window.
+Searches the parcel archive using a separate date range, allowing retrieval of older delivered parcels beyond the standard inbox retention window. See [`ParcelInBoxArchive`](./parcel-inbox-archive.md) for the full page including `ParcelInBoxArchiveEx`, `ParcelInBoxArchiveDescEx`, and `ParcelInBoxArchiveExShort` variants.
 
 ```
-ArrayOfParcelIDInfo ParcelInBoxArchive(string SessionID, int NetworkID, int MailboxID,
-    int ECGridIDFrom, int ECGridIDTo, ParcelStatus Status,
-    datetime BeginDate, datetime EndDate, short PageNo, short RecordsPerPage)
+ParcelIDInfoCollection ParcelInBoxArchive(string SessionID,
+    datetime BeginDate, datetime EndDate,
+    int ECGridIDFrom, int ECGridIDTo, string MailbagControlID,
+    short PageNo, short RecordsPerPage)
 ```
 
-The parameter set is identical to `ParcelInBox`; the method targets the archive data store rather than the live inbox queue.
+### ParcelInBoxExShort
+
+Current InBox for a specified Network/Mailbox — short form. Same filtering as `ParcelInBoxEx` but returns a reduced `ParcelIDInfo` shape with only key identification fields. Use when the full detail set is not needed and transfer size matters.
+
+```
+ParcelInBoxExShortResult ParcelInBoxExShort(string SessionID,
+    int NetworkID, int MailboxID,
+    int ECGridIDFrom, int ECGridIDTo, string Status)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Target network ID |
+| `MailboxID` | int | Target mailbox ID |
+| `ECGridIDFrom` | int | Filter by sender ECGrid ID; `0` for all |
+| `ECGridIDTo` | int | Filter by recipient ECGrid ID; `0` for all |
+| `Status` | string | Status filter |
 
 ## ENUMs
 

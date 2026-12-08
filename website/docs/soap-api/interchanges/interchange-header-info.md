@@ -3,7 +3,8 @@ title: InterchangeHeaderInfo
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP InterchangeHeaderInfo method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Replace InterchangeDate variant with InterchangeHeaderInfoB (binary header variant); InterchangeDate moved to its own page - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -58,24 +59,30 @@ InterchangeIDInfo InterchangeHeaderInfo(string SessionID, string InterchangeHead
 
 ## Variants
 
-### InterchangeDate
+### InterchangeHeaderInfoB
 
-A lightweight utility method that extracts only the interchange datetime from a raw ISA header string. Unlike `InterchangeHeaderInfo`, this method does not require a `SessionID`.
+Accepts the envelope header as `base64Binary` rather than a string. Use this variant when the source EDI stream may contain non-ASCII or non-UTF-8 bytes (for example EDIFACT with native code pages, or TRADACOMS/VDA with legacy encodings) and conversion to a .NET `string` would corrupt characters. The response schema is identical to `InterchangeHeaderInfo`.
 
 ```
-datetime InterchangeDate(string InterchangeHeader)
+InterchangeIDInfo InterchangeHeaderInfoB(string SessionID, base64Binary InterchangeHeader)
 ```
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `InterchangeHeader` | string | Yes | Raw ISA segment string |
-
-Returns a `datetime` value representing the ISA09/ISA10 date and time parsed to UTC.
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `InterchangeHeader` | base64Binary | Raw envelope header bytes (ISA for X12, UNB for EDIFACT), base64-encoded on the wire |
 
 ```xml
-<!-- Example response XML -->
-<InterchangeDateResult>2026-05-07T08:00:00Z</InterchangeDateResult>
+<!-- Example response XML - same schema as InterchangeHeaderInfo -->
+<InterchangeHeaderInfoBResult>
+  <InterchangeID>0</InterchangeID>
+  <Standard>EDIFACT</Standard>
+  <Sender>14 SUPPLIERGLN</Sender>
+  <Receiver>14 BUYERGLN</Receiver>
+  <Created>2026-12-08T08:00:00Z</Created>
+</InterchangeHeaderInfoBResult>
 ```
+
+See [InterchangeDate](./interchange-date.md) for the lightweight date-only parser that does not require a session.
 
 ## Code Examples
 
@@ -96,9 +103,10 @@ Console.WriteLine($"Sender:   {info.Sender}");
 Console.WriteLine($"Receiver: {info.Receiver}");
 Console.WriteLine($"Date:     {info.Created:u}");
 
-// Use InterchangeDate when only the date is needed (no session required)
-var ixDate = await client.InterchangeDateAsync(interchangeHeader: rawIsa);
-Console.WriteLine($"Interchange date: {ixDate:u}");
+// Use InterchangeHeaderInfoB when the header contains non-ASCII bytes
+var rawBytes = File.ReadAllBytes("/data/edi/inbound/envelope-head.edi");
+var infoB = await client.InterchangeHeaderInfoBAsync(sessionID, interchangeHeader: rawBytes);
+Console.WriteLine($"Standard: {infoB.Standard}");
 ```
 
 </TabItem>
