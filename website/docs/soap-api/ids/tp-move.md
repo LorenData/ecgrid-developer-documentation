@@ -3,7 +3,8 @@ title: TPMove
 sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of TPMove SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add TPMoveEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -64,6 +65,24 @@ Returns the updated `ECGridIDInfo` object reflecting the new mailbox assignment.
 :::note
 Both the source and target mailboxes must belong to the same network. The calling session must have sufficient authorization (NetworkAdmin or higher) to perform the move.
 :::
+
+## Variants
+
+### TPMoveEx
+
+Moves a trading partner ID to an explicit target `NetworkID` and `MailboxID` and schedules the move to occur at a specified date and time. Returns an `int` status/result code rather than the full `ECGridIDInfo` object.
+
+```
+int TPMoveEx(string SessionID, int NetworkID, int MailboxID, int ECGridID, DateTime MoveDateTime)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Target network the ECGrid ID will move to |
+| `MailboxID` | int | Target mailbox the ECGrid ID will move to |
+| `MoveDateTime` | datetime | When the move should take effect; pass `DateTime.UtcNow` for immediate |
+
+Return type differs: `int` result code instead of an `ECGridIDInfo` object.
 
 ## Code Examples
 

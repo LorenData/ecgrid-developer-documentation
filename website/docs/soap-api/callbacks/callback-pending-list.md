@@ -3,7 +3,8 @@ title: CallBackPendingList
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CallBackPendingList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CallBackPendingListExA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -81,6 +82,28 @@ ArrayOfCallBackQueueIDInfo CallBackPendingListEx(string SessionID, int NetworkID
 ```csharp
 // Scoped variant — filter to a specific mailbox
 var pending = await client.CallBackPendingListExAsync(sessionID, networkID: 1, mailboxID: 100);
+```
+
+### CallBackPendingListExA
+
+Scoped like `CallBackPendingListEx`, but additionally lets you exclude a comma-separated list of networks from the result set. Use this when a hub operator needs the pending queue for everything *except* a known-noisy network or a set of test networks.
+
+```
+ArrayOfCallBackQueueIDInfo CallBackPendingListExA(string SessionID, int NetworkID,
+    int MailboxID, string NetworkExclude)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkExclude` | string | Comma-separated list of `NetworkID` values to exclude from the result; empty string to exclude none |
+
+```csharp
+// Return pending callbacks across all networks except networks 99 and 100
+var pending = await client.CallBackPendingListExAAsync(
+    sessionID,
+    networkID:      0,
+    mailboxID:      0,
+    networkExclude: "99,100");
 ```
 
 ## Code Examples

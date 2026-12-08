@@ -3,7 +3,8 @@ title: UserList
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP UserList documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add UserListEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -68,6 +69,22 @@ Returns an array of `UserIDInfo` objects matching the filter criteria.
   </UserIDInfo>
 </ArrayOfUserIDInfo>
 ```
+
+## Variants
+
+### UserListEx
+
+Lists users for an explicit network and mailbox scope with a free-text name filter rather than status, auth-level, and pagination filters. Useful for lookups by partial first name, last name, or login.
+
+```
+ArrayOfUserIDInfo UserListEx(string SessionID, int NetworkID, int MailboxID, string Name)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `Name` | string | Name filter matched against first name, last name, or login; use an empty string to return all users in scope |
+
+The `AuthLevel`, `Status`, `PageNo`, and `RecordsPerPage` parameters from the base method are not supported by this variant.
 
 ## ENUMs
 

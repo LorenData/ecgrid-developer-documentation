@@ -3,7 +3,9 @@ title: ParcelUpload
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP ParcelUpload method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add ParcelUploadA variant from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Add ParcelUploadExA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -69,6 +71,33 @@ long ParcelUploadMft(string SessionID, string FileName, int Bytes,
 |---|---|---|
 | `ECGridIDFrom` | int | Sender ECGrid ID |
 | `ECGridIDTo` | int | Recipient ECGrid ID |
+
+### ParcelUploadA
+
+Accepts the file content as an explicit base64-encoded string (`ContentBase64`) instead of a binary `base64Binary` byte array. Use this variant from clients that cannot easily emit binary SOAP payloads, such as hand-rolled SOAP envelopes or scripting languages without a dedicated base64Binary type. Note that `Bytes` is not sent — the server computes it from the decoded string.
+
+```
+long ParcelUploadA(string SessionID, string FileName, string ContentBase64)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `ContentBase64` | string | Base64-encoded file content as a plain string (replaces `Bytes` + `Content`) |
+
+### ParcelUploadExA
+
+The string-content variant of `ParcelUploadEx` — uploads a parcel from a specific `NetworkID`/`MailboxID` context while passing the payload as a base64-encoded string rather than as `base64Binary`. Use when you need both explicit mailbox targeting and string-based content transport.
+
+```
+long ParcelUploadExA(string SessionID, int NetworkID, int MailboxID,
+    string FileName, string ContentBase64)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network ID of the sending mailbox |
+| `MailboxID` | int | Mailbox ID to send from |
+| `ContentBase64` | string | Base64-encoded file content as a plain string (replaces `Bytes` + `Content`) |
 
 ## Code Examples
 

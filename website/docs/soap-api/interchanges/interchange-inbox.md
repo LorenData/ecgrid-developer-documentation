@@ -3,7 +3,8 @@ title: InterchangeInBox
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP InterchangeInBox method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add InterchangeInBoxEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -68,6 +69,22 @@ Returns an array of `InterchangeIDInfo` objects.
   </InterchangeIDInfo>
 </ArrayOfInterchangeIDInfo>
 ```
+
+## Variants
+
+### InterchangeInBoxEx
+
+Adds an `InterchangeControlID` filter so you can locate a specific interchange in the inbox by its ISA13 control number, and drops the `PageNo`/`RecordsPerPage` pagination parameters in favour of a single bounded query. Use this when you need to look up a specific control-number match rather than scrolling through a date range.
+
+```
+ArrayOfInterchangeIDInfo InterchangeInBoxEx(string SessionID, int NetworkID, int MailboxID,
+    datetime BeginDate, datetime EndDate,
+    int ECGridIDFrom, int ECGridIDTo, string InterchangeControlID)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `InterchangeControlID` | string | Filter by ISA13 interchange control number; use an empty string for no filter |
 
 ## ENUMs
 

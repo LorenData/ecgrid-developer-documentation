@@ -76,7 +76,7 @@ Coverage below is against the live v4.1 prod WSDL. `Ex`, `A`, `Short`, and `Desc
 | [Partners](./partners/interconnect-info.md) | 8 | InterconnectInfo (+GUID variant), Add, ListByStatus, ListByECGridID, Cancel, Count, Note, NoteList |
 | [Parcels](./parcels/parcel-inbox.md) | 24 | Inbox + variants, Upload (+MFT), Download (+Cancel, Confirm, NoUpdate, Reset, S3), Info, Resend, AcknowledgmentNote, FindMailbagControlID (+To), InBoxArchive (+Ex/Short/Desc), InBoxStatus, Manifest, NoteList, OutBoxArchive, OutBoxError, OutBoxInProcess, SetMailbagControlID, Test, UpdateStatus (+LocalStatus) |
 | [Interchanges](./interchanges/interchange-inbox.md) | 15 | InBox, OutBox, Info, Manifest, HeaderInfo (+B), Resend, Cancel, Date, InBoxArchive, InBoxPending, InBoxBlocked, OutBoxArchive, OutBoxPending, OutBoxBlocked, OutBoxNoRoute |
-| [Callbacks](./callbacks/callback-add.md) | 8 | Add, EventInfo, EventList, PendingList, FailedList, QueueInfo, Test, EventSetStatus |
+| [Callbacks](./callbacks/callback-add.md) | 8 | AddEx, EventInfo, EventListEx, PendingList, FailedList, QueueInfo, Test, EventSetStatus |
 | [Carbon Copies](./carbon-copies/carbon-copy-add.md) | 6 | Add, Info, List, Activate, Suspend, Terminate |
 | [Certificates](./certificates/certificate-add-public.md) | 5 | AddPublic, AddPrivate, CreatePrivate, RenewPrivate, Terminate |
 | [Comms](./comms/comm-info.md) | 9 | Info, List, Find, Add, Update, Pair, SetPair, DefaultMailbox, SetStatus |

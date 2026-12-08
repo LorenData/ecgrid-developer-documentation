@@ -3,7 +3,8 @@ title: CertificateAddPublic
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CertificateAddPublic reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CertificateAddPublicA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -82,6 +83,40 @@ CommIDInfo CertificateAddPublic(string SessionID, int CommID, CertificateType Ce
 | `EncryptionAndSignature` | Used for both encryption and signing |
 
 See [Appendix — ENUMs](../../appendix/enums.md) for the complete enumeration definitions.
+
+## Variants
+
+### CertificateAddPublicA
+
+Identical semantics to `CertificateAddPublic`, but accepts the certificate payload as a pre-encoded Base64 **string** (`CertBase64`) rather than a `base64Binary` byte array (`Cert`). Use this variant when your client toolkit does not surface a native `base64Binary` type (common with older SOAP stacks or raw HTTP POST implementations) and it is easier to Base64-encode the certificate bytes yourself.
+
+```
+CommIDInfo CertificateAddPublicA(string SessionID, int CommID, CertificateType CertType,
+    string KeyId, string UserId, datetime BeginUsage, CertificateUsage Usage,
+    string PartnerCommID, string PartnerURL, string CertBase64)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `CertBase64` | string | Partner certificate bytes already Base64-encoded as a string — replaces the `Cert` (`base64Binary`) parameter from the base method |
+
+```csharp
+// Toolkit does not expose base64Binary — encode the certificate bytes manually
+byte[] certBytes  = await File.ReadAllBytesAsync("/secure/partner-public.cer");
+string certBase64 = Convert.ToBase64String(certBytes);
+
+var commInfo = await client.CertificateAddPublicAAsync(
+    sessionID,
+    commID:        5001,
+    certType:      CertificateType.X509,
+    keyId:         "PARTNER-CERT-001",
+    userId:        "PARTNERID",
+    beginUsage:    DateTime.UtcNow,
+    usage:         CertificateUsage.Encryption,
+    partnerCommID: "PARTNER-AS2-ID",
+    partnerURL:    "https://partner.example.com/as2",
+    certBase64:    certBase64);
+```
 
 ## Code Examples
 

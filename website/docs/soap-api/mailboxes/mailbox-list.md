@@ -3,7 +3,8 @@ title: MailboxList
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP MailboxList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add MailboxListEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -69,6 +70,20 @@ Returns an array of `MailboxIDInfo` objects.
   </MailboxIDInfo>
 </ArrayOfMailboxIDInfo>
 ```
+
+## Variants
+
+### MailboxListEx
+
+Returns mailboxes filtered by a display-name substring rather than by status with pagination. Use this when searching for a mailbox by company name within a network.
+
+```
+ArrayOfMailboxIDInfo MailboxListEx(string SessionID, int NetworkID, string Name)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `Name` | string | Display-name filter; matches mailboxes whose name contains this value |
 
 ## ENUMs
 

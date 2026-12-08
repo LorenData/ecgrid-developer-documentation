@@ -3,7 +3,8 @@ title: InterconnectListByStatus
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of InterconnectListByStatus SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add InterconnectListByStatusEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -67,6 +68,22 @@ Returns an array of `InterconnectIDInfo` objects. See [InterconnectInfo](./inter
   </InterconnectIDInfo>
 </InterconnectListByStatusResult>
 ```
+
+## Variants
+
+### InterconnectListByStatusEx
+
+Lists interconnects for a specific status within an explicit network and mailbox scope, with optional ECGrid ID and age filters. Unlike the base method, pagination parameters are replaced by an ECGrid ID filter and a maximum age in days, and the status is passed as a string.
+
+```
+ArrayOfInterconnectIDInfo InterconnectListByStatusEx(string SessionID, int NetworkID, int MailboxID, string IntStatus, int ECGridID, short MaxDays)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `IntStatus` | string | Status filter passed as a string (e.g., `"Active"`) rather than the `Status` enum used by the base method |
+| `ECGridID` | int | Limit results to this ECGrid ID; use `0` to include all |
+| `MaxDays` | short | Only include interconnects created or modified within this many days; use `0` for no limit |
 
 ## ENUMs
 

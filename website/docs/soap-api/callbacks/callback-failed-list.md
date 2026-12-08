@@ -3,7 +3,8 @@ title: CallBackFailedList
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CallBackFailedList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CallBackFailedListEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -64,6 +65,31 @@ Returns a collection of `CallBackQueueIDInfo` objects for entries that exhausted
     <HTTPResponse>503</HTTPResponse>
   </CallBackQueueIDInfo>
 </ArrayOfCallBackQueueIDInfoResult>
+```
+
+## Variants
+
+### CallBackFailedListEx
+
+Scopes the failed-callback search to a specific network and mailbox in addition to the time window. Use this when operating across many networks and you only want failures tied to a single mailbox.
+
+```
+ArrayOfCallBackQueueIDInfo CallBackFailedListEx(string SessionID, int NetworkID,
+    int MailboxID, short MaxDays)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Filter results to a specific network; `0` for all accessible networks |
+| `MailboxID` | int | Filter results to a specific mailbox; `0` for all mailboxes under the network |
+
+```csharp
+// Scoped variant — failed callbacks for mailbox 100 in the last 7 days
+var failed = await client.CallBackFailedListExAsync(
+    sessionID,
+    networkID: 1,
+    mailboxID: 100,
+    maxDays:   7);
 ```
 
 ## Code Examples

@@ -3,7 +3,8 @@ title: InterconnectCount
 sidebar_position: 7
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of InterconnectCount SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add InterconnectCountEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,6 +39,23 @@ Returns an `int` representing the total number of interconnects matching the cri
 <!-- Example response XML -->
 <InterconnectCountResult>47</InterconnectCountResult>
 ```
+
+## Variants
+
+### InterconnectCountEx
+
+Returns interconnect counts grouped by status as a `DataSet` rather than a single integer. The result is scoped to an explicit network and mailbox and can be further limited to a specific ECGrid ID and a maximum age in days.
+
+```
+DataSet InterconnectCountEx(string SessionID, int NetworkID, int MailboxID, int ECGridID, short MaxDays)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network scope; use `0` for the session default |
+| `MailboxID` | int | Mailbox scope; use `0` for all mailboxes in the network |
+| `ECGridID` | int | Limit counts to this ECGrid ID; use `0` to include all |
+| `MaxDays` | short | Only include interconnects created or modified within this many days; use `0` for no limit |
 
 ## ENUMs
 

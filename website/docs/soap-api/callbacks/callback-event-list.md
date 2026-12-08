@@ -1,16 +1,17 @@
 ---
-title: CallBackEventList
+title: CallBackEventListEx
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CallBackEventList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Retitle from ghost CallBackEventList to CallBackEventListEx against v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# CallBackEventList
+# CallBackEventListEx
 
-Returns a paged list of callback events filtered by network, mailbox, object type, and date range.
+Returns all callback event registrations for a given network and mailbox, optionally including inactive (suspended/terminated) registrations.
 
 :::caution Established API
 The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/callbacks/event-list.md).
@@ -19,8 +20,8 @@ The SOAP API is in maintenance mode. For new integrations use the [REST equivale
 ## Method Signature
 
 ```
-ArrayOfCallBackEvent CallBackEventList(string SessionID, int NetworkID, int MailboxID,
-    Objects Event, datetime BeginDate, datetime EndDate, short PageNo, short RecordsPerPage)
+ArrayOfCallBackEventIDInfo CallBackEventListEx(string SessionID, int NetworkID, int MailboxID,
+    boolean ShowInactive)
 ```
 
 ## Parameters
@@ -30,49 +31,57 @@ ArrayOfCallBackEvent CallBackEventList(string SessionID, int NetworkID, int Mail
 | `SessionID` | string | Yes | Active session token from `Login()` |
 | `NetworkID` | int | Yes | Filter by network; `0` for all accessible networks |
 | `MailboxID` | int | Yes | Filter by mailbox; `0` for all mailboxes under the specified network |
-| `Event` | Objects | Yes | Filter by object type (e.g., `Parcel`, `Interchange`); use the integer value `0` for all event types |
-| `BeginDate` | datetime | Yes | Start of the date range (inclusive) for event lookup |
-| `EndDate` | datetime | Yes | End of the date range (inclusive) for event lookup |
-| `PageNo` | short | Yes | 1-based page number for paginated results |
-| `RecordsPerPage` | short | Yes | Number of records to return per page (maximum typically 100) |
+| `ShowInactive` | boolean | Yes | When `true`, include registrations in `Suspended` or `Terminated` status; when `false`, return only `Active` registrations |
 
-## Response Object — ArrayOfCallBackEvent
+## Response Object — ArrayOfCallBackEventIDInfo
 
-Returns a collection of `CallBackEvent` objects. Each element contains:
+Returns a collection of `CallBackEventIDInfo` objects. Each element contains:
 
 | Field | Type | Description |
 |---|---|---|
-| `CallBackEventID` | int | Unique identifier for the callback event |
-| `CallBackID` | int | Identifier of the parent callback configuration |
-| `NetworkID` | int | Network associated with the event |
-| `MailboxID` | int | Mailbox associated with the event |
-| `Event` | Objects | Object type that triggered the event |
-| `EventDate` | datetime | Timestamp when the event occurred |
-| `ParcelID` | long | Parcel ID if parcel-related; `0` otherwise |
-| `InterchangeID` | long | Interchange ID if interchange-related; `0` otherwise |
-| `UserID` | int | User ID if user-related; `0` otherwise |
-| `Status` | string | Delivery status (`Pending`, `Delivered`, `Failed`) |
-| `URL` | string | Callback endpoint that was notified |
-| `HTTPResponse` | int | HTTP status code returned by the endpoint |
+| `CallBackEventID` | int | Unique identifier for the callback event registration |
+| `NetworkID` | int | Network the registration is scoped to |
+| `MailboxID` | int | Mailbox the registration is scoped to |
+| `UserID` | int | User the registration is scoped to |
+| `Created` | datetime | Timestamp when the registration was created |
+| `Modified` | datetime | Timestamp of the most recent modification |
+| `SystemObject` | Objects | Object type that triggers this callback |
+| `ObjectStatus` | short | Object status code filter |
+| `StatusCode` | string | Status code string representation |
+| `Direction` | Direction | Traffic direction filter (`NoDir`, `OutBox`, `InBox`) |
+| `Frequency` | short | Delivery retry interval in seconds |
+| `MaxCalls` | short | Maximum retry attempts |
+| `Status` | Status | Current status of the registration |
+| `URL` | string | Registered callback endpoint URL |
+| `HTTPAuthentication` | HTTPAuthentication | Nested object with `Type`, `User`, `Password` |
+| `CallBackQueue` | ArrayOfCallBackQueueIDInfo | Collection of pending queue entries for this registration |
 
 ```xml
 <!-- Example response XML -->
-<ArrayOfCallBackEventResult>
-  <CallBackEvent>
-    <CallBackEventID>55001</CallBackEventID>
-    <CallBackID>42</CallBackID>
+<CallBackEventListExResult>
+  <CallBackEventIDInfo>
+    <CallBackEventID>42</CallBackEventID>
     <NetworkID>1</NetworkID>
     <MailboxID>100</MailboxID>
-    <Event>Parcel</Event>
-    <EventDate>2026-05-07T09:30:00</EventDate>
-    <ParcelID>7890123</ParcelID>
-    <InterchangeID>0</InterchangeID>
     <UserID>0</UserID>
-    <Status>Delivered</Status>
+    <Created>2026-05-01T08:00:00</Created>
+    <Modified>2026-05-07T09:00:00</Modified>
+    <SystemObject>Parcel</SystemObject>
+    <ObjectStatus>0</ObjectStatus>
+    <StatusCode></StatusCode>
+    <Direction>InBox</Direction>
+    <Frequency>300</Frequency>
+    <MaxCalls>5</MaxCalls>
+    <Status>Active</Status>
     <URL>https://your-app.example.com/ecgrid/callback</URL>
-    <HTTPResponse>200</HTTPResponse>
-  </CallBackEvent>
-</ArrayOfCallBackEventResult>
+    <HTTPAuthentication>
+      <Type>Basic</Type>
+      <User>callback-user</User>
+      <Password>***</Password>
+    </HTTPAuthentication>
+    <CallBackQueue />
+  </CallBackEventIDInfo>
+</CallBackEventListExResult>
 ```
 
 ## ENUMs
@@ -99,20 +108,18 @@ See [Appendix — ENUMs](../../appendix/enums.md) for the complete `Objects` enu
 
 ```csharp
 // .NET 10 — dotnet-svcutil generated proxy
-// Retrieve all Parcel callback events for today, page 1
-var events = await client.CallBackEventListAsync(
+// List every active callback registration configured on mailbox 100
+var events = await client.CallBackEventListExAsync(
     sessionID,
-    networkID: 1,
-    mailboxID: 0,
-    @event: Objects.Parcel,
-    beginDate: DateTime.UtcNow.Date,
-    endDate: DateTime.UtcNow,
-    pageNo: 1,
-    recordsPerPage: 50);
+    networkID:    1,
+    mailboxID:    100,
+    showInactive: false);
 
 foreach (var ev in events)
 {
-    Console.WriteLine($"[{ev.EventDate:O}] EventID={ev.CallBackEventID} Status={ev.Status} HTTP={ev.HTTPResponse}");
+    Console.WriteLine(
+        $"EventID={ev.CallBackEventID} Object={ev.SystemObject} " +
+        $"Dir={ev.Direction} Status={ev.Status} URL={ev.URL}");
 }
 ```
 
@@ -126,7 +133,7 @@ foreach (var ev in events)
 ECGridOS service = new ECGridOS();
 ECGridOSPortType port = service.getECGridOSPort();
 
-var result = port.CallBackEventList(sessionID /*, additional params */);
+var result = port.CallBackEventListEx(sessionID /*, additional params */);
 System.out.println(result);
 ```
 
@@ -140,7 +147,7 @@ import soap from 'soap';
 const WSDL = 'https://os.ecgrid.io/v4.1/prod/ECGridOS.asmx?WSDL';
 const client = await soap.createClientAsync(WSDL);
 
-const [result] = await client.CallBackEventListAsync({
+const [result] = await client.CallBackEventListExAsync({
   SessionID: sessionId,
   // additional params
 });
@@ -157,7 +164,7 @@ from zeep import Client
 WSDL = 'https://os.ecgrid.io/v4.1/prod/ECGridOS.asmx?WSDL'
 client = Client(WSDL)
 
-result = client.service.CallBackEventList(
+result = client.service.CallBackEventListEx(
     SessionID=session_id,
     # additional params
 )

@@ -3,7 +3,8 @@ title: SessionLog
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP Auth SessionLog page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add SessionLogCurrent variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -66,6 +67,18 @@ Returns an array of `SessionIDInfo` objects, each representing one session recor
   </SessionLogResult>
 </SessionLogResponse>
 ```
+
+## Variants
+
+### SessionLogCurrent
+
+Returns the session log for the currently authenticated session only — a convenience alternative to `SessionLog` that requires no `UserID` or record cap. Returns a single `SessionLogInfo` record for the active session.
+
+```
+SessionLogInfo SessionLogCurrent(string SessionID)
+```
+
+No parameters beyond `SessionID`. Returns a `SessionLogInfo` record (same field set as `SessionIDInfo` above).
 
 ## Code Examples
 

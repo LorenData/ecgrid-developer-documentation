@@ -3,7 +3,8 @@ title: CommList
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CommList documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CommListEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -73,6 +74,23 @@ Returns an array of `CommIDInfo` objects. Each element contains:
   </CommIDInfo>
 </ArrayOfCommIDInfo>
 ```
+
+## Variants
+
+### CommListEx
+
+Scopes the list to a specific `NetworkID` and `MailboxID` rather than the session default, allowing administrators to query comm channels across any network or mailbox they have authority over.
+
+```
+ArrayOfCommIDInfo CommListEx(string SessionID, int NetworkID, int MailboxID,
+    NetworkGatewayCommChannel CommType, bool PrivateKeyRequired,
+    UseType UseType, bool ShowInactive, bool WithCerts)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network ID to scope the list to |
+| `MailboxID` | int | Mailbox ID to scope the list to; use `0` for all mailboxes in the network |
 
 ## ENUMs
 

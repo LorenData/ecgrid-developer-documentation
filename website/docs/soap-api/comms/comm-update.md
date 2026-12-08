@@ -3,7 +3,8 @@ title: CommUpdate
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CommUpdate documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CommUpdateA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -59,6 +60,38 @@ Returns the updated `CommIDInfo` object reflecting the changes.
   <WithCerts>false</WithCerts>
 </CommIDInfo>
 ```
+
+## Variants
+
+### CommUpdateA
+
+Updates the full set of advanced AS2/HTTP options on an existing comm channel — ownership, URL, protocol version, signing, encryption, compression, receipt type, HTTP authentication, SSL client authentication, and usage date range — rather than just the identifier and status.
+
+```
+CommIDInfo CommUpdateA(string SessionID, int CommID, int OwnerUserID,
+    string Identifier, string URL, string Version,
+    bool SignData, bool EncryptData, bool CompressData,
+    ReceiptType ReceiptType, HTTPAuthType HTTPAuthentication,
+    string HTTPUser, string HTTPPassword, bool SSLClientAuthentication,
+    UseType UseType, dateTime BeginUsage, dateTime EndUsage)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `OwnerUserID` | int | User ID that owns this comm channel |
+| `URL` | string | Full endpoint URL (for AS2/HTTP channels) |
+| `Version` | string | Protocol version string |
+| `SignData` | bool | Sign outbound payloads |
+| `EncryptData` | bool | Encrypt outbound payloads |
+| `CompressData` | bool | Compress outbound payloads |
+| `ReceiptType` | ReceiptType | MDN receipt mode (None, Synchronous/Asynchronous, Signed/Unsigned) |
+| `HTTPAuthentication` | HTTPAuthType | HTTP auth scheme (None, Basic, Digest) |
+| `HTTPUser` | string | HTTP auth username |
+| `HTTPPassword` | string | HTTP auth password |
+| `SSLClientAuthentication` | bool | Require SSL client certificate authentication |
+| `UseType` | UseType | Updated test/production designation |
+| `BeginUsage` | dateTime | Start date for the channel's active window |
+| `EndUsage` | dateTime | End date for the channel's active window |
 
 ## ENUMs
 

@@ -3,7 +3,8 @@ title: ReportTrafficStats
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Reports - ReportTrafficStats documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add ReportTrafficStatsEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -75,6 +76,21 @@ Returns an ADO.NET `DataSet` with one row per time period. Access results via `D
 :::note DataSet Access Pattern
 The SOAP `DataSet` return type is an ADO.NET dataset. Iterate `Tables[0].Rows` to access each period row; rows are ordered from oldest to newest period.
 :::
+
+## Variants
+
+### ReportTrafficStatsEx
+
+Same traffic statistics as the base method, but scoped to an explicit network and mailbox rather than the session default. Note that `NetworkID` and `MailboxID` precede the `TargetTime`, `NumPeriods`, and `Period` parameters.
+
+```
+DataSet ReportTrafficStatsEx(string SessionID, int NetworkID, int MailboxID, DateTime TargetTime, short NumPeriods, StatisticsPeriod Period)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network scope for the report; use `0` for the session default |
+| `MailboxID` | int | Mailbox scope for the report; use `0` for all mailboxes in the network |
 
 ## ENUMs
 

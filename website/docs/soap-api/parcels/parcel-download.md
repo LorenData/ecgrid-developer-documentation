@@ -3,7 +3,8 @@ title: ParcelDownload
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP ParcelDownload method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add ParcelDownloadA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -41,6 +42,29 @@ Returns the raw EDI file content encoded as a Base64 binary string. Decode the b
 <!-- Example response XML (content truncated) -->
 <ParcelDownloadResult>SVNBKjAwKjAwMDAwMDAwMDAq...</ParcelDownloadResult>
 ```
+
+## Variants
+
+### ParcelDownloadA
+
+Returns a structured `ParcelDownloadAResult` object that bundles the parcel metadata (file name, file date, byte count, EDI standard) alongside the content, instead of returning only the raw base64 payload. The result also exposes both a binary `Content` field and a `ContentBase64String` field so clients can pick whichever form is easier to consume.
+
+```
+ParcelDownloadAResult ParcelDownloadA(string SessionID, long ParcelID)
+```
+
+The returned `ParcelDownloadAResult` contains:
+
+| Field | Type | Description |
+|---|---|---|
+| `ParcelID` | long | Parcel identifier (echoed) |
+| `FileName` | string | Original file name |
+| `FileDate` | dateTime | Original file date (UTC) |
+| `Bytes` | int | File size in bytes |
+| `Standard` | EDIStandard | EDI standard of the payload |
+| `Content` | base64Binary | Raw file content |
+| `ContentBase64String` | string | Same content as an explicit base64 string |
+| `routerArchive` | bool | `true` if the parcel was retrieved from the router archive rather than the live inbox |
 
 ## Code Examples
 

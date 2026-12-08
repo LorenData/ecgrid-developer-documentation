@@ -3,7 +3,8 @@ title: InterchangeOutBox
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP InterchangeOutBox method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add InterchangeOutBoxEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -68,6 +69,22 @@ Returns an array of `InterchangeIDInfo` objects.
   </InterchangeIDInfo>
 </ArrayOfInterchangeIDInfo>
 ```
+
+## Variants
+
+### InterchangeOutBoxEx
+
+Adds an `InterchangeControlID` filter so you can locate a specific sent interchange by its ISA13 control number, and drops the `PageNo`/`RecordsPerPage` pagination parameters in favour of a single bounded query. Use this when confirming the delivery status of a specific outbound control-number match rather than paging through a date range.
+
+```
+ArrayOfInterchangeIDInfo InterchangeOutBoxEx(string SessionID, int NetworkID, int MailboxID,
+    datetime BeginDate, datetime EndDate,
+    int ECGridIDFrom, int ECGridIDTo, string InterchangeControlID)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `InterchangeControlID` | string | Filter by ISA13 interchange control number; use an empty string for no filter |
 
 ## ENUMs
 

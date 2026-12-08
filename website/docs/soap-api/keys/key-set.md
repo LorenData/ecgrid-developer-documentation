@@ -3,14 +3,15 @@ title: KeySet
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Keys - KeySet documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Rewrite against live v4.1 prod WSDL — correct signature (8 params, bool return) and purpose (persistent key/value store attached to a system object, not API-key creation); keep KeySetMinutes variant - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # KeySet
 
-Creates or updates an API key for a user with a specified visibility level.
+Stores a persistent key/value pair attached to a specific ECGrid system object (mailbox, parcel, interconnect, etc.) with a day-based time-to-live.
 
 :::caution Established API
 The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/keys/create-key.md).
@@ -19,43 +20,41 @@ The SOAP API is in maintenance mode. For new integrations use the [REST equivale
 ## Method Signature
 
 ```
-KeyIDInfo KeySet(string SessionID, int UserID, KeyVisibility Visibility)
+bool KeySet(string SessionID, string Key, Objects SystemObject, long ObjectID,
+    KeyVisibility Visibility, string Value, string Meta, int DaysToLive)
 ```
 
 ## Parameters
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `SessionID` | string | Yes | Active session token from Login() |
-| `UserID` | int | Yes | ID of the user for whom to create or update the API key |
-| `Visibility` | KeyVisibility | Yes | Visibility scope to assign to the key |
+| `SessionID` | string | Yes | Active session token from `Login()` with MailboxUser or higher authority |
+| `Key` | string | Yes | Key name to create or update |
+| `SystemObject` | Objects | Yes | Object type the key is bound to (for example `Mailbox`, `Interconnect`, `Parcel`) |
+| `ObjectID` | long | Yes | Numeric identifier of the object the key is bound to |
+| `Visibility` | KeyVisibility | Yes | Scope at which the key is readable |
+| `Value` | string | Yes | Value to store under the key |
+| `Meta` | string | No | Optional metadata string stored alongside the value |
+| `DaysToLive` | int | Yes | Lifetime of the key in days; after this window the key is automatically removed. Use `0` for no expiration |
 
-## Response Object — KeyIDInfo
+## Response
 
-| Field | Type | Description |
-|---|---|---|
-| `KeyID` | int | Unique identifier for this API key record |
-| `UserID` | int | ID of the user that owns this key |
-| `Key` | string | The API key string value |
-| `Visibility` | KeyVisibility | Visibility scope assigned to this key |
-| `Created` | datetime | Date and time the key was created |
+Returns `true` if the key/value pair was successfully stored, or `false` if the operation failed.
 
 ```xml
 <!-- Example response XML -->
-<KeyIDInfo>
-  <KeyID>1043</KeyID>
-  <UserID>5001</UserID>
-  <Key>xyz987uvw654rst321opq098nml765kj</Key>
-  <Visibility>Shared</Visibility>
-  <Created>2026-05-07T10:00:00</Created>
-</KeyIDInfo>
+<KeySetResult>true</KeySetResult>
 ```
+
+:::note Not an API key
+`KeySet` is a general-purpose key/value store scoped to a system object — it is not for creating user API keys. To create or retrieve a user API key, see [`GenerateAPIKey`](./generate-api-key.md) and [`UserGetAPIKey`](../users/user-get-api-key.md).
+:::
 
 ## Variants
 
 ### KeySetMinutes
 
-Creates or updates a key-value pair bound to a specific system object with an explicit time-to-live in minutes. Use this when the key should expire automatically — for example, a one-time webhook signing secret or a short-lived handoff token — rather than persisting until manually removed.
+Identical to `KeySet` but expresses the time-to-live in minutes instead of days — useful for short-lived values such as one-time webhook signing secrets or a short handoff token.
 
 ```
 bool KeySetMinutes(string SessionID, string Key, Objects SystemObject,
@@ -63,25 +62,44 @@ bool KeySetMinutes(string SessionID, string Key, Objects SystemObject,
     int MinutesToLive)
 ```
 
-| Additional Parameter | Type | Description |
+| Changed Parameter | Type | Description |
 |---|---|---|
-| `Key` | string | Key name to create or update |
-| `SystemObject` | Objects | Object type the key is bound to (for example `Mailbox`, `Interconnect`, `Parcel`) |
-| `ObjectID` | long | Numeric identifier of the object the key is bound to |
-| `Value` | string | Value to store under the key |
-| `Meta` | string | Optional metadata string stored alongside the value |
-| `MinutesToLive` | int | Lifetime of the key in minutes — after this window the key is automatically removed |
+| `MinutesToLive` | int | Lifetime of the key in minutes (replaces `DaysToLive`); after this window the key is automatically removed |
 
 ## ENUMs
+
+### Objects
+
+| Value | Description |
+|---|---|
+| `System` | System-wide storage |
+| `User` | Bound to a user record |
+| `Network` | Bound to a network |
+| `Mailbox` | Bound to a mailbox |
+| `ECGridID` | Bound to a trading partner ID |
+| `Interconnect` | Bound to an interconnect |
+| `Migration` | Bound to a migration record |
+| `Parcel` | Bound to a parcel |
+| `Interchange` | Bound to an interchange |
+| `CarbonCopy` | Bound to a carbon copy record |
+| `CallBackEvent` | Bound to a callback event |
+| `AS2` | Bound to an AS2 comm channel |
+| `Comm` | Bound to a comm record |
+| `GISB` | Bound to a GISB comm channel |
+| `InterconnectNote` | Bound to an interconnect note |
+| `PriceList` | Bound to a price list |
+| `Contract` | Bound to a contract |
+| `Invoice` | Bound to an invoice |
+| `Manifest` | Bound to a manifest |
 
 ### KeyVisibility
 
 | Value | Description |
 |---|---|
-| `Private` | Key is accessible only to the owning user |
-| `Shared` | Key is shared within the mailbox or network |
-| `Public` | Key is publicly visible |
-| `Session` | Key is valid only for the current session |
+| `Private` | Readable only by the owning user |
+| `Shared` | Readable within the mailbox or network |
+| `Public` | Readable by any authenticated session |
+| `Session` | Readable only within the creating session |
 
 ## Code Examples
 
@@ -90,13 +108,19 @@ bool KeySetMinutes(string SessionID, string Key, Objects SystemObject,
 
 ```csharp
 // .NET 10 — dotnet-svcutil generated proxy
-// Create or update an API key with Shared visibility
-var keyInfo = await client.KeySetAsync(sessionID, userId, KeyVisibility.Shared);
+// Store a short-lived webhook signing secret on a mailbox for 7 days
+bool success = await client.KeySetAsync(
+    sessionID,
+    key:          "webhook-signing-secret",
+    systemObject: Objects.Mailbox,
+    objectID:     100,
+    visibility:   KeyVisibility.Private,
+    value:        "s3cr3t-rotate-me-weekly",
+    meta:         "rotated:2026-12-08",
+    daysToLive:   7);
 
-Console.WriteLine($"Key ID:      {keyInfo.KeyID}");
-Console.WriteLine($"Key:         {keyInfo.Key}");
-Console.WriteLine($"Visibility:  {keyInfo.Visibility}");
-Console.WriteLine($"Created:     {keyInfo.Created:yyyy-MM-dd}");
+if (!success)
+    throw new InvalidOperationException("KeySet failed — check authority level and object scope.");
 ```
 
 </TabItem>
@@ -109,8 +133,17 @@ Console.WriteLine($"Created:     {keyInfo.Created:yyyy-MM-dd}");
 ECGridOS service = new ECGridOS();
 ECGridOSPortType port = service.getECGridOSPort();
 
-var result = port.KeySet(sessionID /*, additional params */);
-System.out.println(result);
+boolean success = port.KeySet(
+    sessionID,
+    "webhook-signing-secret",
+    Objects.MAILBOX,
+    100L,
+    KeyVisibility.PRIVATE,
+    "s3cr3t-rotate-me-weekly",
+    "rotated:2026-12-08",
+    7);
+
+System.out.println("KeySet success: " + success);
 ```
 
 </TabItem>
@@ -124,10 +157,16 @@ const WSDL = 'https://os.ecgrid.io/v4.1/prod/ECGridOS.asmx?WSDL';
 const client = await soap.createClientAsync(WSDL);
 
 const [result] = await client.KeySetAsync({
-  SessionID: sessionId,
-  // additional params
+  SessionID:    sessionId,
+  Key:          'webhook-signing-secret',
+  SystemObject: 'Mailbox',
+  ObjectID:     100,
+  Visibility:   'Private',
+  Value:        's3cr3t-rotate-me-weekly',
+  Meta:         'rotated:2026-12-08',
+  DaysToLive:   7,
 });
-console.log(result);
+console.log('KeySet success:', result.KeySetResult);
 ```
 
 </TabItem>
@@ -140,11 +179,17 @@ from zeep import Client
 WSDL = 'https://os.ecgrid.io/v4.1/prod/ECGridOS.asmx?WSDL'
 client = Client(WSDL)
 
-result = client.service.KeySet(
-    SessionID=session_id,
-    # additional params
+success = client.service.KeySet(
+    SessionID='your-session-id',
+    Key='webhook-signing-secret',
+    SystemObject='Mailbox',
+    ObjectID=100,
+    Visibility='Private',
+    Value='s3cr3t-rotate-me-weekly',
+    Meta='rotated:2026-12-08',
+    DaysToLive=7,
 )
-print(result)
+print('KeySet success:', success)
 ```
 
 </TabItem>

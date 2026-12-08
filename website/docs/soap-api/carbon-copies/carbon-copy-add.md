@@ -3,7 +3,8 @@ title: CarbonCopyAdd
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CarbonCopyAdd reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CarbonCopyAddEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -51,6 +52,45 @@ Returns an `int` representing the newly created `CarbonCopyID`. Store this value
 | `InBox` | Copy inbound traffic arriving at `FromMailboxID` to `ToMailboxID` |
 
 See [Appendix — ENUMs](../../appendix/enums.md) for the complete `Direction` enumeration.
+
+## Variants
+
+### CarbonCopyAddEx
+
+Creates a carbon copy rule using ECGrid trading partner IDs (ECGridIDs) rather than mailbox IDs, and lets you narrow the copy to specific GS sender/receiver values or a single transaction set. Use this when you need to duplicate only a slice of traffic — for example, only 850 Purchase Orders from one trading partner to a specific archive ID.
+
+```
+int CarbonCopyAddEx(string SessionID, int NetworkID, int MailboxID,
+    int ECGridIDFrom, int ECGridIDTo, int ECGridIDCCFrom, int ECGridIDCCTo,
+    string GSFrom, string GSTo, string TransactionSet)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network that owns the carbon copy billing relationship |
+| `MailboxID` | int | Mailbox that owns the carbon copy billing relationship |
+| `ECGridIDFrom` | int | Original sender ECGrid ID whose traffic is being copied |
+| `ECGridIDTo` | int | Original recipient ECGrid ID whose traffic is being copied |
+| `ECGridIDCCFrom` | int | Carbon copy sender ECGrid ID (the "from" ID written into the copy) |
+| `ECGridIDCCTo` | int | Carbon copy recipient ECGrid ID (the "to" ID written into the copy) |
+| `GSFrom` | string | Optional GS02 sender filter; empty string to match all |
+| `GSTo` | string | Optional GS03 receiver filter; empty string to match all |
+| `TransactionSet` | string | Optional transaction set code filter (e.g., `850`, `810`); empty string to match all |
+
+```csharp
+// Mirror only 850 Purchase Orders from one ECGrid ID pair to an archive pair
+int carbonCopyId = await client.CarbonCopyAddExAsync(
+    sessionID,
+    networkID:      1,
+    mailboxID:      100,
+    eCGridIDFrom:   500123,
+    eCGridIDTo:     500456,
+    eCGridIDCCFrom: 500123,
+    eCGridIDCCTo:   900001,
+    gSFrom:         "",
+    gSTo:           "",
+    transactionSet: "850");
+```
 
 ## Code Examples
 

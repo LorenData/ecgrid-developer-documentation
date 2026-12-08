@@ -3,7 +3,8 @@ title: UserAdd
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP UserAdd documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add UserAddEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -74,6 +75,25 @@ Returns the newly created `UserIDInfo` object.
   <Created>2026-05-07T10:00:00</Created>
 </UserIDInfo>
 ```
+
+## Variants
+
+### UserAddEx
+
+Extended user-create variant that accepts the full user profile — password recovery question and answer, company, phone and cell numbers, and cell carrier for SMS notifications — in addition to the base parameters.
+
+```
+UserIDInfo UserAddEx(string SessionID, int NetworkID, int MailboxID, string LoginName, string Password, string RecoveryQuestion, string RecoveryAnswer, string FirstName, string LastName, string Company, string EMail, string Phone, string CellPhone, string CellCarrier, AuthLevel AuthLevel)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `RecoveryQuestion` | string | Password recovery challenge question |
+| `RecoveryAnswer` | string | Expected answer to the recovery question |
+| `Company` | string | Company or organization name |
+| `Phone` | string | Primary phone number |
+| `CellPhone` | string | Cellular phone number for SMS notifications |
+| `CellCarrier` | string | Cell carrier identifier used for SMS gateway routing (see `CellCarrier` enum) |
 
 ## ENUMs
 

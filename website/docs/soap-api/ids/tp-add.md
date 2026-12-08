@@ -3,7 +3,8 @@ title: TPAdd
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of TPAdd SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add TPAddEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -65,6 +66,22 @@ Returns the newly created `ECGridIDInfo` object.
   <EDIStandard>X12</EDIStandard>
 </TPAddResult>
 ```
+
+## Variants
+
+### TPAddEx
+
+Lightweight variant that returns only the newly assigned ECGrid ID as an `int` rather than a full `ECGridIDInfo` object. The routing group is passed as a string, and the EDI standard parameter is omitted — the system assigns the default standard for the mailbox.
+
+```
+int TPAddEx(string SessionID, int NetworkID, int MailboxID, string Qualifier, string ID, string Description, string RoutingGroup)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `RoutingGroup` | string | Routing group passed as a string (e.g., `"ProductionA"`) rather than the `RoutingGroup` enum |
+
+Return type differs: `int` ECGrid ID instead of an `ECGridIDInfo` object. The `EDIStandard` parameter is not supported by this variant.
 
 ## ENUMs
 

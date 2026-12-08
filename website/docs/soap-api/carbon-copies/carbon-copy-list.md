@@ -3,7 +3,8 @@ title: CarbonCopyList
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CarbonCopyList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CarbonCopyListEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -71,6 +72,36 @@ Returns a collection of `CarbonCopyIDInfo` objects. Each element contains:
 | `Development` | Rule is in a development/testing state |
 
 See [Appendix — ENUMs](../../appendix/enums.md) for the complete `Status` enumeration.
+
+## Variants
+
+### CarbonCopyListEx
+
+Lists carbon copy rules filtered by network, mailbox, and ECGrid trading partner IDs instead of just mailbox. Use this when you need to find every rule that copies traffic between a specific sender/receiver ECGrid ID pair — for example, auditing which archive rules apply to a given trading partner relationship.
+
+```
+ArrayOfCarbonCopyIDInfo CarbonCopyListEx(string SessionID, int NetworkID, int MailboxID,
+    int ECGridIDFrom, int ECGridIDTo, boolean ShowInactive)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Filter by network; `0` for all accessible networks |
+| `MailboxID` | int | Filter by mailbox; `0` for all mailboxes under the network |
+| `ECGridIDFrom` | int | Filter by original sender ECGrid ID; `0` to match any sender |
+| `ECGridIDTo` | int | Filter by original recipient ECGrid ID; `0` to match any recipient |
+| `ShowInactive` | boolean | When `true`, include `Suspended` and `Terminated` rules; when `false`, return only `Active` rules |
+
+```csharp
+// List all active carbon copy rules on mailbox 100 where sender is ECGridID 500123
+var rules = await client.CarbonCopyListExAsync(
+    sessionID,
+    networkID:    1,
+    mailboxID:    100,
+    eCGridIDFrom: 500123,
+    eCGridIDTo:   0,
+    showInactive: false);
+```
 
 ## Code Examples
 

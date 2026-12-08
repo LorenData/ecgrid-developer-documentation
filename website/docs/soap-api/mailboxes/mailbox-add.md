@@ -3,7 +3,8 @@ title: MailboxAdd
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP MailboxAdd reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add MailboxAddEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -62,6 +63,21 @@ MailboxIDInfo MailboxAdd(string SessionID, int NetworkID, string UniqueID, strin
   <Modified>2026-05-07T14:00:00</Modified>
 </MailboxIDInfo>
 ```
+
+## Variants
+
+### MailboxAddEx
+
+A streamlined mailbox-creation form that takes only the network, a display name, and an owning user ID — skipping the full company address block required by `MailboxAdd`. Returns the new `MailboxID` directly as an `int` rather than a full `MailboxIDInfo` record.
+
+```
+int MailboxAddEx(string SessionID, int NetworkID, string Name, string UserID)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `Name` | string | Display name for the new mailbox |
+| `UserID` | string | User ID (string form) to assign as the mailbox owner |
 
 ## Code Examples
 

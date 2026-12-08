@@ -3,7 +3,8 @@ title: NetworkList
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP NetworkList reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Remove ghost NetworkListEx variant — operation does not exist in v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -66,20 +67,6 @@ Returns an array of `NetworkIDInfo` objects.
   </NetworkIDInfo>
 </ArrayOfNetworkIDInfo>
 ```
-
-## Variants
-
-### NetworkListEx
-
-Returns the same list but scoped to a specific mailbox within the network, enabling finer-grained filtering.
-
-```
-ArrayOfNetworkIDInfo NetworkListEx(string SessionID, int NetworkID, int MailboxID, Status Status, short PageNo, short RecordsPerPage)
-```
-
-| Additional Parameter | Type | Description |
-|---|---|---|
-| `MailboxID` | int | Scope results to networks visible from this mailbox |
 
 ## ENUMs
 

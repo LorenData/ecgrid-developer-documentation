@@ -3,7 +3,8 @@ title: CertAddPrivate
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CertAddPrivate reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add CertAddPrivateA variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -86,6 +87,40 @@ as2CommInfo CertAddPrivate(string SessionID, int CommID, CertificateType CertTyp
 | `EncryptionAndSignature` | Both encryption and signing |
 
 See [Appendix — ENUMs](../../appendix/enums.md) for the complete enumeration definitions.
+
+## Variants
+
+### CertAddPrivateA
+
+Identical semantics to `CertAddPrivate`, but accepts the certificate payload as a pre-encoded Base64 **string** (`CertBase64`) rather than a `base64Binary` byte array (`Cert`). Use this variant when your client toolkit does not surface a native `base64Binary` type (common with older SOAP stacks or raw HTTP POST implementations) and it is easier to Base64-encode the PKCS#12 bytes yourself.
+
+```
+as2CommInfo CertAddPrivateA(string SessionID, int CommID, CertificateType CertType,
+    string KeyId, string UserId, datetime BeginUsage, CertificateUsage Usage,
+    string PartnerAS2ID, string CertBase64, string Password)
+```
+
+| Changed Parameter | Type | Description |
+|---|---|---|
+| `CertBase64` | string | PKCS#12 / `.pfx` certificate bytes already Base64-encoded as a string — replaces the `Cert` (`base64Binary`) parameter from the base method |
+
+```csharp
+// Toolkit does not expose base64Binary — encode the PFX bytes manually
+byte[] pfxBytes   = await File.ReadAllBytesAsync("/secure/my-private.pfx");
+string certBase64 = Convert.ToBase64String(pfxBytes);
+
+var as2Info = await client.CertAddPrivateAAsync(
+    sessionID,
+    commID:       5001,
+    certType:     CertificateType.X509,
+    keyId:        "MY-CERT-001",
+    userId:       "MY-AS2-ID",
+    beginUsage:   DateTime.UtcNow,
+    usage:        CertificateUsage.EncryptionAndSignature,
+    partnerAS2ID: "PARTNER-AS2-ID",
+    certBase64:   certBase64,
+    password:     config["Certificates:PfxPassword"]);
+```
 
 ## Code Examples
 

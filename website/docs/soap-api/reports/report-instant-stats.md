@@ -3,7 +3,8 @@ title: ReportInstantStats
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Reports - ReportInstantStats documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Add ReportInstantStatsEx variant from v4.1 prod WSDL - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -64,6 +65,22 @@ Returns an ADO.NET `DataSet` containing activity counts across both time windows
 :::note DataSet Access Pattern
 The SOAP `DataSet` return type is an ADO.NET dataset. Access the first `DataTable` in `Tables[0]` and read column values from `Rows[0]`.
 :::
+
+## Variants
+
+### ReportInstantStatsEx
+
+Same two-window instant stats as the base method, but scoped to an explicit network, mailbox, and ECGrid ID rather than the session default.
+
+```
+DataSet ReportInstantStatsEx(string SessionID, int NetworkID, int MailboxID, int ECGridID, short Minutes1, short Minutes2)
+```
+
+| Additional Parameter | Type | Description |
+|---|---|---|
+| `NetworkID` | int | Network scope for the report; use `0` for the session default |
+| `MailboxID` | int | Mailbox scope for the report; use `0` for all mailboxes in the network |
+| `ECGridID` | int | Trading partner ECGrid ID scope; use `0` to include all |
 
 ## Code Examples
 
