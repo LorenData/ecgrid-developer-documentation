@@ -3,7 +3,9 @@ title: KeyRemove
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Keys - KeyRemove documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,13 +14,9 @@ import TabItem from '@theme/TabItem';
 
 Permanently removes an API key by its key ID.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/keys/delete-key.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/keys/delete-key.md).
 
-:::caution Irreversible Action
-Removing a key immediately invalidates it. Any integrations or systems authenticating with this key will stop working instantly. Verify no active integrations depend on this key before removing it.
-:::
+> ⚠️ **Irreversible Action:** Removing a key immediately invalidates it. Any integrations or systems authenticating with this key will stop working instantly. Verify no active integrations depend on this key before removing it.
 
 ## Method Signature
 

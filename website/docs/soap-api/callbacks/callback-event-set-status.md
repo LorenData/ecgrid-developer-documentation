@@ -2,7 +2,9 @@
 title: CallBackEventSetStatus
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP CallBackEventSetStatus reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP CallBackEventSetStatus reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Sets the lifecycle status of a callback (webhook) event subscription.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/callbacks/update-callback.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/callbacks/update-callback.md).
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns `true` if the status change was accepted, or `false` if the operation fa
 <CallBackEventSetStatusResult>true</CallBackEventSetStatusResult>
 ```
 
-:::note Status Transitions
-Setting a callback to `Suspended` pauses delivery without dropping pending queue items — they will resume when the callback is set back to `Active`. Setting a callback to `Terminated` is irreversible and will purge any pending queue items.
-:::
+> 📝 **Status Transitions:** Setting a callback to `Suspended` pauses delivery without dropping pending queue items — they will resume when the callback is set back to `Active`. Setting a callback to `Terminated` is irreversible and will purge any pending queue items.
 
 ## ENUMs
 

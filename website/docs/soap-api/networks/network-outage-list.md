@@ -2,7 +2,9 @@
 title: NetworkOutageList
 sidebar_position: 14
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkOutageList reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkOutageList reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,13 +13,9 @@ import TabItem from '@theme/TabItem';
 
 Lists all networks currently reporting an outage (scheduled or unscheduled).
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/networks/list-networks.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/networks/list-networks.md).
 
-:::note Operations / Support-tier Call
-`NetworkOutageList` requires `NetOps` authority and is intended for ECGrid operations and support staff monitoring interconnect health. It is not a typical customer-facing code path.
-:::
+> 📝 **Operations / Support-tier Call:** `NetworkOutageList` requires `NetOps` authority and is intended for ECGrid operations and support staff monitoring interconnect health. It is not a typical customer-facing code path.
 
 ## Method Signature
 

@@ -2,7 +2,9 @@
 title: InterchangeOutBoxNoRoute
 sidebar_position: 17
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeOutBoxNoRoute reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeOutBoxNoRoute reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Retrieve outbound interchanges that could not be routed — the receiver ECGrid ID is unknown, unregistered, or has no active interconnect path. These interchanges require operator intervention to resolve.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/interchanges/outbox-list.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/interchanges/outbox-list.md).
 
 ## Method Signature
 
@@ -53,9 +53,7 @@ Returns an array of `InterchangeIDInfo` objects for interchanges that have no ro
 </InterchangeOutBoxNoRouteResult>
 ```
 
-:::note Operator triage view
-This method surfaces interchanges that cannot be routed and is not part of normal outbound processing. It requires `NetworkAdmin` authority. Resolution typically involves adding a trading partner record, requesting an interconnect, or correcting the sender's envelope.
-:::
+> 📝 **Operator triage view:** This method surfaces interchanges that cannot be routed and is not part of normal outbound processing. It requires `NetworkAdmin` authority. Resolution typically involves adding a trading partner record, requesting an interconnect, or correcting the sender's envelope.
 
 ## Variants
 

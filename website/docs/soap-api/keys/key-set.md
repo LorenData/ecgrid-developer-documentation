@@ -4,7 +4,9 @@ sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Keys - KeySet documentation page - Greg Kolinski
     2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
-    2026-12-08: Rewrite against live v4.1 prod WSDL — correct signature (8 params, bool return) and purpose (persistent key/value store attached to a system object, not API-key creation); keep KeySetMinutes variant - Greg Kolinski */}
+    2026-12-08: Rewrite against live v4.1 prod WSDL — correct signature (8 params, bool return) and purpose (persistent key/value store attached to a system object, not API-key creation); keep KeySetMinutes variant - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,9 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Stores a persistent key/value pair attached to a specific ECGrid system object (mailbox, parcel, interconnect, etc.) with a day-based time-to-live.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/keys/create-key.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/keys/create-key.md).
 
 ## Method Signature
 
@@ -46,9 +46,7 @@ Returns `true` if the key/value pair was successfully stored, or `false` if the 
 <KeySetResult>true</KeySetResult>
 ```
 
-:::note Not an API key
-`KeySet` is a general-purpose key/value store scoped to a system object — it is not for creating user API keys. To create or retrieve a user API key, see [`GenerateAPIKey`](./generate-api-key.md) and [`UserGetAPIKey`](../users/user-get-api-key.md).
-:::
+> 📝 **Not an API key:** `KeySet` is a general-purpose key/value store scoped to a system object — it is not for creating user API keys. To create or retrieve a user API key, see [`GenerateAPIKey`](./generate-api-key.md) and [`UserGetAPIKey`](../users/user-get-api-key.md).
 
 ## Variants
 

@@ -3,7 +3,9 @@ title: Login
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP Auth Login page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Authenticates a user and returns a `SessionID` string that must be passed as the first parameter to every subsequent SOAP API call.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/login.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/login.md).
 
 ## Method Signature
 
@@ -36,9 +36,7 @@ string Login(string UserName, string Password, string SenderSolution,
 | `SenderContact` | string | Yes | Name of the technical contact responsible for the integration |
 | `SenderContactEmail` | string | Yes | Email address of the technical contact |
 
-:::note No SessionID parameter
-`Login` is the only method that does **not** take a `SessionID`. It creates the session and returns the `SessionID`.
-:::
+> 📝 **No SessionID parameter:** `Login` is the only method that does **not** take a `SessionID`. It creates the session and returns the `SessionID`.
 
 ## Response
 
@@ -133,9 +131,7 @@ print(result)
 </TabItem>
 </Tabs>
 
-:::tip Server applications
-For daemon processes and background services, session-based auth requires periodic re-authentication when sessions expire. The REST API's API Key (`X-API-Key` header) is stateless and better suited for server-to-server workloads.
-:::
+> 💡 **Server applications:** For daemon processes and background services, session-based auth requires periodic re-authentication when sessions expire. The REST API's API Key (`X-API-Key` header) is stateless and better suited for server-to-server workloads.
 
 ## REST Equivalent
 

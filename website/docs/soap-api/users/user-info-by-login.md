@@ -2,7 +2,9 @@
 title: UserInfobyLogin
 sidebar_position: 12
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserInfobyLogin reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserInfobyLogin reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Retrieves full detail for a user account by its login name, when the numeric UserID is not known.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/get-by-name.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/get-by-name.md).
 
 ## Method Signature
 

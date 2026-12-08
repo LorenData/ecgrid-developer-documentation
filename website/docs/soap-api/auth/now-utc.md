@@ -2,7 +2,9 @@
 title: NowUTC
 sidebar_position: 13
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NowUTC reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NowUTC reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the current UTC date and time as reported by the ECGridOS server.
 
-:::caution Established API
-The SOAP API is in maintenance mode. No direct REST equivalent exists — see [Version](../../rest-api/auth/version.md) for the closest REST utility endpoint.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. No direct REST equivalent exists — see [Version](../../rest-api/auth/version.md) for the closest REST utility endpoint.
 
 ## Method Signature
 
@@ -34,9 +34,7 @@ Returns a single `dateTime` value representing the server's current UTC time.
 <NowUTCResult>2026-12-07T19:42:08.123Z</NowUTCResult>
 ```
 
-:::note Clock drift check
-Use `NowUTC` to detect clock drift between your integration host and ECGridOS before scheduling time-sensitive operations (callback windows, signed certificate expirations, time-bounded session log queries). A difference greater than a few seconds suggests NTP sync issues on the client side and can cause signature validation failures in AS2 and certificate workflows.
-:::
+> 📝 **Clock drift check:** Use `NowUTC` to detect clock drift between your integration host and ECGridOS before scheduling time-sensitive operations (callback windows, signed certificate expirations, time-bounded session log queries). A difference greater than a few seconds suggests NTP sync issues on the client side and can cause signature validation failures in AS2 and certificate workflows.
 
 ## Code Examples
 

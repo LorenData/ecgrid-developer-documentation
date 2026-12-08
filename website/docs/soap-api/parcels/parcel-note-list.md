@@ -2,7 +2,9 @@
 title: ParcelNoteList
 sidebar_position: 20
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelNoteList reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelNoteList reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,13 +13,9 @@ import TabItem from '@theme/TabItem';
 
 List the system-generated notes attached to a parcel. Includes acknowledgment notes added via [`ParcelAcknowledgmentNote`](./parcel-acknowledgment-note.md) as well as platform-generated audit notes.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/acknowledgment-note.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/acknowledgment-note.md).
 
-:::note Deprecated
-The ECGridOS WSDL marks `ParcelNoteList` as `[DEPRECATED]`. It remains available for backward compatibility but new integrations should use the REST acknowledgment-note endpoint.
-:::
+> 📝 **Deprecated:** The ECGridOS WSDL marks `ParcelNoteList` as `[DEPRECATED]`. It remains available for backward compatibility but new integrations should use the REST acknowledgment-note endpoint.
 
 ## Method Signature
 

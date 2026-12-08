@@ -3,7 +3,9 @@ title: GenerateAPIKey
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Keys - GenerateAPIKey documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,13 +14,9 @@ import TabItem from '@theme/TabItem';
 
 Generates a new API key for a user, replacing any existing key.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/generate-api-key.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/generate-api-key.md).
 
-:::caution Key Replacement
-Generating a new key immediately invalidates the previous key for this user. Update any integrations that use the old key before or immediately after calling this method.
-:::
+> ⚠️ **Key Replacement:** Generating a new key immediately invalidates the previous key for this user. Update any integrations that use the old key before or immediately after calling this method.
 
 ## Method Signature
 

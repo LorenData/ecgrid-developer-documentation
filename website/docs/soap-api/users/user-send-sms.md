@@ -2,7 +2,9 @@
 title: UserSendSMS
 sidebar_position: 13
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserSendSMS reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserSendSMS reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Sends an SMS text message to a user's mobile number using the carrier's email-to-SMS gateway recorded on the user profile.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/send-sms.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/send-sms.md).
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns `true` if the message was accepted for delivery by the carrier gateway, 
 <UserSendSMSResult>true</UserSendSMSResult>
 ```
 
-:::note Carrier gateway dependency
-SMS delivery is performed by relaying to the carrier's SMTP-to-SMS gateway using the `CellPhone` and `CellCarrier` fields on the user's [`UserIDInfo`](./user-info.md) record. If either is blank or the carrier is set to `Undefined`, the method returns `false`. Delivery success depends on the carrier's gateway and is not guaranteed by the ECGridOS platform. Use this feature for low-urgency notifications only.
-:::
+> 📝 **Carrier gateway dependency:** SMS delivery is performed by relaying to the carrier's SMTP-to-SMS gateway using the `CellPhone` and `CellCarrier` fields on the user's [`UserIDInfo`](./user-info.md) record. If either is blank or the carrier is set to `Undefined`, the method returns `false`. Delivery success depends on the carrier's gateway and is not guaranteed by the ECGridOS platform. Use this feature for low-urgency notifications only.
 
 ## ENUMs
 

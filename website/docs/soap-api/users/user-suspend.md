@@ -3,7 +3,9 @@ title: UserSuspend
 sidebar_position: 9
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP UserSuspend documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Suspends a user account, preventing login while preserving the account for future reactivation.
 
-:::caution Established API
-The SOAP API is in maintenance mode. There is no direct REST equivalent — use [Update User](../../rest-api/users/update-user.md) (`PUT /v2/users`) to update the user's status field.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. There is no direct REST equivalent — use [Update User](../../rest-api/users/update-user.md) (`PUT /v2/users`) to update the user's status field.
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns `true` if the account was successfully suspended; throws a SOAP fault on
 <UserSuspendResult>true</UserSuspendResult>
 ```
 
-:::tip Reversible Action
-Suspension is reversible. The account retains all configuration and history. To permanently remove access, use [UserTerminate](./user-terminate.md) instead.
-:::
+> 💡 **Reversible Action:** Suspension is reversible. The account retains all configuration and history. To permanently remove access, use [UserTerminate](./user-terminate.md) instead.
 
 ## Code Examples
 

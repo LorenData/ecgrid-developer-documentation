@@ -2,7 +2,9 @@
 title: NetworkX12Delimiters
 sidebar_position: 13
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkX12Delimiters reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkX12Delimiters reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Sets the network-level default X12 delimiters that new mailboxes under the network inherit.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/networks/x12-delimiters.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/networks/x12-delimiters.md).
 
 ## Method Signature
 
@@ -40,9 +40,7 @@ Returns `true` if the delimiter defaults were saved, or `false` if the operation
 <NetworkX12DelimitersResult>true</NetworkX12DelimitersResult>
 ```
 
-:::note Inheritance
-Network-level delimiters are defaults applied when new mailboxes are provisioned. Existing mailboxes keep their current delimiter settings until updated individually via [`MailboxX12Delimiters`](../mailboxes/mailbox-x12-delimiters.md).
-:::
+> 📝 **Inheritance:** Network-level delimiters are defaults applied when new mailboxes are provisioned. Existing mailboxes keep their current delimiter settings until updated individually via [`MailboxX12Delimiters`](../mailboxes/mailbox-x12-delimiters.md).
 
 ## Code Examples
 

@@ -3,7 +3,9 @@ title: MailboxManaged
 sidebar_position: 9
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP MailboxManaged reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Sets a mailbox to managed or unmanaged mode, which controls whether ECGrid handles certain processing operations on behalf of the mailbox owner.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
 
 ## Method Signature
 
@@ -39,9 +39,7 @@ Returns `true` if the managed mode was successfully updated, or `false` if the o
 <MailboxManagedResult>true</MailboxManagedResult>
 ```
 
-:::note Managed Mode
-In managed mode, the network operator takes responsibility for certain EDI processing tasks on behalf of the mailbox. This is typically used for customers who outsource EDI operations to their VAN or network provider. Changing this setting requires NetworkAdmin authority.
-:::
+> 📝 **Managed Mode:** In managed mode, the network operator takes responsibility for certain EDI processing tasks on behalf of the mailbox. This is typically used for customers who outsource EDI operations to their VAN or network provider. Changing this setting requires NetworkAdmin authority.
 
 ## Code Examples
 

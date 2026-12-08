@@ -4,7 +4,9 @@ sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of TPMove SOAP method page - Greg Kolinski
     2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
-    2026-12-08: Add TPMoveEx variant from v4.1 prod WSDL - Greg Kolinski */}
+    2026-12-08: Add TPMoveEx variant from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,9 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Moves a trading partner ID from its current mailbox to a different target mailbox within the same network.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/move-tp.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/move-tp.md).
 
 ## Method Signature
 
@@ -62,9 +62,7 @@ Returns the updated `ECGridIDInfo` object reflecting the new mailbox assignment.
 </TPMoveResult>
 ```
 
-:::note
-Both the source and target mailboxes must belong to the same network. The calling session must have sufficient authorization (NetworkAdmin or higher) to perform the move.
-:::
+> 📝 **Note:** Both the source and target mailboxes must belong to the same network. The calling session must have sufficient authorization (NetworkAdmin or higher) to perform the move.
 
 ## Variants
 

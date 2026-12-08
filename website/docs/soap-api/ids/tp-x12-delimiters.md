@@ -2,7 +2,9 @@
 title: TPX12Delimiters
 sidebar_position: 19
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP TPX12Delimiters reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP TPX12Delimiters reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Overrides the X12 segment terminator, element separator, and subelement separator characters for a specific trading partner ID.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/x12-delimiters.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/x12-delimiters.md).
 
 ## Method Signature
 
@@ -40,9 +40,7 @@ Returns `true` if the delimiter overrides were applied, or `false` if the operat
 <TPX12DelimitersResult>true</TPX12DelimitersResult>
 ```
 
-:::note Override Precedence
-TP-level delimiter overrides supersede mailbox and network defaults. Set all three values to `0` to clear the override and fall back to the mailbox configuration.
-:::
+> 📝 **Override Precedence:** TP-level delimiter overrides supersede mailbox and network defaults. Set all three values to `0` to clear the override and fall back to the mailbox configuration.
 
 ## Code Examples
 

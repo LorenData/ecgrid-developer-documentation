@@ -3,7 +3,9 @@ title: InterconnectListByECGridID
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of InterconnectListByECGridID SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Returns a paginated list of all interconnects for a specific ECGrid ID, filtered by lifecycle status.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/partners/list-partners.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/partners/list-partners.md).
 
 ## Method Signature
 
@@ -67,9 +67,7 @@ Returns an array of `InterconnectIDInfo` objects where `ECGridID` appears as eit
 </InterconnectListByECGridIDResult>
 ```
 
-:::note
-This method returns all interconnects where the specified ECGrid ID appears in either the `ECGridIDFrom` or `ECGridIDTo` position. Use this to get a complete picture of all trading relationships for a single ID.
-:::
+> 📝 **Note:** This method returns all interconnects where the specified ECGrid ID appears in either the `ECGridIDFrom` or `ECGridIDTo` position. Use this to get a complete picture of all trading relationships for a single ID.
 
 ## ENUMs
 

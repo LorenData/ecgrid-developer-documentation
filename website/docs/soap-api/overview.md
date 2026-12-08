@@ -1,17 +1,18 @@
 ---
 title: SOAP API Overview
-sidebar_position: 1
+sidebar_position: 0
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API overview page - Greg Kolinski
-    2026-12-08: Rewrite API Section Coverage table to reflect expanded v4.1 prod coverage (154 pages, Ex/A variants collapsed) - Greg Kolinski */}
+    2026-12-08: Rewrite API Section Coverage table to reflect expanded v4.1 prod coverage (154 pages, Ex/A variants collapsed) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+    2026-12-08: Remove MailboxInBoxTimeout from Mailboxes row (page deleted — op no longer used); set sidebar_position: 0 so Overview sorts first - Greg Kolinski
+*/}
 
 # SOAP API Overview
 
 The ECGridOS SOAP API (v4.1) is a established API in maintenance mode — it receives critical security fixes only and will not gain new features.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations, use the [REST API](../rest-api/overview.md) instead.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations, use the [REST API](../rest-api/overview.md) instead.
 
 ## Service Endpoint
 
@@ -71,7 +72,7 @@ Coverage below is against the live v4.1 prod WSDL. `Ex`, `A`, `Short`, and `Desc
 |---|---|---|
 | [Auth & Sessions](./auth/login.md) | 10 | Login, Logout, WhoAmI, SessionLog, SessionLogEx, Version, ChangePassword, GeneratePassword, NowUTC, X400Format |
 | [Networks](./networks/network-info.md) | 10 | Info, List, Update, StatusSummary, GetContact, SetContact, SetWebsite, X12Delimiters, OutageList, RootDeleteOnDownload |
-| [Mailboxes](./mailboxes/mailbox-info.md) | 14 | Info, List, Add, Description, DeleteOnDownload, InBoxTimeout, X12Delimiters, Managed, Activate, Name, SetContact, Suspend, Terminate, Use |
+| [Mailboxes](./mailboxes/mailbox-info.md) | 13 | Info, List, Add, Description, DeleteOnDownload, X12Delimiters, Managed, Activate, Name, SetContact, Suspend, Terminate, Use |
 | [IDs](./ids/tp-info.md) | 16 | TPInfo, TPList, TPAdd, TPSearch, TPMove, TPAddVAN, TPActivate, TPSuspend, TPTerminate, TPFind, TPGetMailboxDefault, TPMoveMailbox, TPSetMailboxDefault, TPUpdateDataEMail, TPUpdateDescription, TPX12Delimiters |
 | [Partners](./partners/interconnect-info.md) | 8 | InterconnectInfo (+GUID variant), Add, ListByStatus, ListByECGridID, Cancel, Count, Note, NoteList |
 | [Parcels](./parcels/parcel-inbox.md) | 24 | Inbox + variants, Upload (+MFT), Download (+Cancel, Confirm, NoUpdate, Reset, S3), Info, Resend, AcknowledgmentNote, FindMailbagControlID (+To), InBoxArchive (+Ex/Short/Desc), InBoxStatus, Manifest, NoteList, OutBoxArchive, OutBoxError, OutBoxInProcess, SetMailbagControlID, Test, UpdateStatus (+LocalStatus) |

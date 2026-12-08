@@ -4,7 +4,9 @@ sidebar_position: 7
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of InterconnectCount SOAP method page - Greg Kolinski
     2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
-    2026-12-08: Add InterconnectCountEx variant from v4.1 prod WSDL - Greg Kolinski */}
+    2026-12-08: Add InterconnectCountEx variant from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,9 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the total count of interconnects associated with a given ECGrid ID, filtered by lifecycle status.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/partners/count-partners.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/partners/count-partners.md).
 
 ## Method Signature
 

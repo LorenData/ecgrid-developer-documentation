@@ -2,7 +2,9 @@
 title: NetworkRootDeleteOnDownload
 sidebar_position: 15
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkRootDeleteOnDownload reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP NetworkRootDeleteOnDownload reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,13 +13,9 @@ import TabItem from '@theme/TabItem';
 
 Toggles the "delete on download" flag on the network's root (default) mailbox.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/mailboxes/update-config.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/mailboxes/update-config.md).
 
-:::note Operations / Support-tier Call
-`NetworkRootDeleteOnDownload` requires `Root` authority and operates on the network's root mailbox — a system-level configuration change. It is reserved for ECGrid operations and support staff, not typical customer code paths.
-:::
+> 📝 **Operations / Support-tier Call:** `NetworkRootDeleteOnDownload` requires `Root` authority and operates on the network's root mailbox — a system-level configuration change. It is reserved for ECGrid operations and support staff, not typical customer code paths.
 
 ## Method Signature
 

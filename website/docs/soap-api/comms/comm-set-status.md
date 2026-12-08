@@ -2,7 +2,9 @@
 title: CommSetStatus
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP CommSetStatus reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP CommSetStatus reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Sets the lifecycle status of an AS2 (or other) comm channel connection.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/comms/update-config.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/comms/update-config.md).
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns `true` if the status change was accepted, or `false` if the operation fa
 <CommSetStatusResult>true</CommSetStatusResult>
 ```
 
-:::note Status Transitions
-Setting a comm to `Suspended` immediately stops inbound and outbound AS2 traffic on that connection — the partner will receive connection errors until status is restored to `Active`. Setting a comm to `Terminated` is irreversible; the connection record is retained for audit but no new traffic will route to it.
-:::
+> 📝 **Status Transitions:** Setting a comm to `Suspended` immediately stops inbound and outbound AS2 traffic on that connection — the partner will receive connection errors until status is restored to `Active`. Setting a comm to `Terminated` is irreversible; the connection record is retained for audit but no new traffic will route to it.
 
 ## ENUMs
 

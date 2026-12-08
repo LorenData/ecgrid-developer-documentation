@@ -3,7 +3,9 @@ title: Version
 sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP Auth Version page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the current version string of the ECGridOS SOAP API service.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/version.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/version.md).
 
 ## Method Signature
 
@@ -103,9 +103,7 @@ print(result)
 </TabItem>
 </Tabs>
 
-:::tip Health check
-`Version()` is useful as a lightweight connectivity check. If it returns successfully, the service endpoint is reachable and responding. No credentials are required, so it can be called during application startup diagnostics.
-:::
+> 💡 **Health check:** `Version()` is useful as a lightweight connectivity check. If it returns successfully, the service endpoint is reachable and responding. No credentials are required, so it can be called during application startup diagnostics.
 
 ## REST Equivalent
 

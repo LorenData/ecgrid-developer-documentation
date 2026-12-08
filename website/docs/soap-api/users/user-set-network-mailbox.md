@@ -2,7 +2,9 @@
 title: UserSetNetworkMailbox
 sidebar_position: 14
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserSetNetworkMailbox reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserSetNetworkMailbox reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Changes a user's default network and mailbox context, controlling which resources the user sees on subsequent logins.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/set-network-mailbox.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/set-network-mailbox.md).
 
 ## Method Signature
 
@@ -39,9 +39,7 @@ Returns `true` if the user's default context was updated, or `false` if the oper
 <UserSetNetworkMailboxResult>true</UserSetNetworkMailboxResult>
 ```
 
-:::note Session scope
-This change affects the user's default context for **future** sessions. Currently active sessions for this user continue to operate under the previous `NetworkID` / `MailboxID` until the user logs out and back in. Pair with [`UserReset`](./user-reset.md) to force-close existing sessions if the context change needs to take effect immediately.
-:::
+> 📝 **Session scope:** This change affects the user's default context for **future** sessions. Currently active sessions for this user continue to operate under the previous `NetworkID` / `MailboxID` until the user logs out and back in. Pair with [`UserReset`](./user-reset.md) to force-close existing sessions if the context change needs to take effect immediately.
 
 ## Code Examples
 

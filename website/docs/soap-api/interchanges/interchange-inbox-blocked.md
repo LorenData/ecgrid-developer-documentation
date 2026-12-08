@@ -2,7 +2,9 @@
 title: InterchangeInBoxBlocked
 sidebar_position: 13
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeInBoxBlocked reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeInBoxBlocked reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Retrieve inbound interchanges that have been blocked from delivery and require operator triage — typically due to envelope validation failures, routing errors, or policy holds.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/interchanges/inbox-list.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [closest REST equivalent](../../rest-api/interchanges/inbox-list.md).
 
 ## Method Signature
 
@@ -53,9 +53,7 @@ Returns an array of `InterchangeIDInfo` objects describing blocked inbound inter
 </InterchangeInBoxBlockedResult>
 ```
 
-:::note Operator triage view
-This method surfaces interchanges that require operator attention and is not part of normal inbound processing. It requires `NetworkAdmin` authority. Standard mailbox users should use [`InterchangeInBoxPending`](./interchange-inbox-pending.md) instead.
-:::
+> 📝 **Operator triage view:** This method surfaces interchanges that require operator attention and is not part of normal inbound processing. It requires `NetworkAdmin` authority. Standard mailbox users should use [`InterchangeInBoxPending`](./interchange-inbox-pending.md) instead.
 
 ## Variants
 

@@ -2,7 +2,9 @@
 title: ReportByDateEx
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ReportByDateEx reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ReportByDateEx reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Retrieves a selected report for a date period for a specified Network and Mailbox.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/report-by-date.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/report-by-date.md).
 
 ## Method Signature
 
@@ -54,9 +54,7 @@ Returns a `DataSet` containing the generated report as an inline XML schema plus
 </ReportByDateExResult>
 ```
 
-:::note Report Selector
-The `Report` short integer selects which pre-built report to run. Use the same numeric codes available through the ECGrid admin portal. Combine with `StartDate`/`EndDate` to narrow the result window.
-:::
+> 📝 **Report Selector:** The `Report` short integer selects which pre-built report to run. Use the same numeric codes available through the ECGrid admin portal. Combine with `StartDate`/`EndDate` to narrow the result window.
 
 ## ENUMs
 

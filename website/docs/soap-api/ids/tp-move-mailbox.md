@@ -2,7 +2,9 @@
 title: TPMoveMailbox
 sidebar_position: 15
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP TPMoveMailbox reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP TPMoveMailbox reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Moves a trading partner ID to a different mailbox on the same network.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/move-tp.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/move-tp.md).
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns the `ECGridID` of the moved record on success, or `0` on failure.
 <TPMoveMailboxResult>123456</TPMoveMailboxResult>
 ```
 
-:::note Same-Network Only
-Both the source and destination mailbox must belong to the same network. To move an ID between networks, terminate and recreate it in the target mailbox.
-:::
+> 📝 **Same-Network Only:** Both the source and destination mailbox must belong to the same network. To move an ID between networks, terminate and recreate it in the target mailbox.
 
 ## Code Examples
 

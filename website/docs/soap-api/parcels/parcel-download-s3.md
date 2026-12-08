@@ -2,7 +2,9 @@
 title: ParcelDownloadS3
 sidebar_position: 15
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelDownloadS3 reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelDownloadS3 reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Download a parcel from the inbox or archive by writing it directly to an AWS S3 bucket under the caller's control. Use this when parcel payloads are too large to practically transfer in-band via SOAP, or when the receiving pipeline consumes files directly from S3.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/download-parcel.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/download-parcel.md).
 
 ## Method Signature
 
@@ -44,9 +44,7 @@ Returns the full S3 object key (including any prefix) where the parcel was writt
 <ParcelDownloadS3Result>inbound/ecgrid/9876543_invoice_20261208.edi</ParcelDownloadS3Result>
 ```
 
-:::note Credential handling
-The `AccessKey` / `SecretKey` pair is transmitted to ECGridOS inside the SOAP envelope. Use a dedicated IAM user scoped to `s3:PutObject` on a single prefix and rotate credentials regularly. Do not reuse your root AWS credentials.
-:::
+> 📝 **Credential handling:** The `AccessKey` / `SecretKey` pair is transmitted to ECGridOS inside the SOAP envelope. Use a dedicated IAM user scoped to `s3:PutObject` on a single prefix and rotate credentials regularly. Do not reuse your root AWS credentials.
 
 ## Code Examples
 

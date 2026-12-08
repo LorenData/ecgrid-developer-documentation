@@ -4,7 +4,9 @@ sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP CallBackAdd reference page - Greg Kolinski
     2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
-    2026-12-08: Retitle from ghost CallBackAdd to CallBackAddEx against v4.1 prod WSDL - Greg Kolinski */}
+    2026-12-08: Retitle from ghost CallBackAdd to CallBackAddEx against v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,9 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Registers a new callback event so ECGridOS can POST notifications to your URL when the specified system object changes state, with full control over direction, frequency, retry, and HTTP authentication.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/callbacks/create-callback.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/callbacks/create-callback.md).
 
 ## Method Signature
 

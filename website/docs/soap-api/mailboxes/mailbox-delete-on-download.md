@@ -3,7 +3,9 @@ title: MailboxDeleteOnDownload
 sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP MailboxDeleteOnDownload reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Sets whether inbound parcels are automatically deleted from the ECGrid inbox after they are downloaded.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
 
 ## Method Signature
 
@@ -57,9 +57,7 @@ Returns the updated `MailboxIDInfo` record with the new setting applied.
 </MailboxIDInfo>
 ```
 
-:::tip When to use DeleteOnDownload
-Set `DeleteOnDownload = true` when your integration always processes parcels immediately and confirmed deletion is part of the workflow. Set it to `false` (the default) when you want to retain downloaded parcels for auditing or re-download scenarios. Regardless of this setting, always call `ParcelDownloadConfirm` to mark a parcel as acknowledged.
-:::
+> 💡 **When to use DeleteOnDownload:** Set `DeleteOnDownload = true` when your integration always processes parcels immediately and confirmed deletion is part of the workflow. Set it to `false` (the default) when you want to retain downloaded parcels for auditing or re-download scenarios. Regardless of this setting, always call `ParcelDownloadConfirm` to mark a parcel as acknowledged.
 
 ## Code Examples
 

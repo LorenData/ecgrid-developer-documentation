@@ -2,7 +2,9 @@
 title: ParcelUpdateStatus
 sidebar_position: 27
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelUpdateStatus reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelUpdateStatus reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,13 +13,9 @@ import TabItem from '@theme/TabItem';
 
 Directly update the status of a parcel, optionally restricting the change to transaction-log entries only. This is an advanced operation typically used by integration partners whose downstream systems have final authority over delivery state.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/update-parcel.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/update-parcel.md).
 
-:::note Advanced operation
-Direct status overrides bypass the normal parcel lifecycle. They should be rare and auditable. Prefer the standard flow — [`ParcelDownloadConfirm`](./parcel-download.md), [`ParcelDownloadCancel`](./parcel-download-cancel.md), and [`ParcelDownloadReset`](./parcel-download-reset.md) — whenever it applies. Requires `MailboxAdmin` authority or higher.
-:::
+> 📝 **Advanced operation:** Direct status overrides bypass the normal parcel lifecycle. They should be rare and auditable. Prefer the standard flow — [`ParcelDownloadConfirm`](./parcel-download.md), [`ParcelDownloadCancel`](./parcel-download-cancel.md), and [`ParcelDownloadReset`](./parcel-download-reset.md) — whenever it applies. Requires `MailboxAdmin` authority or higher.
 
 ## Method Signature
 

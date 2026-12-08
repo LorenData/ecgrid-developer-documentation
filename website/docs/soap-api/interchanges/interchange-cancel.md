@@ -3,7 +3,9 @@ title: InterchangeCancel
 sidebar_position: 7
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP InterchangeCancel method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,13 +14,9 @@ import TabItem from '@theme/TabItem';
 
 Cancel an outbound interchange that has not yet been delivered to the recipient.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/interchanges/cancel-interchange.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/interchanges/cancel-interchange.md).
 
-:::caution Outbound Only — Cannot Cancel Delivered Interchanges
-`InterchangeCancel` applies only to outbound interchanges still in the ECGrid delivery queue. Interchanges that have already been delivered to the recipient cannot be recalled. Verify the interchange status with [`InterchangeInfo`](./interchange-info.md) before attempting cancellation.
-:::
+> ⚠️ **Outbound Only — Cannot Cancel Delivered Interchanges:** `InterchangeCancel` applies only to outbound interchanges still in the ECGrid delivery queue. Interchanges that have already been delivered to the recipient cannot be recalled. Verify the interchange status with [`InterchangeInfo`](./interchange-info.md) before attempting cancellation.
 
 ## Method Signature
 

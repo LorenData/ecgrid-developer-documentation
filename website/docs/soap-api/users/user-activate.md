@@ -2,7 +2,9 @@
 title: UserActivate
 sidebar_position: 11
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserActivate reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserActivate reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Reactivates a previously suspended user account, restoring the user's ability to authenticate and access ECGridOS.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/update-user.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/update-user.md).
 
 ## Method Signature
 
@@ -37,9 +37,7 @@ Returns `true` if the user was successfully activated, or `false` if the operati
 <UserActivateResult>true</UserActivateResult>
 ```
 
-:::note Pair with UserSuspend
-`UserActivate` is the inverse of [`UserSuspend`](./user-suspend.md). Use it to restore access for an account that was temporarily held — for example, during an audit or after a prolonged leave. Terminated users (status `Terminated`) cannot be activated; they must be recreated with [`UserAdd`](./user-add.md).
-:::
+> 📝 **Pair with UserSuspend:** `UserActivate` is the inverse of [`UserSuspend`](./user-suspend.md). Use it to restore access for an account that was temporarily held — for example, during an audit or after a prolonged leave. Terminated users (status `Terminated`) cannot be activated; they must be recreated with [`UserAdd`](./user-add.md).
 
 ## Code Examples
 

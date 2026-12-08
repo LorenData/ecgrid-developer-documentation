@@ -3,7 +3,9 @@ title: ParcelDownloadConfirm
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP ParcelDownloadConfirm method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,13 +14,9 @@ import TabItem from '@theme/TabItem';
 
 Confirm that an inbound parcel has been successfully downloaded and saved.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/confirm-download.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/confirm-download.md).
 
-:::caution Confirmation Is Mandatory
-This method **must** be called after every successful [`ParcelDownload`](./parcel-download.md). Without confirmation, ECGrid marks the parcel as undelivered and will re-deliver it on the next polling cycle, causing duplicate file processing.
-:::
+> ⚠️ **Confirmation Is Mandatory:** This method **must** be called after every successful [`ParcelDownload`](./parcel-download.md). Without confirmation, ECGrid marks the parcel as undelivered and will re-deliver it on the next polling cycle, causing duplicate file processing.
 
 ## Method Signature
 

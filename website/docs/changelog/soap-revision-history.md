@@ -30,7 +30,7 @@ v4.1 is the current and final feature release of the ECGridOS SOAP API. It suppo
 |---|---|
 | Auth | `Login`, `Logout`, `WhoAmI`, `SessionInfo`, `SessionLog`, `Version` |
 | Networks | `NetworkInfo`, `NetworkList`, `NetworkAdd`, `NetworkUpdate`, `NetworkSetStatus`, `NetworkGateway`, `NetworkVPN`, `NetworkStatusSummary` |
-| Mailboxes | `MailboxInfo`, `MailboxList`, `MailboxAdd`, `MailboxConfig`, `MailboxDescription`, `MailboxDeleteOnDownload`, `MailboxInboxTimeout`, `MailboxX12Delimiters`, `MailboxManaged` |
+| Mailboxes | `MailboxInfo`, `MailboxList`, `MailboxAdd`, `MailboxConfig`, `MailboxDescription`, `MailboxDeleteOnDownload`, `MailboxX12Delimiters`, `MailboxManaged` |
 | IDs | `ECGridIDInfo`, `TPInfo`, `TPList`, `TPAdd`, `TPSearch`, `TPMove`, `TPAddVAN`, `TPUpdateDescription`, `TPUpdateDataEmail` |
 | Partners | `InterconnectInfo`, `InterconnectAdd`, `InterconnectListByStatus`, `InterconnectListByECGridID`, `InterconnectUpdate`, `InterconnectCancel`, `InterconnectCount`, `InterconnectNote` |
 | Parcels | `ParcelInbox`, `ParcelOutbox`, `ParcelUpload`, `ParcelDownload`, `ParcelDownloadConfirm`, `ParcelInfo`, `ParcelNote`, `ParcelResend` |

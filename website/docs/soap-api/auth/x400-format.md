@@ -2,7 +2,9 @@
 title: X400Format
 sidebar_position: 14
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP X400Format reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP X400Format reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Converts a set of X.400 address elements into ECGrid's internal compatible address string format.
 
-:::caution Established API
-The SOAP API is in maintenance mode. No direct REST equivalent exists — see the [REST API Overview](../../rest-api/overview.md) for the current REST surface.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. No direct REST equivalent exists — see the [REST API Overview](../../rest-api/overview.md) for the current REST surface.
 
 ## Method Signature
 

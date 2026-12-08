@@ -2,7 +2,9 @@
 title: InterchangeDate
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeDate reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP InterchangeDate reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Extract the interchange datetime from a raw EDI envelope header (ISA for X12 or UNB for EDIFACT) without needing a session.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/interchanges/get-date.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/interchanges/get-date.md).
 
 ## Method Signature
 
@@ -36,9 +36,7 @@ Returns a `dateTime` parsed from the interchange envelope's date and time fields
 <InterchangeDateResult>2026-12-08T08:00:00Z</InterchangeDateResult>
 ```
 
-:::note Session optional
-This is a lightweight utility method that does not require a `SessionID`. Use [`InterchangeHeaderInfo`](./interchange-header-info.md) when you need the full parsed envelope (sender, receiver, standard) in addition to the date.
-:::
+> 📝 **Session optional:** This is a lightweight utility method that does not require a `SessionID`. Use [`InterchangeHeaderInfo`](./interchange-header-info.md) when you need the full parsed envelope (sender, receiver, standard) in addition to the date.
 
 Requires `MailboxUser` authority or higher when called within an authenticated session; when called anonymously it functions purely as a parsing helper.
 

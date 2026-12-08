@@ -2,7 +2,9 @@
 title: MailboxActivate
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP MailboxActivate reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP MailboxActivate reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Reactivates a suspended mailbox and resumes EDI traffic.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/mailboxes/update-config.md).
 
 ## Method Signature
 
@@ -37,9 +37,7 @@ Returns `true` if the mailbox was successfully reactivated, or `false` if the op
 <MailboxActivateResult>true</MailboxActivateResult>
 ```
 
-:::note Status Transition
-`MailboxActivate` moves a mailbox from `Suspended` status back to `Active` status. Outbound processing and inbound delivery resume immediately. The operation has no effect on a mailbox that is already `Active`; terminated mailboxes cannot be reactivated through this call.
-:::
+> 📝 **Status Transition:** `MailboxActivate` moves a mailbox from `Suspended` status back to `Active` status. Outbound processing and inbound delivery resume immediately. The operation has no effect on a mailbox that is already `Active`; terminated mailboxes cannot be reactivated through this call.
 
 ## Code Examples
 

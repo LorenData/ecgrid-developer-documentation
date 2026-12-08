@@ -3,7 +3,9 @@ title: ParcelResend
 sidebar_position: 8
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP ParcelResend method documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Requeue a previously sent parcel for outbound re-delivery.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For inbound re-processing in the REST API, see [Reset to Inbox](../../rest-api/parcels/reset-to-inbox.md). There is no direct REST equivalent for outbound resend.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For inbound re-processing in the REST API, see [Reset to Inbox](../../rest-api/parcels/reset-to-inbox.md). There is no direct REST equivalent for outbound resend.
 
 ## Method Signature
 

@@ -2,7 +2,9 @@
 title: StatusList
 sidebar_position: 1
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP StatusList reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP StatusList reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the full list of system status codes defined in the ECGridOS platform — the lookup values that appear in parcel, interchange, and comm status fields across the rest of the API.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/status-lists/get-status-lists.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/status-lists/get-status-lists.md).
 
 ## Method Signature
 
@@ -62,9 +62,7 @@ Returns an array of `StatusInfo` objects, one per status code the platform expos
 </StatusListResult>
 ```
 
-:::note Cache the Result
-Status codes change rarely. Fetch this list once at application startup and cache the result in memory rather than calling `StatusList` on every request. For a static reference see [Interchange Status Codes](../../appendix/interchange-status-codes.md) and [Parcel Status Codes](../../appendix/parcel-status-codes.md) in the Appendix.
-:::
+> 📝 **Cache the Result:** Status codes change rarely. Fetch this list once at application startup and cache the result in memory rather than calling `StatusList` on every request. For a static reference see [Interchange Status Codes](../../appendix/interchange-status-codes.md) and [Parcel Status Codes](../../appendix/parcel-status-codes.md) in the Appendix.
 
 ## Code Examples
 

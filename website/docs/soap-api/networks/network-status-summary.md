@@ -3,7 +3,9 @@ title: NetworkStatusSummary
 sidebar_position: 8
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP NetworkStatusSummary reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Returns a summary of activity and status statistics for a network, including counts of mailboxes, trading partners, and recent interchange activity.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/mailbox-stats.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/mailbox-stats.md).
 
 ## Method Signature
 
@@ -61,9 +61,7 @@ Returns an ADO.NET `DataSet` containing one or more tables with network-level st
 </DataSet>
 ```
 
-:::note DataSet Deserialization
-The `DataSet` return type requires .NET's built-in XML deserialization. When using the `dotnet-svcutil` generated proxy, the result is strongly typed; if using manual `HttpClient` + raw SOAP, parse the diffgram XML directly.
-:::
+> 📝 **DataSet Deserialization:** The `DataSet` return type requires .NET's built-in XML deserialization. When using the `dotnet-svcutil` generated proxy, the result is strongly typed; if using manual `HttpClient` + raw SOAP, parse the diffgram XML directly.
 
 ## Code Examples
 

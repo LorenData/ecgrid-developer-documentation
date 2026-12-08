@@ -2,7 +2,9 @@
 title: ParcelDownloadNoUpdate
 sidebar_position: 13
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelDownloadNoUpdate reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ParcelDownloadNoUpdate reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Download a parcel from the inbox or archive without changing its status. Use this to peek at or re-fetch a parcel for reconciliation, auditing, or reprocessing without affecting the standard download/confirm flow.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/download-parcel.md). The REST endpoint uses explicit query flags for status behavior; `ParcelDownloadNoUpdate` is roughly equivalent to a non-committing download.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/parcels/download-parcel.md). The REST endpoint uses explicit query flags for status behavior; `ParcelDownloadNoUpdate` is roughly equivalent to a non-committing download.
 
 ## Method Signature
 

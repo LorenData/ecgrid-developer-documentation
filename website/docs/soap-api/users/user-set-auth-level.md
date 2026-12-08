@@ -3,7 +3,9 @@ title: UserSetAuthLevel
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP UserSetAuthLevel documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,13 +14,9 @@ import TabItem from '@theme/TabItem';
 
 Changes the authorization level of a user account, optionally scoping the permission to a specific network and mailbox.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/set-role.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/users/set-role.md).
 
-:::warning Elevated Access Risk
-`Root` and `TechOps` authorization levels grant broad system-wide access. Assign these levels only to trusted administrators and review assignments regularly.
-:::
+> ⚠️ **Elevated Access Risk:** `Root` and `TechOps` authorization levels grant broad system-wide access. Assign these levels only to trusted administrators and review assignments regularly.
 
 ## Method Signature
 

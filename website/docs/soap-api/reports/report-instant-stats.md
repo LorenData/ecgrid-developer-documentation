@@ -4,7 +4,9 @@ sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Created SOAP API Reports - ReportInstantStats documentation page - Greg Kolinski
     2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
-    2026-12-08: Add ReportInstantStatsEx variant from v4.1 prod WSDL - Greg Kolinski */}
+    2026-12-08: Add ReportInstantStatsEx variant from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,9 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Returns parcel and interchange counts for two configurable trailing time windows, providing a real-time activity snapshot.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/instant-stats.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/reports/instant-stats.md).
 
 ## Method Signature
 
@@ -62,9 +62,7 @@ Returns an ADO.NET `DataSet` containing activity counts across both time windows
 </DataSet>
 ```
 
-:::note DataSet Access Pattern
-The SOAP `DataSet` return type is an ADO.NET dataset. Access the first `DataTable` in `Tables[0]` and read column values from `Rows[0]`.
-:::
+> 📝 **DataSet Access Pattern:** The SOAP `DataSet` return type is an ADO.NET dataset. Access the first `DataTable` in `Tables[0]` and read column values from `Rows[0]`.
 
 ## Variants
 

@@ -3,7 +3,9 @@ title: TPInfo
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of TPInfo SOAP method page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -12,9 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Returns trading partner ID details — an alias for `ECGridIDInfo` that returns the same `ECGridIDInfo` object.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/get-id.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/ids/get-id.md).
 
 ## Method Signature
 
@@ -58,9 +58,7 @@ ECGridIDInfo TPInfo(string SessionID, int ECGridID)
 </TPInfoResult>
 ```
 
-:::note
-`TPInfo` and `ECGridIDInfo` accept identical parameters and return the same `ECGridIDInfo` object. They are interchangeable; `TPInfo` exists for historical naming consistency with other `TP*` methods in the SOAP API.
-:::
+> 📝 **Note:** `TPInfo` and `ECGridIDInfo` accept identical parameters and return the same `ECGridIDInfo` object. They are interchangeable; `TPInfo` exists for historical naming consistency with other `TP*` methods in the SOAP API.
 
 ## Code Examples
 

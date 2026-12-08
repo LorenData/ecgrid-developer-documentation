@@ -2,7 +2,9 @@
 title: UserListLockedOut
 sidebar_position: 15
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserListLockedOut reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP UserListLockedOut reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the list of users currently locked out of ECGridOS for repeated failed authentication attempts.
 
-:::caution Established API
-No direct REST equivalent exists. The closest REST operation is [List Users](../../rest-api/users/list-users.md), which returns all users and can be filtered by `LockedOut` on the client.
-:::
+> ⚠️ **Established API:** No direct REST equivalent exists. The closest REST operation is [List Users](../../rest-api/users/list-users.md), which returns all users and can be filtered by `LockedOut` on the client.
 
 ## Method Signature
 
@@ -53,9 +53,7 @@ An array of [`UserIDInfo`](./user-info.md#response-object--useridinfo) records f
 </UserListLockedOutResult>
 ```
 
-:::note Support workflow
-This method surfaces accounts that have exceeded the platform's failed-login threshold and are blocked from signing in. It is typically consumed by support staff as the first step in a password-recovery or identity-verification workflow. After contacting the user and verifying identity, clear the lockout by invoking [`UserReset`](./user-reset.md).
-:::
+> 📝 **Support workflow:** This method surfaces accounts that have exceeded the platform's failed-login threshold and are blocked from signing in. It is typically consumed by support staff as the first step in a password-recovery or identity-verification workflow. After contacting the user and verifying identity, clear the lockout by invoking [`UserReset`](./user-reset.md).
 
 ## Variants
 

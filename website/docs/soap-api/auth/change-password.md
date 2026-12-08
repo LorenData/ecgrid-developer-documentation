@@ -2,7 +2,9 @@
 title: ChangePassword
 sidebar_position: 10
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ChangePassword reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP ChangePassword reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Changes the password of the currently-authenticated user account. The new password takes effect immediately.
 
-:::caution Established API
-The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/change-password.md).
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. For new integrations use the [REST equivalent](../../rest-api/auth/change-password.md).
 
 ## Method Signature
 
@@ -38,9 +38,7 @@ Returns `true` if the password was changed successfully, or `false` if the old p
 <ChangePasswordResult>true</ChangePasswordResult>
 ```
 
-:::note Password complexity
-The new password must match the pattern `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$` — at least one lowercase letter, one uppercase letter, one digit, and one non-alphanumeric character. Use [`GeneratePassword`](./generate-password.md) to obtain a conforming random password programmatically. The change is applied immediately — existing active sessions remain valid, but the next `Login()` must use the new password.
-:::
+> 📝 **Password complexity:** The new password must match the pattern `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$` — at least one lowercase letter, one uppercase letter, one digit, and one non-alphanumeric character. Use [`GeneratePassword`](./generate-password.md) to obtain a conforming random password programmatically. The change is applied immediately — existing active sessions remain valid, but the next `Login()` must use the new password.
 
 ## Code Examples
 

@@ -2,7 +2,9 @@
 title: SessionLogEx
 sidebar_position: 12
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP SessionLogEx reference page from v4.1 prod WSDL - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-08: Created SOAP SessionLogEx reference page from v4.1 prod WSDL - Greg Kolinski
+    2026-12-08: Convert admonitions to blockquotes per CLAUDE.md "What to Avoid" rule — fixes :::caution rendering as literal text - Greg Kolinski
+*/}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Retrieves the session and API-call log for an arbitrary user over a specified time window.
 
-:::caution Established API
-The SOAP API is in maintenance mode. No direct REST equivalent exists — see [Session](../../rest-api/auth/session.md) for the closest REST capability.
-:::
+> ⚠️ **Established API:** The SOAP API is in maintenance mode. No direct REST equivalent exists — see [Session](../../rest-api/auth/session.md) for the closest REST capability.
 
 ## Method Signature
 
@@ -62,9 +62,7 @@ Returns an `ArrayOfSessionLogInfo`. Each `SessionLogInfo` describes one session 
 </SessionLogExResult>
 ```
 
-:::note Operations-only method
-`SessionLogEx` is reserved for `NetOps` and higher. Standard `NetworkAdmin` and user-level accounts should call [`SessionLog`](./session-log.md) instead, which returns only the caller's own session history. Attempting to call this method with insufficient authority returns an `AccessDenied` fault.
-:::
+> 📝 **Operations-only method:** `SessionLogEx` is reserved for `NetOps` and higher. Standard `NetworkAdmin` and user-level accounts should call [`SessionLog`](./session-log.md) instead, which returns only the caller's own session history. Attempting to call this method with insufficient authority returns an `AccessDenied` fault.
 
 ## Code Examples
 
