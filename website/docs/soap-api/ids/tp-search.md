@@ -32,7 +32,7 @@ ArrayOfECGridIDInfo TPSearch(string SessionID, string Qualifier, string ID)
 
 ## Response Object — ArrayOfECGridIDInfo
 
-Returns an array of matching `ECGridIDInfo` objects. See [ECGridIDInfo](./ecgrid-id-info.md) for field definitions.
+Returns an array of matching `ECGridIDInfo` objects.
 
 | Field | Type | Description |
 |---|---|---|

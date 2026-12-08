@@ -133,7 +133,6 @@ print(result)
 
 ## See Also
 
-- [MailboxConfig](./mailbox-config.md) — configure multiple mailbox settings in a single call
 - [ParcelDownloadConfirm](../parcels/parcel-download-confirm.md) — confirm parcel receipt regardless of delete setting
 
 ## REST Equivalent

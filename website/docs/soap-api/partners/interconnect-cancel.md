@@ -40,8 +40,6 @@ Returns `true` if the interconnect was successfully terminated; `false` otherwis
 
 :::caution
 Cancelling an interconnect is a permanent action. Once cancelled, EDI traffic can no longer flow between the two ECGrid IDs on this interconnect. A new interconnect must be created with [InterconnectAdd](./interconnect-add.md) to restore routing.
-
-To temporarily halt traffic, use [InterconnectUpdate](./interconnect-update.md) with `Status.Suspended` instead.
 :::
 
 ## Code Examples

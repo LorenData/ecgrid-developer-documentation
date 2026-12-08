@@ -116,10 +116,6 @@ print(result)
 </TabItem>
 </Tabs>
 
-## See Also
-
-- [MailboxConfig](./mailbox-config.md) — configure managed mode alongside other settings in a single call
-
 ## REST Equivalent
 
 See [Update Mailbox Config](../../rest-api/mailboxes/update-config.md) — `POST /v2/mailboxes/update-config`.

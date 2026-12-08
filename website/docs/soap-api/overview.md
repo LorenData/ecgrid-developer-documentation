@@ -66,12 +66,12 @@ Sessions expire automatically after a period of inactivity. Always call `Logout(
 
 | Section | Methods | Notes |
 |---|---|---|
-| [Auth & Sessions](./auth/login.md) | 6 | Login, Logout, WhoAmI, SessionInfo, SessionLog, Version |
-| [Networks](./networks/network-info.md) | 8 | NetworkInfo, NetworkList, NetworkAdd, NetworkUpdate, NetworkSetStatus, NetworkGateway, NetworkVPN, NetworkStatusSummary |
-| [Mailboxes](./mailboxes/mailbox-info.md) | 9 | MailboxInfo, MailboxList, MailboxAdd, MailboxConfig, MailboxDescription, MailboxDeleteOnDownload, MailboxInboxTimeout, MailboxX12Delimiters, MailboxManaged |
-| [IDs](./ids/ecgrid-id-info.md) | 9 | ECGridIDInfo, TPInfo, TPList, TPAdd, TPSearch, TPMove, TPAddVAN, TPUpdateDescription, TPUpdateDataEmail |
-| [Partners](./partners/interconnect-info.md) | 7 | InterconnectInfo, InterconnectAdd, InterconnectListByStatus, InterconnectListByECGridID, InterconnectUpdate, InterconnectCancel, InterconnectCount, InterconnectNote |
-| [Parcels](./parcels/parcel-inbox.md) | 8 | ParcelInbox, ParcelOutbox, ParcelUpload, ParcelDownload, ParcelDownloadConfirm, ParcelInfo, ParcelNote, ParcelResend |
+| [Auth & Sessions](./auth/login.md) | — | Login, Logout, WhoAmI, SessionLog, Version |
+| [Networks](./networks/network-info.md) | — | NetworkInfo, NetworkList, NetworkUpdate, NetworkStatusSummary |
+| [Mailboxes](./mailboxes/mailbox-info.md) | — | MailboxInfo, MailboxList, MailboxAdd, MailboxDescription, MailboxDeleteOnDownload, MailboxInboxTimeout, MailboxX12Delimiters, MailboxManaged |
+| [IDs](./ids/tp-info.md) | — | TPInfo, TPList, TPAdd, TPSearch, TPMove, TPAddVAN |
+| [Partners](./partners/interconnect-info.md) | — | InterconnectInfo, InterconnectAdd, InterconnectListByStatus, InterconnectListByECGridID, InterconnectCancel, InterconnectCount, InterconnectNote |
+| [Parcels](./parcels/parcel-inbox.md) | — | ParcelInbox, ParcelUpload, ParcelDownload, ParcelDownloadConfirm, ParcelInfo, ParcelResend |
 | [Interchanges](./interchanges/interchange-inbox.md) | 7 | InterchangeInbox, InterchangeOutbox, InterchangeInfo, InterchangeManifest, InterchangeHeaderInfo, InterchangeResend, InterchangeCancel |
 | [Callbacks](./callbacks/callback-add.md) | 7 | CallBackAdd, CallBackEventInfo, CallBackEventList, CallBackPendingList, CallBackFailedList, CallBackQueueInfo, CallBackTest |
 | [Carbon Copies](./carbon-copies/carbon-copy-add.md) | 6 | CarbonCopyAdd, CarbonCopyInfo, CarbonCopyList, CarbonCopyActivate, CarbonCopySuspend, CarbonCopyTerminate |

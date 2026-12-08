@@ -35,7 +35,7 @@ ArrayOfECGridIDInfo TPList(string SessionID, int NetworkID, int MailboxID, Statu
 
 ## Response Object — ArrayOfECGridIDInfo
 
-Returns an array of `ECGridIDInfo` objects. See [ECGridIDInfo](./ecgrid-id-info.md) for field definitions.
+Returns an array of `ECGridIDInfo` objects.
 
 | Field | Type | Description |
 |---|---|---|

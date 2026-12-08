@@ -461,5 +461,4 @@ After creating a mailbox, assign at least one ECGrid ID to it. See [Onboard a Tr
 - [REST — Mailboxes: Get](../rest-api/mailboxes/get-mailbox)
 - [REST — Mailboxes: Update Config](../rest-api/mailboxes/update-config)
 - [SOAP — MailboxAdd](../soap-api/mailboxes/mailbox-add)
-- [SOAP — MailboxConfig](../soap-api/mailboxes/mailbox-config)
 - [Onboard a Trading Partner](./onboard-trading-partner)

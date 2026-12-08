@@ -134,7 +134,6 @@ print(result)
 
 ## See Also
 
-- [MailboxConfig](./mailbox-config.md) — set timeout along with other mailbox settings
 - [MailboxDeleteOnDownload](./mailbox-delete-on-download.md) — control auto-delete behavior
 
 ## REST Equivalent
