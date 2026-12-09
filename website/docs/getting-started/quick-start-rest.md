@@ -4,6 +4,7 @@ sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Create REST API quick start page - Greg Kolinski */}
 {/* 2026-05-07: Rewrote with multi-language tabbed examples (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+{/* 2026-12-09: Fix Step 1 version response — returns `{rest, ecgridOs}` unwrapped (NOT wrapped in {success, data: {version, build}}) per VersionResponse schema - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -69,12 +70,12 @@ print(response.json())
 </TabItem>
 </Tabs>
 
-Expected response:
+Expected response (returned **unwrapped** — no standard ApiResponse envelope):
 
 ```json
 {
-  "success": true,
-  "data": { "version": "2.6.x", "build": "..." }
+  "rest": "v2.6.2 (Build 20261130)",
+  "ecgridOs": "v4.1 (Build 490) (Admin)"
 }
 ```
 
@@ -151,9 +152,7 @@ HEADERS = {'X-API-Key': os.environ['ECGRID_API_KEY']}
 </TabItem>
 </Tabs>
 
-:::tip Bearer JWT
-You can also authenticate with a short-lived JWT via `POST /v2/auth/login`. API Key auth is simpler for server-to-server workflows. See [Authentication & API Keys](./authentication.md) for details.
-:::
+> 💡 **Bearer JWT:** You can also authenticate with a short-lived JWT via `POST /v2/auth/login`. API Key auth is simpler for server-to-server workflows. See [Authentication & API Keys](./authentication.md) for details.
 
 ## Step 3 — Check Your Inbox
 
@@ -234,7 +233,7 @@ Response — a list of `ParcelIDInfo` records:
 
 ## Step 4 — Download a Parcel
 
-`POST /v2/parcels/download` returns the raw EDI file as a base64-encoded string in the `content` field.
+`POST /v2/parcels/download` returns the raw EDI file as a Base64-encoded string in the `contentBase64String` field.
 
 <Tabs groupId="lang">
 <TabItem value="curl" label="cURL">
@@ -253,8 +252,8 @@ curl -X POST https://rest.ecgrid.io/v2/parcels/download \
 var response = await http.PostAsJsonAsync("/v2/parcels/download", new { parcelId = 123456L });
 response.EnsureSuccessStatusCode();
 var result = await response.Content.ReadFromJsonAsync<JsonDocument>();
-var content = result!.RootElement.GetProperty("data").GetProperty("content").GetString();
-var ediBytes = Convert.FromBase64String(content!);
+var contentBase64 = result!.RootElement.GetProperty("data").GetProperty("contentBase64String").GetString();
+var ediBytes = Convert.FromBase64String(contentBase64!);
 await File.WriteAllBytesAsync("invoice_850.edi", ediBytes);
 ```
 
@@ -273,7 +272,7 @@ HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.o
 // Parse JSON and decode base64 content using your preferred JSON library
 var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
 var data = mapper.readTree(response.body()).get("data");
-byte[] ediBytes = java.util.Base64.getDecoder().decode(data.get("content").asText());
+byte[] ediBytes = java.util.Base64.getDecoder().decode(data.get("contentBase64String").asText());
 java.nio.file.Files.write(java.nio.file.Path.of(data.get("fileName").asText()), ediBytes);
 ```
 
@@ -287,7 +286,7 @@ const response = await fetch(`${BASE_URL}/v2/parcels/download`, {
   body: JSON.stringify({ parcelId: 123456 })
 });
 const { data } = await response.json();
-const ediBytes = Buffer.from(data.content, 'base64');
+const ediBytes = Buffer.from(data.contentBase64String, 'base64');
 await fs.promises.writeFile(data.fileName, ediBytes);
 ```
 
@@ -303,7 +302,7 @@ data = requests.post(
     json={'parcelId': 123456}
 ).json()['data']
 
-edi_bytes = base64.b64decode(data['content'])
+edi_bytes = base64.b64decode(data['contentBase64String'])
 open(data['fileName'], 'wb').write(edi_bytes)
 ```
 
@@ -404,7 +403,7 @@ echo "$INBOX" | jq -c '.data[]' | while read -r PARCEL; do
     -d "{\"parcelId\": $ID}")
 
   OUT=$(echo "$DOWNLOAD" | jq -r '.data.fileName')
-  echo "$DOWNLOAD" | jq -r '.data.content' | base64 -d > "$OUT"
+  echo "$DOWNLOAD" | jq -r '.data.contentBase64String' | base64 -d > "$OUT"
   echo "  Saved $OUT"
 
   curl -s -X POST "$BASE/v2/parcels/confirm" \
@@ -472,7 +471,7 @@ public class EcGridWorkflow(IHttpClientFactory factory)
                 await dlResp.Content.ReadAsStreamAsync());
             var data     = dlDoc.RootElement.GetProperty("data");
             var fileName = data.GetProperty("fileName").GetString()!;
-            var ediBytes = Convert.FromBase64String(data.GetProperty("content").GetString()!);
+            var ediBytes = Convert.FromBase64String(data.GetProperty("contentBase64String").GetString()!);
             await File.WriteAllBytesAsync(fileName, ediBytes);
             Console.WriteLine($"  Saved {ediBytes.Length:N0} bytes to {fileName}");
 
@@ -518,7 +517,7 @@ public class EcGridQuickStart {
             // Step 2: Download
             String dlBody = String.format("{\"parcelId\": %d}", id);
             var dlTree    = MAPPER.readTree(post("/v2/parcels/download", dlBody)).get("data");
-            byte[] edi    = Base64.getDecoder().decode(dlTree.get("content").asText());
+            byte[] edi    = Base64.getDecoder().decode(dlTree.get("contentBase64String").asText());
             Files.write(Path.of(dlTree.get("fileName").asText()), edi);
             System.out.printf("  Saved %d bytes%n", edi.length);
 
@@ -572,7 +571,7 @@ for (const parcel of parcels) {
 
   // Step 2: Download
   const { data: dl } = await post('/v2/parcels/download', { parcelId: parcel.parcelId });
-  const ediBytes = Buffer.from(dl.content, 'base64');
+  const ediBytes = Buffer.from(dl.contentBase64String, 'base64');
   await fs.writeFile(dl.fileName, ediBytes);
   console.log(`  Saved ${ediBytes.length} bytes to ${dl.fileName}`);
 
@@ -607,7 +606,7 @@ for parcel in parcels:
 
     # Step 2: Download
     dl       = post('/v2/parcels/download', {'parcelId': parcel['parcelId']})['data']
-    edi_bytes = base64.b64decode(dl['content'])
+    edi_bytes = base64.b64decode(dl['contentBase64String'])
     Path(dl['fileName']).write_bytes(edi_bytes)
     print(f'  Saved {len(edi_bytes)} bytes to {dl["fileName"]}')
 

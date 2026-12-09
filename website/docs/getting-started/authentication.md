@@ -3,6 +3,7 @@ title: Authentication & API Keys
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Create authentication and API keys page - Greg Kolinski
+    2026-12-09: Correct JWT auth examples across all five language tabs — request field `email` → `username` (LoginRequest schema), response is NOT wrapped (`accessToken`/`refreshToken`/`expires`/`responseTimeMs` are top-level fields), Session requires `maxRecords` body and returns the session activity log (not a current-session inspector) - Greg Kolinski
     | 2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
     | 2026-05-08: Merge authentication-api-keys and authentication-session-management into one page - Greg Kolinski */}
 
@@ -29,9 +30,7 @@ Host: rest.ecgrid.io
 X-API-Key: your-api-key-here
 ```
 
-:::tip
-API keys are long-lived. Store them in environment variables or a secrets manager — never in source code or client-side code. See `IConfiguration` usage in the C# examples below.
-:::
+> 💡 **Tip:** API keys are long-lived. Store them in environment variables or a secrets manager — never in source code or client-side code. See `IConfiguration` usage in the C# examples below.
 
 **Obtaining an API key:**
 
@@ -177,25 +176,23 @@ Host: rest.ecgrid.io
 Content-Type: application/json
 
 {
-  "email": "user@example.com",
+  "username": "user@example.com",
   "password": "YourPassword1!"
 }
 ```
 
-Response:
+Response (returned **unwrapped** — no standard ApiResponse envelope):
 
 ```json
 {
-  "success": true,
-  "data": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "refreshToken": "dGhpcyBpcyBhIHJlZnJlc2ggdG9rZW4...",
-    "expiresAt": "2026-05-07T18:00:00Z"
-  }
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refreshToken": "dGhpcyBpcyBhIHJlZnJlc2ggdG9rZW4...",
+  "expires": "2026-05-07T18:00:00Z",
+  "responseTimeMs": 312
 }
 ```
 
-**Step 2 — Use the token in subsequent requests:**
+**Step 2 — Use the access token in subsequent requests:**
 
 ```http
 GET /v2/parcels/inbox-list HTTP/1.1
@@ -203,7 +200,7 @@ Host: rest.ecgrid.io
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
 
-**Step 3 — Refresh before expiry:**
+**Step 3 — Refresh before expiry** (the refresh token is single-use; both access and refresh tokens are replaced on exchange):
 
 ```http
 POST /v2/auth/refresh HTTP/1.1
@@ -215,15 +212,18 @@ Content-Type: application/json
 }
 ```
 
-**Step 4 — Validate the current session:**
+**Step 4 — Inspect the session activity log** (returns the ECGridOS session log for the caller's API key, not a current-session inspector — use [Get Me](../rest-api/users/get-me) for the current user):
 
 ```http
 POST /v2/auth/session HTTP/1.1
 Host: rest.ecgrid.io
 X-API-Key: your-api-key-here
-```
+Content-Type: application/json
 
-Returns the current session's context (user, mailbox, network, auth level).
+{
+  "maxRecords": 50
+}
+```
 
 **Step 5 — Logout to invalidate the session:**
 
@@ -237,11 +237,11 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 <TabItem value="curl" label="cURL">
 
 ```bash
-# Step 1 — obtain a token
+# Step 1 — obtain an access token (response is NOT wrapped — accessToken is top-level)
 TOKEN=$(curl -s -X POST "https://rest.ecgrid.io/v2/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"email":"user@example.com","password":"YourPassword1!"}' \
-  | jq -r '.data.token')
+  -d '{"username":"user@example.com","password":"YourPassword1!"}' \
+  | jq -r '.accessToken')
 
 # Step 2 — use the token on subsequent calls
 curl -X POST "https://rest.ecgrid.io/v2/parcels/pending-inbox-list" \
@@ -254,32 +254,30 @@ curl -X POST "https://rest.ecgrid.io/v2/parcels/pending-inbox-list" \
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — obtain a JWT, use it, then refresh
+// .NET 10 — obtain a JWT, use it, then inspect the session log
 using System.Net.Http.Json;
 
-record LoginRequest(string Email, string Password);
-record LoginData(string Token, string RefreshToken, DateTimeOffset ExpiresAt);
-record ApiResponse<T>(bool Success, T? Data, string? ErrorCode, string? Message);
+record LoginRequest(string Username, string Password);
+// Login returns the token pair directly — NOT wrapped in ApiResponse
+record LoginResponse(string AccessToken, string RefreshToken, DateTimeOffset Expires, long ResponseTimeMs);
 
 var http = httpClientFactory.CreateClient("ECGrid");
 http.BaseAddress = new Uri("https://rest.ecgrid.io");
 
 // Login
 var loginResponse = await http.PostAsJsonAsync("/v2/auth/login",
-    new LoginRequest(email, password));
+    new LoginRequest(username, password));
 
 loginResponse.EnsureSuccessStatusCode();
 
-var loginResult = await loginResponse.Content
-    .ReadFromJsonAsync<ApiResponse<LoginData>>();
+var tokens = await loginResponse.Content.ReadFromJsonAsync<LoginResponse>();
 
-var token = loginResult!.Data!.Token;
-
-// Use the token
+// Use the access token
 http.DefaultRequestHeaders.Authorization =
-    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", tokens!.AccessToken);
 
-var session = await http.PostAsync("/v2/auth/session", null);
+// Session endpoint requires maxRecords — it returns the session activity log
+var session = await http.PostAsJsonAsync("/v2/auth/session", new { maxRecords = 50 });
 ```
 
 </TabItem>
@@ -293,8 +291,8 @@ import java.net.http.HttpResponse.BodyHandlers;
 
 var http = HttpClient.newHttpClient();
 
-// Step 1 — login
-String loginBody = "{\"email\":\"user@example.com\",\"password\":\"YourPassword1!\"}";
+// Step 1 — login (response is NOT wrapped — accessToken is a top-level field)
+String loginBody = "{\"username\":\"user@example.com\",\"password\":\"YourPassword1!\"}";
 var loginReq = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/auth/login"))
     .header("Content-Type", "application/json")
@@ -302,14 +300,15 @@ var loginReq = HttpRequest.newBuilder()
     .build();
 
 var loginResp = http.send(loginReq, BodyHandlers.ofString());
-// Parse token from loginResp.body() using a JSON library
-String token = "...extracted from JSON...";
+// Parse accessToken from loginResp.body() using a JSON library (Jackson, Gson, etc.)
+String accessToken = "...parse loginResp.body() -> accessToken...";
 
-// Step 2 — use the token
+// Step 2 — use the access token; Session requires a maxRecords body
 var req = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/auth/session"))
-    .header("Authorization", "Bearer " + token)
-    .POST(BodyPublishers.noBody())
+    .header("Authorization", "Bearer " + accessToken)
+    .header("Content-Type", "application/json")
+    .POST(BodyPublishers.ofString("{\"maxRecords\":50}"))
     .build();
 var resp = http.send(req, BodyHandlers.ofString());
 System.out.println(resp.body());
@@ -319,19 +318,23 @@ System.out.println(resp.body());
 <TabItem value="nodejs" label="Node.js">
 
 ```javascript
-// Step 1 — login
+// Step 1 — login (response is NOT wrapped — accessToken is top-level)
 const loginResp = await fetch('https://rest.ecgrid.io/v2/auth/login', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email: 'user@example.com', password: 'YourPassword1!' })
+  body: JSON.stringify({ username: 'user@example.com', password: 'YourPassword1!' })
 });
-const loginData = await loginResp.json();
-const token = loginData.data.token;
+const tokens = await loginResp.json();
+const accessToken = tokens.accessToken;
 
-// Step 2 — use the token
+// Step 2 — Session requires maxRecords; returns the session activity log
 const resp = await fetch('https://rest.ecgrid.io/v2/auth/session', {
   method: 'POST',
-  headers: { Authorization: `Bearer ${token}` }
+  headers: {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ maxRecords: 50 })
 });
 console.log(await resp.json());
 ```
@@ -344,17 +347,20 @@ import requests
 
 session = requests.Session()
 
-# Step 1 — login
+# Step 1 — login (response is NOT wrapped — accessToken is top-level)
 login = session.post(
     "https://rest.ecgrid.io/v2/auth/login",
-    json={"email": "user@example.com", "password": "YourPassword1!"}
+    json={"username": "user@example.com", "password": "YourPassword1!"}
 )
 login.raise_for_status()
-token = login.json()["data"]["token"]
+access_token = login.json()["accessToken"]
 
-# Step 2 — use the token on subsequent calls
-session.headers.update({"Authorization": f"Bearer {token}"})
-resp = session.post("https://rest.ecgrid.io/v2/auth/session")
+# Step 2 — Session requires maxRecords; returns the session activity log
+session.headers.update({"Authorization": f"Bearer {access_token}"})
+resp = session.post(
+    "https://rest.ecgrid.io/v2/auth/session",
+    json={"maxRecords": 50}
+)
 print(resp.json())
 ```
 
@@ -582,9 +588,7 @@ At least one lowercase letter, one uppercase letter, one digit, and one special 
 | `ECGrid__Email` | User email for Bearer JWT or SOAP login |
 | `ECGrid__Password` | User password for Bearer JWT or SOAP login |
 
-:::note
-The double-underscore (`__`) is the standard .NET environment variable delimiter for nested configuration keys (equivalent to `ECGrid:ApiKey` in JSON).
-:::
+> 📝 **Note:** The double-underscore (`__`) is the standard .NET environment variable delimiter for nested configuration keys (equivalent to `ECGrid:ApiKey` in JSON).
 
 ## See Also
 

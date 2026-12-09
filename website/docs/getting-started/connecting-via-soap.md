@@ -534,9 +534,7 @@ login_resp = requests.post(endpoint, data=login_env.encode(), headers={
 </TabItem>
 </Tabs>
 
-:::note
-CoreWCF is best suited for migrating existing WCF code. For greenfield projects, use `dotnet-svcutil` (Option 1) or manual `HttpClient` (Option 3).
-:::
+> 📝 **Note:** CoreWCF is best suited for migrating existing WCF code. For greenfield projects, use `dotnet-svcutil` (Option 1) or manual `HttpClient` (Option 3).
 
 ---
 
