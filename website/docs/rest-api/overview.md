@@ -1,8 +1,9 @@
 ---
 title: REST API Overview
-sidebar_position: 1
+sidebar_position: 0
 ---
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST API overview page created - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST API overview page created - Greg Kolinski
+    2026-12-09: Change sidebar_position 1 → 0 so Overview sorts before the resource subfolders (Auth was tying at position 1 and winning alphabetically) - Greg Kolinski */}
 
 # REST API Overview
 
