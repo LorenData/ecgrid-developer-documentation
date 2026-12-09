@@ -30,9 +30,7 @@ POST /v2/callbacks/test
 }
 ```
 
-:::tip
-Use this endpoint immediately after [creating a callback](./create-callback) to verify that your endpoint is reachable and responding correctly before relying on it in production.
-:::
+> 💡 **Tip:** Use this endpoint immediately after [creating a callback](./create-callback) to verify that your endpoint is reachable and responding correctly before relying on it in production.
 
 ## Response
 

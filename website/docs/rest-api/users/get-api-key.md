@@ -24,9 +24,7 @@ GET /v2/users/key/{id}
 |---|---|---|---|
 | `id` | integer | Yes | The User ID whose API key to retrieve |
 
-:::note
-This operation requires `NetworkAdmin` or higher `AuthLevel`. Users may retrieve their own API key via [Get Me](./get-me) and [Generate API Key](./generate-api-key).
-:::
+> 📝 **Note:** This operation requires `NetworkAdmin` or higher `AuthLevel`. Users may retrieve their own API key via [Get Me](./get-me) and [Generate API Key](./generate-api-key).
 
 ## Response
 

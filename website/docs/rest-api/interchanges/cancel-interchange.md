@@ -24,9 +24,7 @@ POST /v2/interchanges/cancel/{id}
 |---|---|---|---|
 | `id` | long | Yes | The unique ECGrid Interchange ID to cancel. |
 
-:::caution
-Only outbound interchanges that have **not yet been delivered** can be cancelled. Attempting to cancel an already-delivered or inbound interchange will return an error.
-:::
+> ⚠️ **Caution:** Only outbound interchanges that have **not yet been delivered** can be cancelled. Attempting to cancel an already-delivered or inbound interchange will return an error.
 
 ## Response
 

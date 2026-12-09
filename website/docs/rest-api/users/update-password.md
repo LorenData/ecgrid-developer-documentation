@@ -18,9 +18,7 @@ Sets a new password for a specified user account.
 POST /v2/users/password
 ```
 
-:::note
-This is an administrative operation that requires `NetworkAdmin` or higher `AuthLevel`. Use [Generate Password](./generate-password) to create a compliant random password before calling this endpoint if needed.
-:::
+> 📝 **Note:** This is an administrative operation that requires `NetworkAdmin` or higher `AuthLevel`. Use [Generate Password](./generate-password) to create a compliant random password before calling this endpoint if needed.
 
 ## Request Body
 

@@ -19,9 +19,7 @@ Authenticate with an ECGrid username and password to obtain a JWT Bearer token f
 POST /v2/auth/login
 ```
 
-:::info No authentication required
-This endpoint does not require an `X-API-Key` or `Authorization` header — it is the entry point for obtaining credentials.
-:::
+> 📝 **No authentication required:** This endpoint does not require an `X-API-Key` or `Authorization` header — it is the entry point for obtaining credentials.
 
 ## Request Body
 
@@ -57,9 +55,7 @@ Returns an access token (short-lived JWT), a refresh token (48h, single-use), th
 | `expires` | datetime (ISO 8601 UTC) | Expiry time of the access token |
 | `responseTimeMs` | integer | Wall-clock latency of the ECGridOS SOAP authentication round-trip in ms |
 
-:::tip Prefer API Key for server-to-server integrations
-JWT tokens expire and require refresh. For long-running services or automated pipelines, use the `X-API-Key` header with a key obtained from [Generate API Key](../users/generate-api-key.md) instead.
-:::
+> 💡 **Prefer API Key for server-to-server integrations:** JWT tokens expire and require refresh. For long-running services or automated pipelines, use the `X-API-Key` header with a key obtained from [Generate API Key](../users/generate-api-key.md) instead.
 
 ## Code Examples
 

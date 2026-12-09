@@ -51,9 +51,7 @@ Returns a new access-token + refresh-token pair and the access-token expiry. The
 | `expires` | datetime (ISO 8601 UTC) | Expiry time of the new access token |
 | `responseTimeMs` | integer | Wall-clock time in milliseconds for token generation |
 
-:::note
-Both the previous access token and the previous refresh token are invalidated after a successful refresh. Update both stored values immediately from the response.
-:::
+> 📝 **Note:** Both the previous access token and the previous refresh token are invalidated after a successful refresh. Update both stored values immediately from the response.
 
 ## Code Examples
 

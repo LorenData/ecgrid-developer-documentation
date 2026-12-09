@@ -24,9 +24,7 @@ POST /v2/parcels/confirm
 |---|---|---|---|---|
 | `parcelId` | long | Yes | | Unique identifier of the parcel to confirm |
 
-:::caution Required After Every Download
-This call must be made after every successful [Download Parcel](./download-parcel) operation. Without confirmation, ECGrid considers the parcel undelivered and will re-deliver it on the next polling cycle, resulting in duplicate processing.
-:::
+> ⚠️ **Required After Every Download:** This call must be made after every successful [Download Parcel](./download-parcel) operation. Without confirmation, ECGrid considers the parcel undelivered and will re-deliver it on the next polling cycle, resulting in duplicate processing.
 
 ```json
 {

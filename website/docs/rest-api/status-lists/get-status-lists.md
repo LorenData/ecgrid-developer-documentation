@@ -12,9 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Returns the authoritative list of all valid status codes supported by the current API version, covering parcels, interchanges, and other tracked objects.
 
-:::tip Cache This Response
-Status code values are stable and rarely change between API versions. This response is safe to cache in your application for extended periods. Re-fetch it when upgrading to a new API version to detect any additions or changes.
-:::
+> 💡 **Cache This Response:** Status code values are stable and rarely change between API versions. This response is safe to cache in your application for extended periods. Re-fetch it when upgrading to a new API version to detect any additions or changes.
 
 ## Endpoint
 

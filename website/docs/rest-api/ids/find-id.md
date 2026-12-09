@@ -18,9 +18,7 @@ Searches for ECGrid IDs by ISA qualifier and ISA ID value.
 POST /v2/ids/find
 ```
 
-:::tip
-Use this endpoint to look up a trading partner's ECGrid ID before creating an interconnect. The qualifier and ID correspond directly to the ISA-05/ISA-06 (sender) or ISA-07/ISA-08 (receiver) fields in an X12 interchange envelope.
-:::
+> 💡 **Tip:** Use this endpoint to look up a trading partner's ECGrid ID before creating an interconnect. The qualifier and ID correspond directly to the ISA-05/ISA-06 (sender) or ISA-07/ISA-08 (receiver) fields in an X12 interchange envelope.
 
 ## Request Body
 

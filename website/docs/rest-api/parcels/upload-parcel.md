@@ -29,9 +29,7 @@ POST /v2/parcels/upload
 | `ecGridIdTo` | int | No | | Recipient ECGrid ID; overrides ISA receiver qualifier if provided |
 | `mailboxId` | int | No | | Mailbox to send from; defaults to the authenticated user's mailbox |
 
-:::info Routing Behavior
-When `ecGridIdFrom` and `ecGridIdTo` are omitted, ECGrid automatically routes the parcel based on the ISA segment sender and receiver qualifiers embedded in the EDI content.
-:::
+> 📝 **Routing Behavior:** When `ecGridIdFrom` and `ecGridIdTo` are omitted, ECGrid automatically routes the parcel based on the ISA segment sender and receiver qualifiers embedded in the EDI content.
 
 ```json
 {

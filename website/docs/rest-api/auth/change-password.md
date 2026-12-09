@@ -59,9 +59,7 @@ Returns `true` in the `data` field when the password was successfully updated. W
 | `success` | boolean | True when the update completed successfully |
 | `data` | boolean | `true` when the password was updated |
 
-:::caution Active sessions
-Changing your password does not automatically invalidate existing active tokens. If you suspect a credential compromise, call [Logout](./logout.md) after changing the password to terminate the current session, and consider resetting all sessions via [Reset Sessions](../users/reset-sessions.md).
-:::
+> ⚠️ **Active sessions:** Changing your password does not automatically invalidate existing active tokens. If you suspect a credential compromise, call [Logout](./logout.md) after changing the password to terminate the current session, and consider resetting all sessions via [Reset Sessions](../users/reset-sessions.md).
 
 ## Code Examples
 

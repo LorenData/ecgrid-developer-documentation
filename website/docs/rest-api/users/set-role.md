@@ -12,9 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Updates the `AuthLevel` (permission role) for a specified user, optionally scoping the role to a specific network or mailbox.
 
-:::caution
-Elevating a user's `AuthLevel` grants them additional access to networks, mailboxes, and ECGrid IDs. The `Root` and `TechOps` roles provide the broadest system access and should be assigned only to fully trusted administrators. Confirm the correct User ID and intended role before calling this endpoint.
-:::
+> ⚠️ **Caution:** Elevating a user's `AuthLevel` grants them additional access to networks, mailboxes, and ECGrid IDs. The `Root` and `TechOps` roles provide the broadest system access and should be assigned only to fully trusted administrators. Confirm the correct User ID and intended role before calling this endpoint.
 
 ## Endpoint
 

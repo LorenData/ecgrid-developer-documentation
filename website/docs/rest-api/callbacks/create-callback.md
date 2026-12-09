@@ -48,9 +48,7 @@ POST /v2/callbacks/create
 }
 ```
 
-:::note
-The callback URL must use **HTTPS**. ECGrid will POST a JSON payload to this URL whenever the specified event fires on the scoped mailbox or network.
-:::
+> 📝 **Note:** The callback URL must use **HTTPS**. ECGrid will POST a JSON payload to this URL whenever the specified event fires on the scoped mailbox or network.
 
 ## Response
 

@@ -18,9 +18,7 @@ Terminates an interconnect, permanently ending the EDI routing relationship betw
 DELETE /v2/partners/{id}
 ```
 
-:::danger
-Terminating an interconnect is irreversible. EDI routing between the two associated ECGrid IDs will stop immediately. Any in-flight parcels already submitted will continue processing, but no new EDI traffic will be routed between these partners.
-:::
+> 🚨 **Danger:** Terminating an interconnect is irreversible. EDI routing between the two associated ECGrid IDs will stop immediately. Any in-flight parcels already submitted will continue processing, but no new EDI traffic will be routed between these partners.
 
 ## Path Parameters
 

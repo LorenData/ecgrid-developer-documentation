@@ -12,9 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Permanently terminates a user account, revoking all access and invalidating all sessions and API keys.
 
-:::danger
-Terminating a user account is permanent and cannot be undone. All active sessions and API keys for the user will be immediately invalidated. Confirm the correct User ID before calling this endpoint.
-:::
+> 🚨 **Danger:** Terminating a user account is permanent and cannot be undone. All active sessions and API keys for the user will be immediately invalidated. Confirm the correct User ID before calling this endpoint.
 
 ## Endpoint
 

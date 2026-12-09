@@ -26,9 +26,7 @@ POST /v2/parcels/send-test-file
 | `ecGridIdTo` | int | Yes | | Recipient ECGrid ID for the test transmission |
 | `documentType` | string | No | | EDI document type to use in the test file (e.g., `"850"`) |
 
-:::info Routing Verification
-This endpoint generates a valid synthetic EDI payload and injects it into the routing engine exactly as a real parcel would be processed. Use it to confirm that a new trading partner interconnect is correctly configured before going live with production data.
-:::
+> 📝 **Routing Verification:** This endpoint generates a valid synthetic EDI payload and injects it into the routing engine exactly as a real parcel would be processed. Use it to confirm that a new trading partner interconnect is correctly configured before going live with production data.
 
 ```json
 {

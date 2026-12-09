@@ -18,9 +18,7 @@ Creates a new interconnect (partner relationship) that permits EDI routing betwe
 POST /v2/partners
 ```
 
-:::note
-Both ECGrid IDs must already exist before creating an interconnect. Use [Find ID](../ids/find-id) to look up a trading partner's ECGrid ID by their ISA qualifier and ISA ID. The interconnect defines a bidirectional routing permission — once created, EDI can flow in either direction between the two IDs.
-:::
+> 📝 **Note:** Both ECGrid IDs must already exist before creating an interconnect. Use [Find ID](../ids/find-id) to look up a trading partner's ECGrid ID by their ISA qualifier and ISA ID. The interconnect defines a bidirectional routing permission — once created, EDI can flow in either direction between the two IDs.
 
 ## Request Body
 

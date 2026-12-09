@@ -24,9 +24,7 @@ POST /v2/parcels/reset-to-inbox/{id}
 |---|---|---|---|
 | `id` | long | Yes | Unique identifier of the inbound parcel to reset |
 
-:::info When to Use This
-Use this endpoint when a parcel was confirmed but the local file was lost or corrupted and needs to be re-downloaded. After reset, the parcel will reappear in [Pending Inbox List](./pending-inbox-list) and [Inbox List](./inbox-list) with `InBoxReady` status.
-:::
+> 📝 **When to Use This:** Use this endpoint when a parcel was confirmed but the local file was lost or corrupted and needs to be re-downloaded. After reset, the parcel will reappear in [Pending Inbox List](./pending-inbox-list) and [Inbox List](./inbox-list) with `InBoxReady` status.
 
 ## Response
 

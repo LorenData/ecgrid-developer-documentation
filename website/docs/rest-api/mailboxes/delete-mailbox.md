@@ -18,9 +18,7 @@ Permanently terminates a mailbox by its numeric ID.
 DELETE /v2/mailboxes/{id}
 ```
 
-:::danger Irreversible Operation
-This permanently terminates the mailbox and all associated data. This cannot be undone. Ensure all trading partner interconnects, callbacks, and pending parcels have been resolved before calling this endpoint.
-:::
+> 🚨 **Irreversible Operation:** This permanently terminates the mailbox and all associated data. This cannot be undone. Ensure all trading partner interconnects, callbacks, and pending parcels have been resolved before calling this endpoint.
 
 ## Path Parameters
 

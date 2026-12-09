@@ -18,9 +18,7 @@ Terminates an ECGrid ID, permanently removing it from active EDI routing.
 DELETE /v2/ids/{id}
 ```
 
-:::danger
-Terminating an ECGrid ID is irreversible. All active interconnects (partner relationships) that reference this ID will be affected and EDI routing to or from this qualifier/ID pair will stop immediately.
-:::
+> 🚨 **Danger:** Terminating an ECGrid ID is irreversible. All active interconnects (partner relationships) that reference this ID will be affected and EDI routing to or from this qualifier/ID pair will stop immediately.
 
 ## Path Parameters
 

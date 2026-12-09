@@ -24,9 +24,7 @@ POST /v2/parcels/cancel/{id}
 |---|---|---|---|
 | `id` | long | Yes | Unique identifier of the outbound parcel to cancel |
 
-:::caution Outbound Parcels Only
-Cancellation is only available for outbound parcels that have not yet been delivered. Attempting to cancel an already-delivered parcel or an inbound parcel will return an error.
-:::
+> ⚠️ **Outbound Parcels Only:** Cancellation is only available for outbound parcels that have not yet been delivered. Attempting to cancel an already-delivered parcel or an inbound parcel will return an error.
 
 ## Response
 

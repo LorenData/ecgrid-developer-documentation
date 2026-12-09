@@ -33,9 +33,7 @@ Returns `{ "success": true }` when the session was terminated. After a successfu
 }
 ```
 
-:::caution
-After calling logout, any subsequent requests using the same token will receive a `401 Unauthorized` response. If you are using API Key authentication, logout terminates the current session but does not revoke the key itself.
-:::
+> ⚠️ **Caution:** After calling logout, any subsequent requests using the same token will receive a `401 Unauthorized` response. If you are using API Key authentication, logout terminates the current session but does not revoke the key itself.
 
 ## Code Examples
 

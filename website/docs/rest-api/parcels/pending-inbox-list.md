@@ -24,9 +24,7 @@ POST /v2/parcels/pending-inbox-list
 |---|---|---|---|---|
 | `mailboxId` | int | No | | Mailbox to check for pending parcels; defaults to authenticated user's mailbox |
 
-:::info Efficient Polling
-This endpoint is optimized for polling loops. It returns only unread parcels (`InBoxReady`) without requiring date range filters or pagination parameters, making it more efficient than [Inbox List](./inbox-list) for routine file pickup checks.
-:::
+> 📝 **Efficient Polling:** This endpoint is optimized for polling loops. It returns only unread parcels (`InBoxReady`) without requiring date range filters or pagination parameters, making it more efficient than [Inbox List](./inbox-list) for routine file pickup checks.
 
 ```json
 {

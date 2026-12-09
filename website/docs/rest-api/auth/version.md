@@ -19,9 +19,7 @@ Returns the ECGrid REST API and ECGridOS backend version strings. No authenticat
 GET /v2/auth/version
 ```
 
-:::info No authentication required
-This endpoint does not require an `X-API-Key` or `Authorization` header. It is safe to call from any context to verify reachability of the API.
-:::
+> 📝 **No authentication required:** This endpoint does not require an `X-API-Key` or `Authorization` header. It is safe to call from any context to verify reachability of the API.
 
 ## Response
 

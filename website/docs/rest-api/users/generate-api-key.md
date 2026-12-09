@@ -12,9 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Generates a new API key for a specific user, immediately invalidating their previous key.
 
-:::caution
-Generating a new API key **immediately invalidates the user's existing key**. Any integrations, scripts, or services still using the old key will stop authenticating until they are updated with the new key. Coordinate key rotation carefully before calling this endpoint.
-:::
+> ⚠️ **Caution:** Generating a new API key **immediately invalidates the user's existing key**. Any integrations, scripts, or services still using the old key will stop authenticating until they are updated with the new key. Coordinate key rotation carefully before calling this endpoint.
 
 ## Endpoint
 

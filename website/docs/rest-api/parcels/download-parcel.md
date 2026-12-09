@@ -37,9 +37,7 @@ POST /v2/parcels/download
 
 Returns a `FileInfo` record with the file content as both raw bytes and Base64. Wrapped in the standard ApiResponse envelope.
 
-:::tip Confirm Download Behavior
-When `noUpdate: false` (default), the backend chains `ParcelDownloadA` + `ParcelDownloadConfirm` so the parcel is marked delivered automatically. When `noUpdate: true`, you can later call [Confirm Download](./confirm-download) (`POST /v2/parcels/confirm`) separately once you have successfully persisted the file.
-:::
+> 💡 **Confirm Download Behavior:** When `noUpdate: false` (default), the backend chains `ParcelDownloadA` + `ParcelDownloadConfirm` so the parcel is marked delivered automatically. When `noUpdate: true`, you can later call [Confirm Download](./confirm-download) (`POST /v2/parcels/confirm`) separately once you have successfully persisted the file.
 
 ```json
 {

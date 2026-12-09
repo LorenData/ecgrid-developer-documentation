@@ -18,9 +18,7 @@ Sends an SMS text message to a user's configured mobile phone number.
 POST /v2/users/send-sms
 ```
 
-:::note
-The target user must have a cell phone number and cell carrier configured in their account. If either is missing or the carrier is unsupported, the message will not be delivered.
-:::
+> 📝 **Note:** The target user must have a cell phone number and cell carrier configured in their account. If either is missing or the carrier is unsupported, the message will not be delivered.
 
 ## Request Body
 

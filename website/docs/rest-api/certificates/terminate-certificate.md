@@ -12,9 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Permanently terminates a certificate associated with a communication channel, revoking its use for AS2 or encryption operations.
 
-:::danger Irreversible Action
-Terminating a certificate used for active AS2 connections will immediately break EDI delivery for that channel. Ensure the trading partner has accepted a replacement certificate before terminating the existing one, or use the overlap period provided by [Renew Certificate](./renew-certificate).
-:::
+> 🚨 **Irreversible Action:** Terminating a certificate used for active AS2 connections will immediately break EDI delivery for that channel. Ensure the trading partner has accepted a replacement certificate before terminating the existing one, or use the overlap period provided by [Renew Certificate](./renew-certificate).
 
 ## Endpoint
 
