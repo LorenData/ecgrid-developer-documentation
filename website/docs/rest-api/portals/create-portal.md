@@ -3,7 +3,8 @@ title: Create Portal
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of Portals / Create Portal REST API reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix response — portalId is a string (Elasticsearch document ID), not an int; add subdomain/networkId/mailboxId fields per PortalCreateResult schema - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -32,17 +33,19 @@ POST /v2/portals/create
 
 ## Response
 
-Returns the newly created portal record including its assigned ID and URL.
+Returns the newly created portal record. Wrapped in the standard ApiResponse envelope.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000003",
   "success": true,
   "data": {
-    "portalId": 502,
-    "mailboxId": 7890,
-    "url": "https://portal.ecgrid.io/new-portal-slug",
-    "status": "Active",
-    "created": "2026-05-07T09:00:00Z"
+    "portalId": "abc123xyz",
+    "subdomain": "acmeco",
+    "networkId": 12,
+    "mailboxId": 7890
   }
 }
 ```
@@ -51,11 +54,12 @@ Returns the newly created portal record including its assigned ID and URL.
 
 | Field | Type | Description |
 |---|---|---|
-| `portalId` | int | Unique identifier for the newly created portal |
-| `mailboxId` | int | The mailbox this portal is linked to |
-| `url` | string | The public-facing URL for the customer portal |
-| `status` | string | Initial status of the portal upon creation |
-| `created` | datetime | UTC timestamp when the portal was created |
+| `data.portalId` | **string** | Elasticsearch document ID for the portal record. Use this on subsequent update/delete operations. |
+| `data.subdomain` | string | DNS-safe subdomain derived from the mailbox name. May carry a `-{mailboxId}` or `-mbx` suffix when the raw mailbox name collided with an existing portal or a reserved name. |
+| `data.networkId` | integer | Network ID that owns the portal |
+| `data.mailboxId` | integer | Mailbox ID the portal is linked to |
+
+> ⚠️ **`portalId` is a string, not an integer.** Elasticsearch document IDs are opaque strings — do not parse as `int`.
 
 ## Code Examples
 
@@ -84,9 +88,12 @@ var response = await httpClient.PostAsJsonAsync(
 
 response.EnsureSuccessStatusCode();
 
-var result = await response.Content.ReadFromJsonAsync<ApiResponse<PortalInfo>>();
+var result = await response.Content.ReadFromJsonAsync<ApiResponse<PortalCreateResult>>();
 Console.WriteLine($"Portal created — ID: {result?.Data?.PortalId}");
-Console.WriteLine($"Portal URL: {result?.Data?.Url}");
+Console.WriteLine($"Subdomain: {result?.Data?.Subdomain}");
+
+record PortalCreateResult(string? PortalId, string? Subdomain, int? NetworkId, int? MailboxId);
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>

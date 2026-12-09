@@ -3,14 +3,15 @@ title: Get User by Name
 sidebar_position: 9
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Create REST API Users - Get By Name documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix request field `login` → `name` per UserByNameRequest schema; fix response — data is a single UserIDInfo object (not an array) with fields userID/loginName/firstName/lastName/company/authLevel/status - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Get User by Name
 
-Searches for users matching a given login name and returns all matching `UserIDInfo` records.
+Looks up a single user by login name or email and returns the matching `UserIDInfo` record. Exact-match semantics — use [List Users](./list-users) for substring search.
 
 ## Endpoint
 
@@ -22,37 +23,47 @@ POST /v2/users/by-name
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `login` | string | Yes | — | The login name to search for |
+| `name` | string | Yes | 8–128 chars | The login name or email address to search for |
 
 ```json
 {
-  "login": "jsmith"
+  "name": "jsmith@example.com"
 }
 ```
 
 ## Response
 
-Returns an array of `UserIDInfo` objects matching the provided login name. Multiple results may be returned if the same login exists across different networks.
+Returns the matching `UserIDInfo` record in `data`. Wrapped in the standard ApiResponse envelope.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000008",
   "success": true,
-  "data": [
-    {
-      "userId": 1042,
-      "login": "jsmith",
-      "email": "jsmith@example.com",
-      "firstName": "John",
-      "lastName": "Smith",
-      "networkId": 1,
-      "mailboxId": 101,
-      "authLevel": "MailboxAdmin",
-      "status": "Active",
-      "created": "2024-03-15T10:22:00Z"
-    }
-  ]
+  "data": {
+    "userID": 5001,
+    "loginName": "jsmith@example.com",
+    "firstName": "John",
+    "lastName": "Smith",
+    "company": "Acme Corp",
+    "authLevel": "NetworkUser",
+    "status": "Active"
+  }
 }
 ```
+
+### Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `data.userID` | integer | Numeric ECGrid user ID |
+| `data.loginName` | string | User's login name |
+| `data.firstName` | string | First name |
+| `data.lastName` | string | Last name |
+| `data.company` | string | Company / organization |
+| `data.authLevel` | string (enum `AuthLevel`) | Authorization level |
+| `data.status` | string | Lifecycle status |
 
 ## Code Examples
 
@@ -63,30 +74,33 @@ Returns an array of `UserIDInfo` objects matching the provided login name. Multi
 curl -X POST "https://rest.ecgrid.io/v2/users/by-name" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "login": "jsmith" }'
+  -d '{ "name": "jsmith@example.com" }'
 ```
 
 </TabItem>
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — Find users by login name using IHttpClientFactory
-public async Task<List<UserIdInfo>?> GetUsersByNameAsync(
+// .NET 10 — Look up a user by login name
+public async Task<UserIdInfo?> GetUserByNameAsync(
     IHttpClientFactory httpClientFactory,
-    string login)
+    string name)
 {
     var http = httpClientFactory.CreateClient("ECGridRest");
 
-    var requestBody = new { login };
+    var requestBody = new { name };
 
     var response = await http.PostAsJsonAsync(
         "https://rest.ecgrid.io/v2/users/by-name",
         requestBody);
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ApiResponse<List<UserIdInfo>>>();
+    var result = await response.Content.ReadFromJsonAsync<ApiResponse<UserIdInfo>>();
     return result?.Data;
 }
+
+record UserIdInfo(int UserID, string LoginName, string FirstName, string LastName, string Company, string AuthLevel, string Status);
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -127,7 +141,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "login": "jsmith" }),
+  body: JSON.stringify({ "name": "jsmith@example.com" }),
 });
 
 const data = await response.json();
@@ -146,7 +160,7 @@ url = "https://rest.ecgrid.io/v2/users/by-name"
 
 response = requests.post(
     url,
-    json={ "login": "jsmith" },
+    json={ "name": "jsmith@example.com" },
     headers=headers,
 )
 

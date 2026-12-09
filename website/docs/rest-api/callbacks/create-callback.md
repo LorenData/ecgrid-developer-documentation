@@ -3,7 +3,8 @@ title: Create Callback
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of create-callback REST API doc - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix request field names per CallbackCreateRequest schema — `event` → `systemObject`, `httpAuthType` → `httpAuthentication`, `username` → `httpUser`, `password` → `httpPassword`; mark networkId/mailboxId/userId as required - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -22,13 +23,19 @@ POST /v2/callbacks/create
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `url` | string | Yes | HTTPS only | The webhook URL ECGrid will POST to when the event fires. |
-| `event` | Objects | Yes | See ENUMs | The ECGrid event type that triggers this callback. |
-| `mailboxId` | int | No | — | Scope the callback to a specific mailbox. Omit for network-wide. |
-| `networkId` | int | No | — | Scope the callback to a specific network. |
-| `httpAuthType` | HTTPAuthType | No | See ENUMs | Authentication method ECGrid uses when calling your endpoint. |
-| `username` | string | No | — | Username for HTTP authentication (required if `httpAuthType` is not `None`). |
-| `password` | string | No | — | Password for HTTP authentication (required if `httpAuthType` is not `None`). |
+| `networkId` | integer | **Yes** | ≥ 1 | Network scope for the callback |
+| `mailboxId` | integer | **Yes** | ≥ 0 (`0` = network-wide) | Mailbox scope for the callback |
+| `userId` | integer | **Yes** | ≥ 1 | User the callback is registered against (callback events are visible to this user) |
+| `systemObject` | string (enum `Objects`) | **Yes** | See ENUMs | The ECGrid object type that triggers this callback (e.g. `Parcel`, `Interchange`, `Interconnect`) |
+| `url` | string | No | HTTPS recommended | The webhook URL ECGrid will POST to when the event fires |
+| `httpAuthentication` | string (enum `HTTPAuthType`) | No | See ENUMs | Authentication scheme ECGrid uses when calling your endpoint (`None`, `Basic`, `Digest`) |
+| `httpUser` | string | No | — | Username for HTTP auth (used when `httpAuthentication` is not `None`) |
+| `httpPassword` | string | No | — | Password for HTTP auth (used when `httpAuthentication` is not `None`) |
+| `objectStatus` | string | No | — | Optional filter on object status |
+| `direction` | string | No | — | Optional direction filter (inbound/outbound) |
+| `frequency` | string | No | — | How often to deliver notifications |
+| `maxRetries` | integer | No | — | Maximum retry attempts on delivery failure |
+| `status` | string | No | — | Initial callback lifecycle status |
 
 ```json
 {
@@ -47,18 +54,22 @@ The callback URL must use **HTTPS**. ECGrid will POST a JSON payload to this URL
 
 ## Response
 
-Returns the newly created callback record, including the assigned `callbackId`.
+Returns the newly created callback record wrapped in the standard ApiResponse envelope. The shape mirrors the request with the backend-assigned identifiers added.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000005",
   "success": true,
   "data": {
-    "callbackId": 7001,
-    "url": "https://app.example.com/webhooks/ecgrid",
-    "event": "Parcel",
+    "callBackEventId": 7001,
+    "networkId": 42,
     "mailboxId": 12345,
-    "networkId": 0,
-    "httpAuthType": "Basic",
+    "userId": 5001,
+    "systemObject": "Parcel",
+    "url": "https://app.example.com/webhooks/ecgrid",
+    "httpAuthentication": "Basic",
     "status": "Active"
   }
 }
@@ -96,7 +107,7 @@ See [Enums Reference](../../appendix/enums) for the complete `Objects` ENUM.
 curl -X POST "https://rest.ecgrid.io/v2/callbacks/create" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "url": "https://app.example.com/webhooks/ecgrid", "event": "Parcel", "mailboxId": 12345, "httpAuthType": "Basic", "username": "webhook_user", "password": "s3cr3t!" }'
+  -d '{ "networkId": 42, "mailboxId": 12345, "userId": 5001, "systemObject": "Parcel", "url": "https://app.example.com/webhooks/ecgrid", "httpAuthentication": "Basic", "httpUser": "webhook_user", "httpPassword": "s3cr3t!" }'
 ```
 
 </TabItem>
@@ -108,12 +119,14 @@ using var client = httpClientFactory.CreateClient("ECGrid");
 
 var requestBody = new
 {
-    url = "https://app.example.com/webhooks/ecgrid",
-    @event = "Parcel",
+    networkId = 42,
     mailboxId = 12345,
-    httpAuthType = "Basic",
-    username = configuration["Webhook:Username"],
-    password = configuration["Webhook:Password"]
+    userId = 5001,
+    systemObject = "Parcel",
+    url = "https://app.example.com/webhooks/ecgrid",
+    httpAuthentication = "Basic",
+    httpUser = configuration["Webhook:Username"],
+    httpPassword = configuration["Webhook:Password"]
 };
 
 var response = await client.PostAsJsonAsync("/v2/callbacks/create", requestBody);
@@ -161,7 +174,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "url": "https://app.example.com/webhooks/ecgrid", "event": "Parcel", "mailboxId": 12345, "httpAuthType": "Basic", "username": "webhook_user", "password": "s3cr3t!" }),
+  body: JSON.stringify({ "networkId": 42, "mailboxId": 12345, "userId": 5001, "systemObject": "Parcel", "url": "https://app.example.com/webhooks/ecgrid", "httpAuthentication": "Basic", "httpUser": "webhook_user", "httpPassword": "s3cr3t!" }),
 });
 
 const data = await response.json();
@@ -180,7 +193,7 @@ url = "https://rest.ecgrid.io/v2/callbacks/create"
 
 response = requests.post(
     url,
-    json={ "url": "https://app.example.com/webhooks/ecgrid", "event": "Parcel", "mailboxId": 12345, "httpAuthType": "Basic", "username": "webhook_user", "password": "s3cr3t!" },
+    json={ "networkId": 42, "mailboxId": 12345, "userId": 5001, "systemObject": "Parcel", "url": "https://app.example.com/webhooks/ecgrid", "httpAuthentication": "Basic", "httpUser": "webhook_user", "httpPassword": "s3cr3t!" },
     headers=headers,
 )
 

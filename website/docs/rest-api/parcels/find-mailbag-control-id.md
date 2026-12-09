@@ -3,7 +3,8 @@ title: Find Mailbag Control ID
 sidebar_position: 13
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Create REST API parcels/find-mailbag-control-id.md documentation - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Mark networkId + mailboxId as required (per ParcelFindMailbagControlIDRequest.required); add beginDate/endDate window parameters - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -22,13 +23,19 @@ POST /v2/parcels/find-mailbagcontrolid
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `mailboxId` | int | No | | Narrow the search to a specific mailbox |
-| `mailbagControlId` | string | Yes | Non-empty | The mailbag control ID string to search for |
+| `networkId` | integer | **Yes** | ≥ 1 | ECGrid network ID owning the mailbox |
+| `mailboxId` | integer | **Yes** | ≥ 1 | Mailbox ID to search within |
+| `mailbagControlId` | string | No | — | The mailbag control ID string to search for. When null, lists all parcels in the window. |
+| `beginDate` | datetime (ISO 8601 UTC) | No | — | Start of the search window (optional) |
+| `endDate` | datetime (ISO 8601 UTC) | No | — | End of the search window (optional) |
 
 ```json
 {
+  "networkId": 42,
   "mailboxId": 1001,
-  "mailbagControlId": "ACME-2026050701"
+  "mailbagControlId": "ACME-2026050701",
+  "beginDate": "2026-05-01T00:00:00Z",
+  "endDate": "2026-05-31T23:59:59Z"
 }
 ```
 
@@ -65,7 +72,7 @@ Returns an array of `ParcelIDInfo` objects whose mailbag control ID matches the 
 curl -X POST "https://rest.ecgrid.io/v2/parcels/find-mailbagcontrolid" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" }'
+  -d '{ "networkId": 42, "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" }'
 ```
 
 </TabItem>
@@ -77,6 +84,7 @@ using System.Net.Http.Json;
 
 var searchRequest = new
 {
+    networkId = 42,
     mailboxId = 1001,
     mailbagControlId = "ACME-2026050701"
 };
@@ -99,7 +107,7 @@ import java.net.http.*;
 
 String apiKey = System.getenv("ECGRID_API_KEY");
 
-String body = "{ \"mailboxId\": 1001, \"mailbagControlId\": \"ACME-2026050701\" }";
+String body = "{ \"networkId\": 42, \"mailboxId\": 1001, \"mailbagControlId\": \"ACME-2026050701\" }";
 
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/parcels/find-mailbagcontrolid"))
@@ -128,7 +136,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" }),
+  body: JSON.stringify({ "networkId": 42, "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" }),
 });
 
 const data = await response.json();
@@ -147,7 +155,7 @@ url = "https://rest.ecgrid.io/v2/parcels/find-mailbagcontrolid"
 
 response = requests.post(
     url,
-    json={ "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" },
+    json={ "networkId": 42, "mailboxId": 1001, "mailbagControlId": "ACME-2026050701" },
     headers=headers,
 )
 

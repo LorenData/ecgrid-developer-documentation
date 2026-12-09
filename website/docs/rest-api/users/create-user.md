@@ -3,7 +3,8 @@ title: Create User
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Create REST API Users - Create User documentation page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix request field `login` → `loginName` per UserAddRequest schema; mark company/authLevel/cellCarrier as required; fix response — data is the new user ID integer, not a full user object - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -22,14 +23,18 @@ POST /v2/users
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `login` | string | Yes | Unique within the network | Username for authentication |
-| `password` | string | Yes | See password pattern below | Initial password for the user |
+| `loginName` | string | Yes | 8–128 chars, unique within the network | Login name for the new user (typically an email address) |
+| `password` | string | Yes | Must match password pattern below | Initial password for the user |
+| `firstName` | string | Yes | — | User's first name |
+| `lastName` | string | Yes | — | User's last name |
+| `company` | string | Yes | — | Company or organization the user belongs to |
 | `email` | string | Yes | Valid email format | User's email address |
-| `firstName` | string | No | — | User's first name |
-| `lastName` | string | No | — | User's last name |
+| `phone` | string | No | — | Office phone number |
+| `cellPhone` | string | No | — | Mobile phone number |
+| `cellCarrier` | string (enum `CellCarrier`) | Yes | — | Mobile carrier for SMS notifications (use a sensible default like `ATTCingular` if unknown) |
+| `authLevel` | string (enum `AuthLevel`) | Yes | — | Permission level to assign |
 | `networkId` | integer | No | Defaults to caller's network | Network to create the user under |
 | `mailboxId` | integer | No | Defaults to caller's mailbox | Mailbox to associate with the user |
-| `authLevel` | AuthLevel | No | Defaults to `MailboxUser` | Permission level to assign |
 
 **Password pattern:** `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$`
 
@@ -50,25 +55,25 @@ Must contain at least one lowercase letter, one uppercase letter, one digit, and
 
 ## Response
 
-Returns the newly created `UserIDInfo` object.
+Returns the new user's ECGrid user ID as an **integer** in `data`. Wrapped in the standard ApiResponse envelope. To fetch the full user record, call [Get User](./get-user) with the returned ID.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000007",
   "success": true,
-  "data": {
-    "userId": 1042,
-    "login": "jsmith",
-    "email": "jsmith@example.com",
-    "firstName": "John",
-    "lastName": "Smith",
-    "networkId": 1,
-    "mailboxId": 101,
-    "authLevel": "MailboxAdmin",
-    "status": "Active",
-    "created": "2026-05-07T14:30:00Z"
-  }
+  "data": 5001
 }
 ```
+
+| Field | Type | Description |
+|---|---|---|
+| `httpStatus` | integer | HTTP status code mirrored into the body |
+| `message` | string \| null | Optional message; empty on routine success |
+| `traceId` | string \| null | Trace identifier for support correlation |
+| `success` | boolean | True when the user was created |
+| `data` | integer \| null | The ECGrid user ID assigned to the new account; `null` if the call did not succeed |
 
 ## ENUMs
 
@@ -85,45 +90,52 @@ This endpoint uses the following ENUM in its request body. See [Appendix: ENUMs]
 curl -X POST "https://rest.ecgrid.io/v2/users" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "login": "jsmith", "password": "Passw0rd!", "email": "jsmith@example.com", "firstName": "John", "lastName": "Smith", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin" }'
+  -d '{ "loginName": "jsmith@example.com", "password": "Passw0rd!", "firstName": "John", "lastName": "Smith", "company": "Acme Corp", "email": "jsmith@example.com", "cellCarrier": "ATTCingular", "authLevel": "MailboxAdmin", "networkId": 1, "mailboxId": 101 }'
 ```
 
 </TabItem>
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — Create a new user using IHttpClientFactory
-public async Task<UserIdInfo?> CreateUserAsync(
+// .NET 10 — Create a new user and return the assigned user ID
+public async Task<int?> CreateUserAsync(
     IHttpClientFactory httpClientFactory,
-    string login,
+    string loginName,
     string password,
-    string email,
     string firstName,
     string lastName,
-    int networkId,
-    int mailboxId,
-    string authLevel = "MailboxUser")
+    string company,
+    string email,
+    string cellCarrier,
+    string authLevel,
+    int? networkId = null,
+    int? mailboxId = null)
 {
     var http = httpClientFactory.CreateClient("ECGridRest");
 
     var requestBody = new
     {
-        login,
+        loginName,
         password,
-        email,
         firstName,
         lastName,
+        company,
+        email,
+        cellCarrier,
+        authLevel,
         networkId,
-        mailboxId,
-        authLevel
+        mailboxId
     };
 
     var response = await http.PostAsJsonAsync("https://rest.ecgrid.io/v2/users", requestBody);
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ApiResponse<UserIdInfo>>();
+    // data is the new user ID as an integer, not a user object
+    var result = await response.Content.ReadFromJsonAsync<ApiResponse<int>>();
     return result?.Data;
 }
+
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -164,7 +176,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "login": "jsmith", "password": "Passw0rd!", "email": "jsmith@example.com", "firstName": "John", "lastName": "Smith", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin" }),
+  body: JSON.stringify({ "loginName": "jsmith@example.com", "password": "Passw0rd!", "firstName": "John", "lastName": "Smith", "company": "Acme Corp", "email": "jsmith@example.com", "cellCarrier": "ATTCingular", "authLevel": "MailboxAdmin", "networkId": 1, "mailboxId": 101 }),
 });
 
 const data = await response.json();
@@ -183,7 +195,7 @@ url = "https://rest.ecgrid.io/v2/users"
 
 response = requests.post(
     url,
-    json={ "login": "jsmith", "password": "Passw0rd!", "email": "jsmith@example.com", "firstName": "John", "lastName": "Smith", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin" },
+    json={ "loginName": "jsmith@example.com", "password": "Passw0rd!", "firstName": "John", "lastName": "Smith", "company": "Acme Corp", "email": "jsmith@example.com", "cellCarrier": "ATTCingular", "authLevel": "MailboxAdmin", "networkId": 1, "mailboxId": 101 },
     headers=headers,
 )
 
