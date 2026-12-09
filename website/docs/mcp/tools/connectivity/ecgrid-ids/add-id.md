@@ -2,7 +2,7 @@
 title: add-id
 ---
 
-{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-09: add-id tool reference from mcp.ecgrid.io tools.json - Greg Kolinski */}
+{/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-12-09: add-id tool reference from mcp.ecgrid.io tools.json - Greg Kolinski | 2026-12-09: Clarify networkId / qualifier nullable-required pattern - Greg Kolinski */}
 
 # add-id
 
@@ -24,9 +24,9 @@ APIKey with the appropriate write authority on the target object
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.networkId` | integer | No | Internal numeric network ID the new ID is added to. Positive integer (>= 1). Example: 7. When omitted, it is resolved automatically from `mailboxId`. Supply explicitly to skip the lookup when the network is already known. |
+| `request.networkId` | integer \| null | Key required | Internal numeric network ID the new ID is added to. Positive integer (>= 1). Example: 7. The `networkId` key MUST be present in the JSON payload — pass `null` to let the tool resolve the network automatically from `mailboxId`. Supply a concrete value to skip the lookup when the network is already known. |
 | `request.mailboxId` | integer | Yes | Internal numeric mailbox ID the new ID is added to. Non-negative integer (>= 0). Example: 142. `0` refers to the network's root mailbox (not a sentinel for "all"). Values < 0 are rejected as VALIDATION_ERROR. |
-| `request.qualifier` | string | Yes | Optional X12 partner-ID qualifier prefix (ISA05/ISA07). Length 0–4 characters. Typical values: `ZZ` (mutually defined), `01` (DUNS), `12` (phone), `14` (DUNS+suffix). When omitted the ID is added with no qualifier. |
+| `request.qualifier` | string \| null | Key required | X12 partner-ID qualifier prefix (ISA05/ISA07). Length 0–4 characters. Typical values: `ZZ` (mutually defined), `01` (DUNS), `12` (phone), `14` (DUNS+suffix). The `qualifier` key MUST be present in the JSON payload — pass `null` to add the ID with no qualifier. |
 | `request.id` | string | Yes | The wire-level EDI identifier string to register (X12 ISA06/ISA08, GS02/GS03). 1–35 characters after trim. Example: `7704344400`. Paired with `qualifier` to form the full partner identifier. |
 | `request.description` | string | Yes | Human-readable label for the new ID (partner name, business unit, etc.); shown in portals and reports and does NOT affect EDI routing. 3–35 characters after trim. Example: `Ace Hardware`. |
 | `request.routingGroup` | string | No | Routing group that controls how interchanges for this ID are processed. One of `ProductionA` (default), `Test`, or `ManagedFileTransfer`. |

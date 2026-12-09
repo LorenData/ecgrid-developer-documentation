@@ -6,6 +6,7 @@ title: list-ecgrid-ids-by-mailbox
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: list-ecgrid-ids-by-mailbox tool reference - Greg Kolinski
+2026-12-09: Clarify showInactive schema default (null, treated as false) and networkId nullable-required pattern - Greg Kolinski
 */}
 
 # list-ecgrid-ids-by-mailbox
@@ -28,7 +29,7 @@ Any (scoped to caller's APIKey)
 |---|---|---|---|
 | `request.mailboxId` | integer | Yes | Internal numeric mailbox ID. Non-negative integer >= 0. `0` refers to the network's root mailbox (not a sentinel for "all"). Example: 142. Values < 0 are rejected as VALIDATION_ERROR. |
 | `request.networkId` | integer \| null | No | Internal numeric network ID. Positive integer >= 1. When omitted, resolved automatically from `mailboxId`. Supply explicitly to skip that lookup when the network is already known. Example: 7. |
-| `request.showInactive` | boolean \| null | No | Include inactive (Suspended, Terminated) records. Default `false` — only Active and Pending records returned. Pass `true` to retrieve the full roster including Suspended and Terminated records, for example when auditing historical assignments. |
+| `request.showInactive` | boolean \| null | No | Include inactive (Suspended, Terminated) records. Schema default is `null`, treated as `false` — only Active and Pending records returned when omitted. Pass `true` to retrieve the full roster including Suspended and Terminated records, for example when auditing historical assignments. (Contrast with [find-edi-ids](./find-edi-ids.md), where the default is `true`.) |
 
 ## Response
 

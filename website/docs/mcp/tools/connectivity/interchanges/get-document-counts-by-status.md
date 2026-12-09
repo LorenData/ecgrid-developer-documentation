@@ -6,6 +6,7 @@ title: get-document-counts-by-status
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: get-document-counts-by-status tool reference - Greg Kolinski
+2026-12-09: Clarify ecgridId / networkId / mailboxId nullable-required pattern (keys must be present; use mode-specific nulls to opt out) - Greg Kolinski
 */}
 
 # get-document-counts-by-status
@@ -33,11 +34,13 @@ This tool supports two mutually exclusive input modes. `ecgridId` takes preceden
 
 ## Parameters
 
+The `ecgridId`, `networkId`, and `mailboxId` keys are schema-required — they MUST appear in the JSON payload — but each accepts `null` to select the input mode. `startDate` and `endDate` must be non-null. Use Mode A (`ecgridId` non-null, `networkId`/`mailboxId` null) OR Mode B (`ecgridId` null, both `networkId`/`mailboxId` non-null).
+
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.ecgridId` | integer \| null | Conditional (Mode A) | Internal numeric ECGrid ID. Takes precedence over `networkId` / `mailboxId` when supplied. Example: 6928311. The tool resolves `(networkId, mailboxId)` from this ID and filters report rows to this ECGrid ID only. NOT_FOUND when the ID does not exist or is not visible to the caller's APIKey. Values &lt;= 0 are rejected as VALIDATION_ERROR. |
-| `request.networkId` | integer \| null | Conditional (Mode B) | Network (VAN) ID. Required together with `mailboxId` when `ecgridId` is not supplied. Example: 1101. Ignored when `ecgridId` is supplied. |
-| `request.mailboxId` | integer \| null | Conditional (Mode B) | Mailbox ID. Required together with `networkId` when `ecgridId` is not supplied. Example: 2202401. Minimum value 0 (mailbox ID 0 is a valid sentinel). A mailbox with multiple ECGrid IDs yields multiple entries in `customers[]`. Ignored when `ecgridId` is supplied. |
+| `request.ecgridId` | integer \| null | Key required | Internal numeric ECGrid ID. Takes precedence over `networkId` / `mailboxId` when non-null (Mode A). Example: 6928311. The tool resolves `(networkId, mailboxId)` from this ID and filters report rows to this ECGrid ID only. Pass `null` when using Mode B. NOT_FOUND when the ID does not exist or is not visible to the caller's APIKey. Values &lt;= 0 are rejected as VALIDATION_ERROR. |
+| `request.networkId` | integer \| null | Key required | Network (VAN) ID. Required non-null together with `mailboxId` when `ecgridId` is `null` (Mode B). Example: 1101. Pass `null` when using Mode A; ignored by the backend when `ecgridId` is supplied. |
+| `request.mailboxId` | integer \| null | Key required | Mailbox ID. Required non-null together with `networkId` when `ecgridId` is `null` (Mode B). Example: 2202401. Minimum value 0 (mailbox ID 0 is a valid sentinel). A mailbox with multiple ECGrid IDs yields multiple entries in `customers[]`. Pass `null` when using Mode A; ignored by the backend when `ecgridId` is supplied. |
 | `request.startDate` | string | Yes | Inclusive start of the reporting window, ISO 8601 UTC. Example: `2026-07-01T00:00:00Z`. The window must not exceed 30 days — longer ranges are rejected as VALIDATION_ERROR. Narrow the range or issue multiple calls for longer periods. |
 | `request.endDate` | string | Yes | Inclusive end of the reporting window, ISO 8601 UTC. Example: `2026-07-06T23:59:59Z`. Must be on or after `startDate` and within 30 days of it. |
 
@@ -118,6 +121,8 @@ Returns the resolved scope, the queried date range, a top-level total, and a `cu
     "arguments": {
       "request": {
         "ecgridId": 6928311,
+        "networkId": null,
+        "mailboxId": null,
         "startDate": "2026-07-01T00:00:00Z",
         "endDate": "2026-07-06T23:59:59Z"
       }
@@ -137,6 +142,7 @@ Returns the resolved scope, the queried date range, a top-level total, and a `cu
     "name": "connectivity_interchange_get-document-counts-by-status",
     "arguments": {
       "request": {
+        "ecgridId": null,
         "networkId": 1101,
         "mailboxId": 2202401,
         "startDate": "2026-07-01T00:00:00Z",

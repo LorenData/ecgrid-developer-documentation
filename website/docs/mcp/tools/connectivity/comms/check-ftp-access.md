@@ -6,6 +6,7 @@ title: check-ftp-access
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: check-ftp-access tool reference - Greg Kolinski
+2026-12-09: Clarify mailboxId / ip nullable-required pattern (keys must be present; pass null to opt out) - Greg Kolinski
 */}
 
 # check-ftp-access
@@ -26,9 +27,9 @@ Any (scoped to caller's APIKey)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.networkId` | integer | Yes | The numeric ECGrid network ID that owns the FTP setup. Positive integer >= 1. Example: 7. When `mailboxId` is omitted, FTP keys are read at the network level. |
-| `request.mailboxId` | integer \| null | No | Optional mailbox ID whose FTP setup to inspect. Positive integer >= 1 when supplied. The network root mailbox (id 0) is not addressable via this tool. When supplied, keys are read from the mailbox; when omitted, from the network. Example: 142. |
-| `request.ip` | string \| null | No | Optional IPv4 or IPv6 address to check against the FTP access allowlist (`ftp:ipaddress` key). When supplied, an `ip` section is added to the response reporting whether the address is allowed. Example: `203.0.113.5`. |
+| `request.networkId` | integer | Yes | The numeric ECGrid network ID that owns the FTP setup. Positive integer >= 1. Example: 7. When `mailboxId` is `null`, FTP keys are read at the network level. |
+| `request.mailboxId` | integer \| null | Key required | Mailbox ID whose FTP setup to inspect. Positive integer >= 1 when supplied. The `mailboxId` key MUST be present in the JSON payload — pass `null` to read FTP keys at the network level instead of a mailbox. The network root mailbox (id 0) is not addressable via this tool. Example: 142. |
+| `request.ip` | string \| null | Key required | IPv4 or IPv6 address to check against the FTP access allowlist (`ftp:ipaddress` key). The `ip` key MUST be present in the JSON payload — pass `null` to skip the IP check (the `ip` section is omitted from the response). Example: `203.0.113.5`. |
 
 ## Response
 
@@ -161,7 +162,8 @@ Returns a `data` envelope with an always-present `account` section, an optional 
     "arguments": {
       "request": {
         "networkId": 47,
-        "mailboxId": 500
+        "mailboxId": 500,
+        "ip": null
       }
     }
   }

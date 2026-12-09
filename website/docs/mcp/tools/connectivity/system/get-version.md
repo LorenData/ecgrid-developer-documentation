@@ -6,11 +6,12 @@ title: get-version
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: get-version tool reference - Greg Kolinski
+2026-12-09: Update example version strings to match live UAT (v2.6.2 / v4.1 Build 490) - Greg Kolinski
 */}
 
 # get-version
 
-Return the ECGrid REST API and ECGridOS backend version strings. Use for smoke tests, integration diagnostics, or to confirm which API/backend build the caller is talking to — e.g. 'what version of ECGrid is this?', 'is the backend reachable?'. Takes no input arguments. Returns `rest` (the REST API version + build, e.g. `v2.6 (Build 1042)`) and `ecgridOs` (the SOAP backend version, or `Unknown` if that lookup failed). Not the caller's own identity — for that use `connectivity_user_get-user-me`.
+Return the ECGrid REST API and ECGridOS backend version strings. Use for smoke tests, integration diagnostics, or to confirm which API/backend build the caller is talking to — e.g. 'what version of ECGrid is this?', 'is the backend reachable?'. Takes no input arguments. Returns `rest` (the REST API version + build, e.g. `v2.6.2 (Build 20261130)`) and `ecgridOs` (the SOAP backend version + build, e.g. `v4.1 (Build 490) (Admin)` — or `Unknown` if that lookup failed). Not the caller's own identity — for that use `connectivity_user_get-user-me`.
 
 ## Tool Name
 
@@ -30,8 +31,8 @@ Structured JSON — `rest` (REST API version + build string), `ecgridOs` (ECGrid
 
 ```json
 {
-  "rest": "v2.6 (Build 1042)",
-  "ecgridOs": "v4.1.0"
+  "rest": "v2.6.2 (Build 20261130)",
+  "ecgridOs": "v4.1 (Build 490) (Admin)"
 }
 ```
 

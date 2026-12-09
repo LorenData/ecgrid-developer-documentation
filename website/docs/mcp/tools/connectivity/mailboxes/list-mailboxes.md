@@ -6,6 +6,7 @@ title: list-mailboxes
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: list-mailboxes tool reference - Greg Kolinski
+2026-12-09: Clarify networkId nullable-required pattern (key must be present; pass null to default to home network) - Greg Kolinski
 */}
 
 # list-mailboxes
@@ -26,7 +27,7 @@ Any (scoped to caller's APIKey)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.networkId` | integer \| null | No | ECGrid network ID to list mailboxes for. Positive integer >= 1. When omitted or null, defaults to the caller's own home network resolved from the current session. |
+| `request.networkId` | integer \| null | Key required | ECGrid network ID to list mailboxes for. Positive integer >= 1. The `networkId` key MUST be present in the JSON payload — pass `null` to default to the caller's own home network resolved from the current session. There is no "all networks" mode — the result is always scoped to a single network. |
 
 ## Response
 

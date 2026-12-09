@@ -7,6 +7,7 @@ AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: list-users tool reference - Greg Kolinski
 2026-12-09: Lift missing semantics from tools.json spec (MAILBOX SHORTCUT auto-resolves owning network) - Greg Kolinski
+2026-12-09: Clarify all four parameters are schema-required (keys must be present; pass null to opt out) - Greg Kolinski
 */}
 
 # list-users
@@ -25,12 +26,14 @@ Any (scoped to caller's APIKey)
 
 ## Parameters
 
+All four properties below are schema-required — the key MUST appear in the JSON payload — but each accepts `null` to opt out of that filter. At least one of `networkId`, `mailboxId`, or `name` MUST be non-null (`lockedOut` alone is not a valid scope).
+
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.networkId` | integer \| null | Conditionally required | Scope filter. Restrict results to one ECGrid network. Positive integer >= 1. At least one of `networkId`, `mailboxId`, or `name` MUST be supplied — `lockedOut` alone is not a valid scope. |
-| `request.mailboxId` | integer \| null | Conditionally required | Scope filter. Restrict results to one mailbox within the network. `0` = the network's root mailbox; `-1` = all mailboxes (no mailbox filter). Pass alone (without `networkId`) and the owning network is resolved automatically. Sentinel values (`-1`, `0`) still require `networkId` to be meaningful. Counts toward the at-least-one-of requirement. |
-| `request.name` | string \| null | Conditionally required | Scope filter. Case-insensitive substring filter applied to the user's login/email (example: `acme` matches `alice@acme.com` and `bob@acme.example.org`). Up to 40 characters. For an exact lookup by full login, prefer `connectivity_user_get-user-by-login` instead. Counts toward the at-least-one-of requirement. |
-| `request.lockedOut` | boolean \| null | No | Post-filter. When `true`, return only users whose account is currently locked out. When `false` or omitted, return all users matching the other filters. Does NOT count as a scope filter — `lockedOut` alone without `networkId` / `mailboxId` / `name` is rejected as VALIDATION_ERROR. |
+| `request.networkId` | integer \| null | Key required | Scope filter. Restrict results to one ECGrid network. Positive integer >= 1. Pass `null` to skip this filter. At least one of `networkId`, `mailboxId`, or `name` MUST be non-null. |
+| `request.mailboxId` | integer \| null | Key required | Scope filter. Restrict results to one mailbox within the network. `0` = the network's root mailbox; `-1` = all mailboxes (no mailbox filter). Pass alone (with `networkId` null) and the owning network is resolved automatically. Sentinel values (`-1`, `0`) still require `networkId` to be meaningful. Pass `null` to skip this filter. Counts toward the at-least-one-of requirement when non-null. |
+| `request.name` | string \| null | Key required | Scope filter. Case-insensitive substring filter applied to the user's login/email (example: `acme` matches `alice@acme.com` and `bob@acme.example.org`). Up to 40 characters. For an exact lookup by full login, prefer `connectivity_user_get-user-by-login` instead. Pass `null` to skip this filter. Counts toward the at-least-one-of requirement when non-null. |
+| `request.lockedOut` | boolean \| null | Key required | Post-filter. When `true`, return only users whose account is currently locked out. When `false` or `null`, return all users matching the other filters. Does NOT count as a scope filter — `lockedOut` alone without a non-null `networkId` / `mailboxId` / `name` is rejected as VALIDATION_ERROR. |
 
 ## Response
 
