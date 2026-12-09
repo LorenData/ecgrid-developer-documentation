@@ -14,6 +14,7 @@
 // 2026-11-30: New face — ECGrid logo (light/dark variants), dark code theme matched to Carbon Network; nav, routes and footer links unchanged - Charles
 // 2026-11-30: ecgrid.com favicon set (favicon.ico, 32 and 192 PNG, apple-touch-icon) via favicon + headTags - Charles
 // 2026-12-07: Merge 2026-11-30 new-face patch onto main; preserve Transformation API dropdown - Greg Kolinski
+// 2026-12-09: Reorder navbar — Transformation and Data Sync move left (next to MCP); Common Operations and Code Samples move to the end - Greg Kolinski
 
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
@@ -138,18 +139,6 @@ const config: Config = {
           position: "left",
           label: "MCP",
         },
-        {
-          type: "docSidebar",
-          sidebarId: "commonOpsSidebar",
-          position: "left",
-          label: "Common Operations",
-        },
-        {
-          type: "docSidebar",
-          sidebarId: "samplesSidebar",
-          position: "left",
-          label: "Code Samples",
-        },
           {
               type: "dropdown",
               label: "Transformation API",
@@ -170,6 +159,18 @@ const config: Config = {
               label: "Data Sync and Catalog API",
               position: "left",
           },
+        {
+          type: "docSidebar",
+          sidebarId: "commonOpsSidebar",
+          position: "left",
+          label: "Common Operations",
+        },
+        {
+          type: "docSidebar",
+          sidebarId: "samplesSidebar",
+          position: "left",
+          label: "Code Samples",
+        },
         {
           href: "https://github.com/LorenData/ecgrid-developer-documentation",
           label: "GitHub",
