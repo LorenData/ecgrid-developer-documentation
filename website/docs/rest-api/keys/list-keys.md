@@ -3,14 +3,19 @@ title: List Keys
 sidebar_position: 2
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of Keys / List Keys REST API reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Rewrite — this endpoint lists object-metadata key-value entries, NOT API authentication keys. Request now uses systemObject/objectId (KeyListRequest); response is an array of KeyValue entries sorted by key name - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # List Keys
 
-Returns all API keys associated with a user, optionally filtered by visibility level.
+Lists every key-value **metadata entry** attached to an ECGrid object via `KeyList`. Returns entries at all visibility levels regardless of caller scope, sorted by key name.
+
+> ⚠️ **Not API authentication:** ECGrid Keys are arbitrary metadata tags stored against ECGrid objects (mailboxes, partners, EDI IDs, etc.) — they are **not** API authentication credentials. API key management lives under the Users tag.
+
+An empty list is a successful result (no keys configured on the object), not an error.
 
 ## Endpoint
 
@@ -22,64 +27,57 @@ POST /v2/keys/list
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `userId` | int | Yes | Must be a valid user ID | The ID of the user whose keys should be listed |
-| `visibility` | string | No | Must be a valid `KeyVisibility` value | Filter results to keys with this visibility level |
+| `systemObject` | string (enum `Objects`) | Yes | — | Which kind of ECGrid object to list keys on (e.g. `Mailbox`, `Partner`) |
+| `objectId` | integer (int64) | Yes | ≥ 1 | Numeric ID of the object instance |
 
 ```json
 {
-  "userId": 12345,
-  "visibility": "Private"
+  "systemObject": "Mailbox",
+  "objectId": 147
 }
 ```
 
 ## Response
 
-Returns an array of key records matching the specified criteria.
+Returns `data` as an array of key-value records. Wrapped in the standard ApiResponse envelope.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000003",
   "success": true,
   "data": [
     {
-      "keyId": 9001,
-      "userId": 12345,
-      "key": "ek_live_abc123xyz789...",
-      "visibility": "Private",
-      "created": "2025-01-15T10:30:00Z"
+      "key": "preferred-protocol",
+      "value": "AS2",
+      "visibility": "Public",
+      "expires": null
     },
     {
-      "keyId": 9002,
-      "userId": 12345,
-      "key": "ek_shared_def456uvw...",
-      "visibility": "Shared",
-      "created": "2025-03-20T14:00:00Z"
+      "key": "auto-ack",
+      "value": "true",
+      "visibility": "Private",
+      "expires": null
     }
   ]
 }
 ```
 
-### Response Fields
+### Response Fields (per entry)
 
 | Field | Type | Description |
 |---|---|---|
-| `keyId` | int | Unique identifier for this key record |
-| `userId` | int | The user this key belongs to |
-| `key` | string | The API key string used for authentication |
-| `visibility` | string | Scope of the key — see `KeyVisibility` enum |
-| `created` | datetime | UTC timestamp when the key was created |
+| `key` | string | Key name |
+| `value` | string \| null | Stored value |
+| `visibility` | string (enum `KeyVisibility`) | Access scope |
+| `expires` | datetime (ISO 8601 UTC) \| null | Expiry time; `null` means no expiry |
 
 ## ENUMs
 
 ### KeyVisibility
 
-See [KeyVisibility in the Appendix](../../appendix/enums#keyvisibility) for the full list of values.
-
-| Value | Description |
-|---|---|
-| `Private` | Key is accessible only to the owning user |
-| `Shared` | Key is shared within the mailbox or network |
-| `Public` | Key is publicly accessible |
-| `Session` | Key is tied to a single session |
+See [Appendix — ENUMs](../../appendix/enums#keyvisibility) for the full list of values.
 
 ## Code Examples
 
@@ -90,21 +88,17 @@ See [KeyVisibility in the Appendix](../../appendix/enums#keyvisibility) for the 
 curl -X POST "https://rest.ecgrid.io/v2/keys/list" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "userId": 12345, "visibility": "Private" }'
+  -d '{ "systemObject": "Mailbox", "objectId": 147 }'
 ```
 
 </TabItem>
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — List all API keys for a user, filtered to Private visibility
+// .NET 10 — List every metadata entry on a mailbox
 using System.Net.Http.Json;
 
-var request = new
-{
-    userId = 12345,
-    visibility = "Private"
-};
+var request = new { systemObject = "Mailbox", objectId = 147L };
 
 var response = await httpClient.PostAsJsonAsync(
     "https://rest.ecgrid.io/v2/keys/list",
@@ -112,12 +106,15 @@ var response = await httpClient.PostAsJsonAsync(
 
 response.EnsureSuccessStatusCode();
 
-var result = await response.Content.ReadFromJsonAsync<ApiResponse<List<KeyInfo>>>();
+var result = await response.Content.ReadFromJsonAsync<ApiResponse<List<KeyValue>>>();
 
-foreach (var key in result?.Data ?? [])
+foreach (var kv in result?.Data ?? [])
 {
-    Console.WriteLine($"KeyId: {key.KeyId} | Visibility: {key.Visibility} | Created: {key.Created:d}");
+    Console.WriteLine($"{kv.Visibility,-8} {kv.Key} = {kv.Value}");
 }
+
+record KeyValue(string Key, string? Value, string Visibility, DateTime? Expires);
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -129,7 +126,7 @@ import java.net.http.*;
 
 String apiKey = System.getenv("ECGRID_API_KEY");
 
-String body = "{ \"userId\": 12345, \"visibility\": \"Private\" }";
+String body = "{ \"systemObject\": \"Mailbox\", \"objectId\": 147 }";
 
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/keys/list"))
@@ -158,7 +155,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "userId": 12345, "visibility": "Private" }),
+  body: JSON.stringify({ systemObject: "Mailbox", objectId: 147 }),
 });
 
 const data = await response.json();
@@ -177,7 +174,7 @@ url = "https://rest.ecgrid.io/v2/keys/list"
 
 response = requests.post(
     url,
-    json={ "userId": 12345, "visibility": "Private" },
+    json={"systemObject": "Mailbox", "objectId": 147},
     headers=headers,
 )
 
@@ -190,7 +187,7 @@ print(response.json())
 
 ## See Also
 
-- [Get Key](./get-key)
-- [Create Key](./create-key)
-- [Delete Key](./delete-key)
+- [Get Key](./get-key) — read a single metadata entry
+- [Create Key](./create-key) — create or update a metadata entry
+- [Delete Key](./delete-key) — remove a metadata entry
 - [KeyVisibility Enum](../../appendix/enums#keyvisibility)

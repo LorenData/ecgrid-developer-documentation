@@ -3,18 +3,21 @@ title: Create Key
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: Initial creation of Keys / Create Key REST API reference page - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Rewrite — this endpoint manages object-metadata key-value entries, NOT API authentication credentials. Updated to reflect KeyCreateKeyRequest schema (key/systemObject/objectId/visibility/value/meta/daysToLive|minutesToLive) and KeysBoolResponse envelope - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Create Key
 
-Generates a new API key for the specified user with the given visibility level.
+Creates or updates a key-value **metadata entry** on an ECGrid object (mailbox, partner, EDI ID, interchange, etc.) via `KeySet` or `KeySetMinutes`.
 
-:::tip Store the Key Immediately
-The full key string is only returned once at creation time. Store it securely (such as in a secrets manager or environment variable) before discarding the response — it cannot be retrieved in full afterward.
-:::
+> ⚠️ **Not API authentication:** ECGrid Keys are arbitrary metadata tags stored against ECGrid objects — they are **not** API authentication credentials. To manage caller API keys, use [Generate API Key](../users/generate-api-key.md) and [Get API Key](../users/get-api-key.md) under the Users tag.
+
+Exactly one of `daysToLive` or `minutesToLive` must be supplied:
+- `daysToLive` — day-granularity expiry. Use `-1` for no expiry.
+- `minutesToLive` — minute-granularity expiry, for short-lived entries.
 
 ## Endpoint
 
@@ -26,55 +29,57 @@ POST /v2/keys/create
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `userId` | int | Yes | Must be a valid user ID | The ID of the user for whom the key is being created |
-| `visibility` | string | Yes | Must be a valid `KeyVisibility` value | Determines the scope in which this key can be used |
+| `key` | string | No | Max 512 chars | Name of the metadata key to create or update |
+| `systemObject` | string (enum `Objects`) | Yes | — | Which kind of ECGrid object owns this key (e.g. `Mailbox`, `Partner`, `ECGridID`) |
+| `objectId` | integer (int64) | Yes | ≥ 1 | Numeric ID of the object instance (e.g. mailboxId, interconnectId) |
+| `visibility` | string (enum `KeyVisibility`) | Yes | — | Access scope — `Private`, `Shared`, `Public`, `Session` |
+| `value` | string | No | 0–2 GB | Value to store. Use structured formats (JSON, CSV) for complex payloads. |
+| `meta` | string | No | Max 8000 chars | Optional metadata annotation about the key entry |
+| `daysToLive` | integer | No* | -1 to int32 max | TTL in days (`-1` = no expiry). Mutually exclusive with `minutesToLive`. |
+| `minutesToLive` | integer | No* | 1 to int32 max | TTL in minutes. Mutually exclusive with `daysToLive`. |
+
+*Exactly one of `daysToLive` or `minutesToLive` is required.
 
 ```json
 {
-  "userId": 12345,
-  "visibility": "Private"
+  "key": "preferred-protocol",
+  "systemObject": "Mailbox",
+  "objectId": 147,
+  "visibility": "Public",
+  "value": "AS2",
+  "meta": "Set by integration team",
+  "daysToLive": 90
 }
 ```
 
 ## Response
 
-Returns the full key record, including the newly generated key string.
+Returns `true` in `data` when the entry was created or updated.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000004",
   "success": true,
-  "data": {
-    "keyId": 9003,
-    "userId": 12345,
-    "key": "ek_live_newkey987zyxwvu...",
-    "visibility": "Private",
-    "created": "2026-05-07T08:45:00Z"
-  }
+  "data": true
 }
 ```
 
-### Response Fields
-
-| Field | Type | Description |
-|---|---|---|
-| `keyId` | int | Unique identifier for the new key record |
-| `userId` | int | The user this key belongs to |
-| `key` | string | The newly generated API key string — save this now |
-| `visibility` | string | Scope of the key — see `KeyVisibility` enum |
-| `created` | datetime | UTC timestamp when the key was created |
-
 ## ENUMs
+
+### Objects
+
+Common values: `System`, `User`, `Network`, `Mailbox`, `ECGridID`, `Interconnect`, `Parcel`, `Interchange`, `CarbonCopy`, `CallBackEvent`, `AS2`, `Comm`, `GISB`. See [Appendix — ENUMs](../../appendix/enums.md) for the full list.
 
 ### KeyVisibility
 
-See [KeyVisibility in the Appendix](../../appendix/enums#keyvisibility) for the full list of values.
-
 | Value | Description |
 |---|---|
-| `Private` | Key is accessible only to the owning user |
-| `Shared` | Key is shared within the mailbox or network |
-| `Public` | Key is publicly accessible |
-| `Session` | Key is tied to a single session |
+| `Private` | Visible only to the owning user |
+| `Shared` | Shared within the mailbox or network |
+| `Public` | Readable by any authorized caller |
+| `Session` | Scoped to the current session |
 
 ## Code Examples
 
@@ -85,20 +90,25 @@ See [KeyVisibility in the Appendix](../../appendix/enums#keyvisibility) for the 
 curl -X POST "https://rest.ecgrid.io/v2/keys/create" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "userId": 12345, "visibility": "Private" }'
+  -d '{ "key": "preferred-protocol", "systemObject": "Mailbox", "objectId": 147, "visibility": "Public", "value": "AS2", "meta": "Set by integration team", "daysToLive": 90 }'
 ```
 
 </TabItem>
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — Create a new Private API key for a user and persist it to configuration
+// .NET 10 — Store a metadata key-value entry on a mailbox with a 90-day TTL
 using System.Net.Http.Json;
 
 var request = new
 {
-    userId = 12345,
-    visibility = "Private"
+    key = "preferred-protocol",
+    systemObject = "Mailbox",
+    objectId = 147L,
+    visibility = "Public",
+    value = "AS2",
+    meta = "Set by integration team",
+    daysToLive = 90
 };
 
 var response = await httpClient.PostAsJsonAsync(
@@ -107,11 +117,10 @@ var response = await httpClient.PostAsJsonAsync(
 
 response.EnsureSuccessStatusCode();
 
-var result = await response.Content.ReadFromJsonAsync<ApiResponse<KeyInfo>>();
+var result = await response.Content.ReadFromJsonAsync<ApiResponse<bool>>();
+Console.WriteLine($"Key stored: {result?.Data}");
 
-// Store result?.Data?.Key in a secrets manager or environment variable immediately.
-// It will not be returned in full by any subsequent API call.
-Console.WriteLine($"New key created — KeyId: {result?.Data?.KeyId}");
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -123,7 +132,7 @@ import java.net.http.*;
 
 String apiKey = System.getenv("ECGRID_API_KEY");
 
-String body = "{ \"userId\": 12345, \"visibility\": \"Private\" }";
+String body = "{ \"key\": \"preferred-protocol\", \"systemObject\": \"Mailbox\", \"objectId\": 147, \"visibility\": \"Public\", \"value\": \"AS2\", \"meta\": \"Set by integration team\", \"daysToLive\": 90 }";
 
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/keys/create"))
@@ -152,7 +161,15 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "userId": 12345, "visibility": "Private" }),
+  body: JSON.stringify({
+    key: "preferred-protocol",
+    systemObject: "Mailbox",
+    objectId: 147,
+    visibility: "Public",
+    value: "AS2",
+    meta: "Set by integration team",
+    daysToLive: 90
+  }),
 });
 
 const data = await response.json();
@@ -171,7 +188,15 @@ url = "https://rest.ecgrid.io/v2/keys/create"
 
 response = requests.post(
     url,
-    json={ "userId": 12345, "visibility": "Private" },
+    json={
+        "key": "preferred-protocol",
+        "systemObject": "Mailbox",
+        "objectId": 147,
+        "visibility": "Public",
+        "value": "AS2",
+        "meta": "Set by integration team",
+        "daysToLive": 90,
+    },
     headers=headers,
 )
 
@@ -184,8 +209,8 @@ print(response.json())
 
 ## See Also
 
-- [Get Key](./get-key)
-- [List Keys](./list-keys)
-- [Delete Key](./delete-key)
-- [Generate API Key (Users)](../users/generate-api-key)
-- [KeyVisibility Enum](../../appendix/enums#keyvisibility)
+- [Get Key](./get-key) — read a single metadata entry
+- [List Keys](./list-keys) — list every metadata entry on an object
+- [Delete Key](./delete-key) — remove a metadata entry
+- [Generate API Key (Users)](../users/generate-api-key) — API authentication credential management
+- [KeyVisibility Enum](../../appendix/enums#keyvisibility) · [Objects Enum](../../appendix/enums)
