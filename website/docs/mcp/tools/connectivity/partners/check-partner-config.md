@@ -94,5 +94,4 @@ Returns a health summary with individual check results and a plain-language `iss
 ## See Also
 
 - [get-partner-by-id](./get-partner-by-id.md) — view the raw relationship profile (contacts, AS2 IDs, references)
-- [test-partner-delivery](./test-partner-delivery.md) — actively send a test parcel to verify end-to-end delivery
 - [get-partner-document-counts](./get-partner-document-counts.md) — view EDI document volume to confirm traffic history

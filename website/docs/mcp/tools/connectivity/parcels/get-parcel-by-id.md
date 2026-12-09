@@ -121,6 +121,6 @@ Returns the parcel's identification, routing, current status, and the interchang
 
 ## See Also
 
-- [list-inbox-parcels](./list-inbox-parcels.md) — list inbound parcels by date range (coming soon)
-- [list-outbox-parcels](./list-outbox-parcels.md) — list outbound parcels by date range (coming soon)
-- [list-pending-inbox-parcels](./list-pending-inbox-parcels.md) — list parcels awaiting download (coming soon)
+- [list-inbox-parcels](./list-inbox-parcels.md) — list inbound parcels by date range
+- [list-outbox-parcels](./list-outbox-parcels.md) — list outbound parcels by date range
+- [list-pending-inbox-parcels](./list-pending-inbox-parcels.md) — list parcels awaiting download

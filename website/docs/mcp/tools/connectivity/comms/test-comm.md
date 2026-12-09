@@ -12,7 +12,7 @@ Tool: Claude Code (Anthropic)
 
 Actively self-test whether ECGrid can deliver to a customer's own configured communication channel (receive direction) by sending a throwaway test parcel from an ECGrid loopback test ID to the given ECGrid ID over that channel, then reading the parcel's delivery status. Use when the caller asks whether their own FTP or AS2 channel is "working", "receiving", or "reachable" — given the customer ECGrid ID and the channel type (`Ftp` or `As2`).
 
-To test delivery to another trading partner (not your own channel) use `connectivity_partner_test-partner-delivery`.
+To check interconnect configuration with a trading partner use `connectivity_partner_check-partner-config`.
 
 ## Tool Name
 

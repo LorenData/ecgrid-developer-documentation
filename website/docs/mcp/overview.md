@@ -8,6 +8,7 @@ AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: Initial MCP section overview - Greg Kolinski
 2026-07-20: Update auth/tool count for multi-credential model - Greg Kolinski
+2026-12-09: Update Products table to reflect live tools.json (56/6/19); Translation is no longer "coming soon" - Greg Kolinski
 */}
 
 # ECGrid MCP
@@ -34,9 +35,9 @@ One connection to `https://mcp.ecgrid.io/mcp` can carry credentials for multiple
 
 | Product | Auth Header | Credential | Tools |
 |---|---|---|---|
-| ECGrid Connectivity | `X-Connectivity-API-Key` | ECGrid API key | 37 tools across 13 categories |
-| GPA (DataSync) | `X-DataSync-API-Key` | GPA Personal Access Token (PAT) | 5 tools across 3 categories |
-| Translation | `X-Translation-API-Key` | Translation API key | Coming soon |
+| ECGrid Connectivity | `X-Connectivity-API-Key` | ECGrid API key | 56 tools across 13 categories |
+| GPA (DataSync) | `X-DataSync-API-Key` | GPA Personal Access Token (PAT) | 6 tools across 3 categories |
+| Translation (Simplify) | `X-Translation-API-Key` | Simplify Personal Access Token (PAT) | 19 tools across 7 categories |
 
 
 ## Who This Is For
