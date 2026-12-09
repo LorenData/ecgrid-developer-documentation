@@ -3,7 +3,8 @@ title: Login
 sidebar_position: 1
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST Auth login endpoint page created - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix request field name: `login` → `username` per LoginRequest schema (Swagger) and AuthController source - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -26,38 +27,35 @@ This endpoint does not require an `X-API-Key` or `Authorization` header — it i
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `login` | string | Yes | — | ECGrid username or login identifier |
-| `password` | string | Yes | — | Account password |
+| `username` | string | Yes | 1–128 chars | ECGrid login name (email address) |
+| `password` | string | Yes | 1–256 chars | ECGrid account password |
 
 ```json
 {
-  "login": "jsmith@example.com",
+  "username": "jsmith@example.com",
   "password": "Sup3r$ecret!"
 }
 ```
 
 ## Response
 
-Returns a JWT Bearer token along with its expiry time and the authenticated user's ID.
+Returns an access token (short-lived JWT), a refresh token (48h, single-use), the access-token expiry, and the server-side authentication latency. The payload is **not** wrapped in the standard ApiResponse envelope.
 
 ```json
 {
-  "success": true,
-  "data": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "expiresAt": "2026-05-07T18:30:00Z",
-    "userId": 4821
-  },
-  "errorCode": "",
-  "message": ""
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example-access-token",
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example-refresh-token",
+  "expires": "2026-06-02T15:00:00Z",
+  "responseTimeMs": 312
 }
 ```
 
 | Field | Type | Description |
 |---|---|---|
-| `token` | string | JWT Bearer token — pass as `Authorization: Bearer <token>` |
-| `expiresAt` | datetime (ISO 8601) | UTC timestamp when the token expires |
-| `userId` | integer | Internal ECGrid user ID for the authenticated account |
+| `accessToken` | string | Short-lived JWT access token — pass as `Authorization: Bearer <accessToken>` on subsequent calls |
+| `refreshToken` | string | Long-lived (48h) refresh token — use with [Refresh Token](./refresh-token.md) to obtain a new access token. Single-use — revoked on exchange. |
+| `expires` | datetime (ISO 8601 UTC) | Expiry time of the access token |
+| `responseTimeMs` | integer | Wall-clock latency of the ECGridOS SOAP authentication round-trip in ms |
 
 :::tip Prefer API Key for server-to-server integrations
 JWT tokens expire and require refresh. For long-running services or automated pipelines, use the `X-API-Key` header with a key obtained from [Generate API Key](../users/generate-api-key.md) instead.
@@ -72,7 +70,7 @@ JWT tokens expire and require refresh. For long-running services or automated pi
 curl -X POST "https://rest.ecgrid.io/v2/auth/login" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "login": "jsmith@example.com", "password": "Sup3r$ecret!" }'
+  -d '{ "username": "jsmith@example.com", "password": "Sup3r$ecret!" }'
 ```
 
 </TabItem>
@@ -86,21 +84,21 @@ var httpClient = httpClientFactory.CreateClient("ECGrid");
 
 var loginResponse = await httpClient.PostAsJsonAsync(
     "https://rest.ecgrid.io/v2/auth/login",
-    new { login = config["ECGrid:Login"], password = config["ECGrid:Password"] });
+    new { username = config["ECGrid:Login"], password = config["ECGrid:Password"] });
 
 loginResponse.EnsureSuccessStatusCode();
 
-var result = await loginResponse.Content.ReadFromJsonAsync<ApiResponse<LoginData>>();
+// Login returns the token pair directly — NOT wrapped in ApiResponse
+var tokens = await loginResponse.Content.ReadFromJsonAsync<LoginResponse>();
 
-if (result?.Success == true)
+if (tokens is not null)
 {
-    // Store token for use in subsequent requests
     httpClient.DefaultRequestHeaders.Authorization =
-        new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", result.Data.Token);
+        new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", tokens.AccessToken);
+    // Persist refreshToken somewhere safe for use before `expires`
 }
 
-record LoginData(string Token, DateTime ExpiresAt, int UserId);
-record ApiResponse<T>(bool Success, T? Data, string ErrorCode, string Message);
+record LoginResponse(string AccessToken, string RefreshToken, DateTime Expires, long ResponseTimeMs);
 ```
 
 </TabItem>
@@ -141,7 +139,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "login": "jsmith@example.com", "password": "Sup3r$ecret!" }),
+  body: JSON.stringify({ "username": "jsmith@example.com", "password": "Sup3r$ecret!" }),
 });
 
 const data = await response.json();
@@ -160,7 +158,7 @@ url = "https://rest.ecgrid.io/v2/auth/login"
 
 response = requests.post(
     url,
-    json={ "login": "jsmith@example.com", "password": "Sup3r$ecret!" },
+    json={ "username": "jsmith@example.com", "password": "Sup3r$ecret!" },
     headers=headers,
 )
 

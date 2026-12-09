@@ -3,14 +3,15 @@ title: Version
 sidebar_position: 6
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST Auth version endpoint page created - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix response shape — returns `{rest, ecgridOs}` directly (NOT wrapped in ApiResponse envelope) per VersionResponse schema - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Version
 
-Returns the current ECGrid REST API version string. No authentication is required, making this endpoint useful for connectivity testing and health checks.
+Returns the ECGrid REST API and ECGridOS backend version strings. No authentication is required, making this endpoint useful for connectivity testing, health checks, and confirming which build the caller is talking to.
 
 ## Endpoint
 
@@ -24,22 +25,19 @@ This endpoint does not require an `X-API-Key` or `Authorization` header. It is s
 
 ## Response
 
-Returns the API version as a string.
+Returns `rest` (REST API version + build) and `ecgridOs` (SOAP backend version). The payload is **not** wrapped in the standard ApiResponse envelope.
 
 ```json
 {
-  "success": true,
-  "data": {
-    "version": "2.6"
-  },
-  "errorCode": "",
-  "message": ""
+  "rest": "v2.6 (Build 1042)",
+  "ecgridOs": "4.1.0.2024"
 }
 ```
 
 | Field | Type | Description |
 |---|---|---|
-| `version` | string | The current REST API version (e.g., `"2.6"`) |
+| `rest` | string | REST API version and build string |
+| `ecgridOs` | string | ECGridOS SOAP backend version string (or `Unknown` if that lookup failed) |
 
 ## Code Examples
 
@@ -62,19 +60,18 @@ using System.Net.Http.Json;
 /// Fetches the API version as a lightweight connectivity and health check.
 /// No authentication header needed.
 /// </summary>
-async Task<string?> GetApiVersionAsync(HttpClient httpClient)
+async Task<VersionInfo?> GetApiVersionAsync(HttpClient httpClient)
 {
     var response = await httpClient.GetAsync(
         "https://rest.ecgrid.io/v2/auth/version");
 
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ApiResponse<VersionData>>();
-    return result?.Data?.Version;
+    // Version returns the shape directly — NOT wrapped in ApiResponse
+    return await response.Content.ReadFromJsonAsync<VersionInfo>();
 }
 
-record VersionData(string Version);
-record ApiResponse<T>(bool Success, T? Data, string ErrorCode, string Message);
+record VersionInfo(string Rest, string EcgridOs);
 ```
 
 </TabItem>

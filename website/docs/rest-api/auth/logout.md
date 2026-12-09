@@ -3,7 +3,8 @@ title: Logout
 sidebar_position: 3
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST Auth logout endpoint page created - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Remove invalid request-body JSON from code examples (endpoint takes no body); correct response shape to {success: true} - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -24,14 +25,11 @@ No request body is required. The session is identified from the `Authorization` 
 
 ## Response
 
-Returns a success confirmation. After a successful logout, the token or session used to make this call is no longer valid.
+Returns `{ "success": true }` when the session was terminated. After a successful logout, the Bearer token (if used) is blacklisted until its natural expiry; it will be rejected on any subsequent call.
 
 ```json
 {
-  "success": true,
-  "data": null,
-  "errorCode": "",
-  "message": "Session terminated."
+  "success": true
 }
 ```
 
@@ -46,9 +44,7 @@ After calling logout, any subsequent requests using the same token will receive 
 
 ```bash
 curl -X POST "https://rest.ecgrid.io/v2/auth/logout" \
-  -H "X-API-Key: $ECGRID_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{ "success": true, "data": null, "errorCode": "", "message": "Session terminated." }'
+  -H "X-API-Key: $ECGRID_API_KEY"
 ```
 
 </TabItem>
@@ -83,13 +79,10 @@ import java.net.http.*;
 
 String apiKey = System.getenv("ECGRID_API_KEY");
 
-String body = "{ \"success\": true, \"data\": null, \"errorCode\": \"\", \"message\": \"Session terminated.\" }";
-
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/auth/logout"))
     .header("X-API-Key", apiKey)
-    .header("Content-Type", "application/json")
-    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .POST(HttpRequest.BodyPublishers.noBody())
     .build();
 
 HttpClient client = HttpClient.newHttpClient();
@@ -108,11 +101,7 @@ const url = 'https://rest.ecgrid.io/v2/auth/logout';
 
 const response = await fetch(url, {
   method: 'POST',
-  headers: {
-    'X-API-Key': apiKey,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({ "success": true, "data": null, "errorCode": "", "message": "Session terminated." }),
+  headers: { 'X-API-Key': apiKey },
 });
 
 const data = await response.json();
@@ -129,11 +118,7 @@ api_key = os.environ["ECGRID_API_KEY"]
 headers = {"X-API-Key": api_key}
 url = "https://rest.ecgrid.io/v2/auth/logout"
 
-response = requests.post(
-    url,
-    json={ "success": true, "data": null, "errorCode": "", "message": "Session terminated." },
-    headers=headers,
-)
+response = requests.post(url, headers=headers)
 
 response.raise_for_status()
 print(response.json())

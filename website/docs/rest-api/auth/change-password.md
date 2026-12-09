@@ -3,7 +3,8 @@ title: Change Password
 sidebar_position: 5
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST Auth change-password endpoint page created - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Fix request field: `currentPassword` → `oldPassword` per AuthPasswordRequest schema; update response envelope to match actual AuthUpdatePasswordResponse (httpStatus/traceId/success/data boolean) - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -22,8 +23,8 @@ PUT /v2/auth/password
 
 | Field | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `currentPassword` | string | Yes | Must match the current password on file | The user's existing password |
-| `newPassword` | string | Yes | See password policy below | The desired new password |
+| `oldPassword` | string | Yes | Max 120 chars; must satisfy password policy | The user's existing password |
+| `newPassword` | string | Yes | Max 120 chars; must satisfy password policy | The desired new password |
 
 **Password policy:** `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$`
 
@@ -31,23 +32,32 @@ The new password must contain at least one lowercase letter, one uppercase lette
 
 ```json
 {
-  "currentPassword": "OldP@ssword1",
+  "oldPassword": "OldP@ssword1",
   "newPassword": "NewP@ssword2!"
 }
 ```
 
 ## Response
 
-Returns a success confirmation when the password has been updated.
+Returns `true` in the `data` field when the password was successfully updated. Wrapped in the standard ApiResponse envelope.
 
 ```json
 {
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000003",
   "success": true,
-  "data": null,
-  "errorCode": "",
-  "message": "Password updated successfully."
+  "data": true
 }
 ```
+
+| Field | Type | Description |
+|---|---|---|
+| `httpStatus` | integer | HTTP status code mirrored into the body |
+| `message` | string \| null | Optional message; empty on routine success |
+| `traceId` | string \| null | Trace identifier correlating with the ASP.NET `TraceIdentifier` — quote this when contacting support |
+| `success` | boolean | True when the update completed successfully |
+| `data` | boolean | `true` when the password was updated |
 
 :::caution Active sessions
 Changing your password does not automatically invalidate existing active tokens. If you suspect a credential compromise, call [Logout](./logout.md) after changing the password to terminate the current session, and consider resetting all sessions via [Reset Sessions](../users/reset-sessions.md).
@@ -62,7 +72,7 @@ Changing your password does not automatically invalidate existing active tokens.
 curl -X PUT "https://rest.ecgrid.io/v2/auth/password" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "currentPassword": "OldP@ssword1", "newPassword": "NewP@ssword2!" }'
+  -d '{ "oldPassword": "OldP@ss1!", "newPassword": "NewP@ss2!" }'
 ```
 
 </TabItem>
@@ -76,24 +86,24 @@ using System.Net.Http.Json;
 /// Changes the current user's password. Loads credentials from configuration,
 /// never from hardcoded strings.
 /// </summary>
-async Task ChangePasswordAsync(HttpClient httpClient, string currentPassword, string newPassword)
+async Task ChangePasswordAsync(HttpClient httpClient, string oldPassword, string newPassword)
 {
     var response = await httpClient.PutAsJsonAsync(
         "https://rest.ecgrid.io/v2/auth/password",
-        new { currentPassword, newPassword });
+        new { oldPassword, newPassword });
 
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ApiResponse<object>>();
+    var result = await response.Content.ReadFromJsonAsync<ApiResponse<bool>>();
 
-    if (result?.Success != true)
+    if (result?.Success != true || result.Data != true)
     {
         throw new InvalidOperationException(
-            $"Password change failed: {result?.Message} ({result?.ErrorCode})");
+            $"Password change failed: {result?.Message} (trace {result?.TraceId})");
     }
 }
 
-record ApiResponse<T>(bool Success, T? Data, string ErrorCode, string Message);
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -134,7 +144,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "currentPassword": "OldP@ssword1", "newPassword": "NewP@ssword2!" }),
+  body: JSON.stringify({ "oldPassword": "OldP@ss1!", "newPassword": "NewP@ss2!" }),
 });
 
 const data = await response.json();
@@ -153,7 +163,7 @@ url = "https://rest.ecgrid.io/v2/auth/password"
 
 response = requests.put(
     url,
-    json={ "currentPassword": "OldP@ssword1", "newPassword": "NewP@ssword2!" },
+    json={ "oldPassword": "OldP@ss1!", "newPassword": "NewP@ss2!" },
     headers=headers,
 )
 

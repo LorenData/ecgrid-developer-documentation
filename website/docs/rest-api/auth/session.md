@@ -3,14 +3,17 @@ title: Session
 sidebar_position: 4
 ---
 {/* AI Attribution — Loren Data AI Use Policy §8.2 | Tool: Claude Code (Anthropic) | 2026-05-07: REST Auth session endpoint page created - Greg Kolinski
-    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski */}
+    2026-05-07: Add multi-language code tabs (cURL, C#, Java, Node.js, Python) - Greg Kolinski
+    2026-12-09: Correct endpoint purpose (session activity log, NOT current-session inspector); add required `maxRecords` body; fix response fields (sessionID, loginName, loginDateTime, lastActivity); remove invalid request-body JSON from examples - Greg Kolinski */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Session
 
-Retrieve information about the currently authenticated session, including the user identity, network and mailbox context, and token expiry.
+Returns the ECGridOS session activity log for the authenticated caller's API key. Each entry describes a session event (login, logout, API call) with timestamp and metadata — useful for auditing API key usage or diagnosing authentication issues.
+
+**This endpoint is the session audit log, not a current-session inspector.** To check which user the current token represents, use [Get Me](../users/get-me.md).
 
 ## Endpoint
 
@@ -20,55 +23,45 @@ POST /v2/auth/session
 
 ## Request Body
 
-No request body is required. Session details are resolved from the `Authorization` or `X-API-Key` header.
-
-## Response
-
-Returns the session context for the currently authenticated principal.
+| Field | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `maxRecords` | integer | Yes | — | Maximum number of session log entries to return. Larger values return more history but may increase response time. |
 
 ```json
 {
+  "maxRecords": 50
+}
+```
+
+## Response
+
+Returns the ECGridOS session log record. Wrapped in the standard ApiResponse envelope.
+
+```json
+{
+  "httpStatus": 200,
+  "message": "",
+  "traceId": "0HN7K2A1B3C:00000002",
   "success": true,
   "data": {
-    "userId": 4821,
-    "login": "jsmith@example.com",
-    "networkId": 1,
-    "mailboxId": 101,
-    "authLevel": "MailboxAdmin",
-    "expiresAt": "2026-05-07T18:30:00Z"
-  },
-  "errorCode": "",
-  "message": ""
+    "sessionID": "abc123xyz",
+    "loginName": "developer@example-company.com",
+    "loginDateTime": "2026-06-02T14:00:00Z",
+    "lastActivity": "2026-06-02T14:45:00Z"
+  }
 }
 ```
 
 | Field | Type | Description |
 |---|---|---|
-| `userId` | integer | Internal ECGrid user ID |
-| `login` | string | Username / login identifier |
-| `networkId` | integer | ECGrid network ID the user belongs to |
-| `mailboxId` | integer | Primary mailbox ID associated with the session |
-| `authLevel` | string | Current authorization level — see `AuthLevel` ENUM below |
-| `expiresAt` | datetime (ISO 8601) | UTC expiry time of the current token or session |
-
-## ENUMs
-
-### AuthLevel
-
-| Value | Description |
-|---|---|
-| `NoChange` | No change to current level |
-| `Root` | System root access |
-| `TechOps` | Technical operations |
-| `NetOps` | Network operations |
-| `NetworkAdmin` | Full network administration |
-| `NetworkUser` | Standard network user |
-| `MailboxAdmin` | Full mailbox administration |
-| `MailboxUser` | Standard mailbox user |
-| `TPUser` | Trading partner user |
-| `General` | General read-only access |
-
-See [Appendix — ENUMs](../../appendix/enums.md) for the full `AuthLevel` reference.
+| `httpStatus` | integer | HTTP status code mirrored into the body |
+| `message` | string \| null | Optional message; empty on routine success |
+| `traceId` | string \| null | Trace identifier for support correlation |
+| `success` | boolean | True when the lookup completed successfully |
+| `data.sessionID` | string | ECGridOS session identifier |
+| `data.loginName` | string | Login name associated with the session |
+| `data.loginDateTime` | datetime (ISO 8601 UTC) | When the session was established |
+| `data.lastActivity` | datetime (ISO 8601 UTC) | Most recent activity timestamp on the session |
 
 ## Code Examples
 
@@ -79,40 +72,38 @@ See [Appendix — ENUMs](../../appendix/enums.md) for the full `AuthLevel` refer
 curl -X POST "https://rest.ecgrid.io/v2/auth/session" \
   -H "X-API-Key: $ECGRID_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "success": true, "data": { "userId": 4821, "login": "jsmith@example.com", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin", "expiresAt": "2026-05-07T18:30:00Z" }, "errorCode": "", "message": "" }'
+  -d '{ "maxRecords": 50 }'
 ```
 
 </TabItem>
 <TabItem value="csharp" label="C#">
 
 ```csharp
-// .NET 10 — Retrieve and inspect the current session
+// .NET 10 — Fetch the session activity log for the current API key
 using System.Net.Http.Json;
 
 /// <summary>
-/// Fetches the current session details to verify authentication and check the auth level.
+/// Fetches up to `maxRecords` session log entries for auditing or diagnostics.
 /// </summary>
-async Task<SessionData?> GetSessionAsync(HttpClient httpClient)
+async Task<SessionLogInfo?> GetSessionLogAsync(HttpClient httpClient, int maxRecords = 50)
 {
-    var response = await httpClient.PostAsync(
+    var response = await httpClient.PostAsJsonAsync(
         "https://rest.ecgrid.io/v2/auth/session",
-        content: null);
+        new { maxRecords });
 
     response.EnsureSuccessStatusCode();
 
-    var result = await response.Content.ReadFromJsonAsync<ApiResponse<SessionData>>();
+    var result = await response.Content.ReadFromJsonAsync<ApiResponse<SessionLogInfo>>();
     return result?.Data;
 }
 
-record SessionData(
-    int UserId,
-    string Login,
-    int NetworkId,
-    int MailboxId,
-    string AuthLevel,
-    DateTime ExpiresAt);
+record SessionLogInfo(
+    string SessionID,
+    string LoginName,
+    DateTime LoginDateTime,
+    DateTime LastActivity);
 
-record ApiResponse<T>(bool Success, T? Data, string ErrorCode, string Message);
+record ApiResponse<T>(int HttpStatus, string? Message, string? TraceId, bool Success, T? Data);
 ```
 
 </TabItem>
@@ -124,7 +115,7 @@ import java.net.http.*;
 
 String apiKey = System.getenv("ECGRID_API_KEY");
 
-String body = "{ \"success\": true, \"data\": { \"userId\": 4821, \"login\": \"jsmith@example.com\", \"networkId\": 1, \"mailboxId\": 101, \"authLevel\": \"MailboxAdmin\", \"expiresAt\": \"2026-05-07T18:30:00Z\" }, \"errorCode\": \"\", \"message\": \"\" }";
+String body = "{ \"maxRecords\": 50 }";
 
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://rest.ecgrid.io/v2/auth/session"))
@@ -153,7 +144,7 @@ const response = await fetch(url, {
     'X-API-Key': apiKey,
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ "success": true, "data": { "userId": 4821, "login": "jsmith@example.com", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin", "expiresAt": "2026-05-07T18:30:00Z" }, "errorCode": "", "message": "" }),
+  body: JSON.stringify({ "maxRecords": 50 }),
 });
 
 const data = await response.json();
@@ -172,7 +163,7 @@ url = "https://rest.ecgrid.io/v2/auth/session"
 
 response = requests.post(
     url,
-    json={ "success": true, "data": { "userId": 4821, "login": "jsmith@example.com", "networkId": 1, "mailboxId": 101, "authLevel": "MailboxAdmin", "expiresAt": "2026-05-07T18:30:00Z" }, "errorCode": "", "message": "" },
+    json={ "maxRecords": 50 },
     headers=headers,
 )
 
