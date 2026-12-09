@@ -7,6 +7,7 @@ sidebar_position: 2
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: get-callback-queue-by-id tool reference - Greg Kolinski
+2026-12-09: Fix callBackQueueId minimum from >= 0 to >= 1 to match schema - Greg Kolinski
 */}
 
 # get-callback-queue-by-id
@@ -27,7 +28,7 @@ Any (scoped to caller's APIKey)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.callBackQueueId` | integer | Yes | The numeric callback-QUEUE entry ID — the internal int64 primary key of a single delivery attempt. Non-negative integer &gt;= 0. Example: 99001. This is the `callBackQueueId` returned by `list-callback-queue` or the `queue` array of `get-callback-event-by-id`, NOT a `callBackEventId`. Values below 0 are rejected as VALIDATION_ERROR. |
+| `request.callBackQueueId` | integer | Yes | The numeric callback-QUEUE entry ID — the internal int64 primary key of a single delivery attempt. Positive integer >= 1. Example: 99001. This is the `callBackQueueId` returned by `list-callback-queue` or the `queue` array of `get-callback-event-by-id`, NOT a `callBackEventId`. Values &lt; 1 are rejected as VALIDATION_ERROR. |
 
 ## Response
 

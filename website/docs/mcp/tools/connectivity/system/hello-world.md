@@ -6,6 +6,7 @@ title: hello-world
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: hello-world tool reference - Greg Kolinski
+2026-12-09: Lift missing semantics from tools.json spec (request.name required-present, null opt-out) - Greg Kolinski
 */}
 
 # hello-world
@@ -24,7 +25,7 @@ Any
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.name` | string \| null | No | Optional display name; falls back to the caller's loginName. Max 256 characters. |
+| `request.name` | string \| null | Yes | Optional display name; falls back to the caller's loginName. Max 256 characters. The `name` key itself MUST be present in the request — pass `null` if no name is provided. |
 
 ## Response
 

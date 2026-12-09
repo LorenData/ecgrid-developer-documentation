@@ -6,6 +6,7 @@ title: list-partners
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: list-partners tool reference - Greg Kolinski
+2026-12-09: Lift missing semantics from tools.json spec (3-path routing matrix, asymmetric anchor, mailbox shortcut, known limitation, schema-required) - Greg Kolinski
 */}
 
 # list-partners
@@ -22,18 +23,44 @@ List ECGrid interconnects (trading-partner relationships), scoped to what the ca
 
 Any (scoped to caller's APIKey)
 
+## Routing matrix
+
+This tool maps to three distinct backend SOAP calls depending on which fields are supplied. Picking the wrong combination silently changes the result — understanding the routing is essential to getting correct output.
+
+| Path | Backend call | Triggered when | Notes |
+|---|---|---|---|
+| **PATH A** | `InterconnectListByECGridIDAsync` | BOTH `ecgridId1` AND `ecgridId2` are concrete IDs AND `status` is omitted or `NoStatusChange` | Returns ALL partnerships between those two IDs regardless of status. `status` is silently ignored by this SOAP method — do NOT rely on a status filter on PATH A. |
+| **PATH B** | `InterconnectListByStatus[Ex]` | `status` is a real value (not `NoStatusChange`) AND `ecgridId1` is a concrete ID (>= 1) | The tool suppresses `ecgridId2` from the backend request so the status branch is used; `ecgridId1` becomes the anchor passed to the SOAP call. If `ecgridId2` is also concrete, a client-side post-filter checks both TP1 and TP2 sides. This path correctly returns Terminated-status records. Adding `networkId` / `mailboxId` scopes to `InterconnectListByStatusEx`. |
+| **PATH C** | `InterconnectListByStatus[Ex]` | Both ECGrid IDs are absent / `-1`, regardless of status | Returns all visible interconnects with the given status. `NoStatusChange` (or omitting `status`) returns every interconnect regardless of status. Adding `networkId` / `mailboxId` scopes to `InterconnectListByStatusEx`. |
+
+### Choosing the right call
+
+- All partnerships between two specific IDs, any status → `ecgridId1` + `ecgridId2`, omit `status` (PATH A).
+- All partnerships for one ID (your own ECGrid ID), any status → `ecgridId1` only, omit `status` (PATH C with ECGridID anchor).
+- All partnerships for any ECGrid ID (reliable) → set `mailboxId` to the owning mailbox, omit ECGrid-ID fields (PATH C via StatusEx).
+- Partnerships for one ID filtered by status → `ecgridId1` + explicit `status`, omit `ecgridId2` (PATH B).
+- Partnerships between two IDs filtered by status → `ecgridId1` + `ecgridId2` + explicit `status` (PATH B with post-filter).
+- All pending/active/etc. across a mailbox → `mailboxId` + `status` (PATH C via StatusEx).
+- All interconnects visible to the API key → omit everything (PATH C, `NoStatusChange` default).
+
+> ⚠️ **KNOWN LIMITATION — single-ID anchor:** When a single `ecgridId1` anchor is supplied (without a pair), the underlying SOAP call only indexes IDs belonging to the calling account. Externally-owned ECGrid IDs used as anchors may return `count: 0` even when real partnerships exist. The same limitation applies in PATH B. `mailboxId` scoping (PATH C via StatusEx) is authoritative and does NOT have this restriction — prefer it when possible. Additionally on PATH A, ECGridOS may exclude partnerships where the anchor ID (`ecgridId1`) has a Terminated status; if you need Terminated-status records for a specific ID, use PATH B instead.
+
+> ⚠️ **ASYMMETRIC ANCHOR:** `ecgridId1` is the anchor in all paths. Placing your target ID only in `ecgridId2` does NOT work — it must go in `ecgridId1`. Use `-1` on the OTHER side to mean "any partner".
+
+> 📝 **MAILBOX SHORTCUT:** To list all trading partners of a mailbox, set `mailboxId` and omit the ECGrid-ID fields. A concrete `mailboxId` without `networkId` resolves the owning network automatically; a `mailboxId` that matches no mailbox surfaces as NOT_FOUND.
+
 ## Parameters
 
-All parameters are optional, but at least a `mailboxId` or `networkId` is recommended to scope results. Calling with no parameters returns every interconnect visible to the APIKey.
+All six properties listed below are schema-required — the key MUST appear in the JSON payload — but each accepts `null` to opt out of that filter. Calling with every field set to `null` returns every interconnect visible to the APIKey.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.mailboxId` | integer \| null | No | Restrict results to one mailbox. A concrete value (>= 1) works without `networkId` — the tool resolves the owning network automatically. Sentinels: `-1` = any mailbox, `0` = the network's root mailbox. A `mailboxId` matching no mailbox surfaces as NOT_FOUND. |
-| `request.networkId` | integer \| null | No | Restrict results to one ECGrid network. Sentinel: `-1` = any network. Only meaningful when combined with `status`; pass `networkId` explicitly to skip the mailbox-based network lookup. |
-| `request.status` | string \| null | No | Filter by interconnect status. Defaults to `NoStatusChange` when omitted — a bare call lists every visible interconnect regardless of status. Allowed values: `Pending`, `Completed`, `Canceled`, `Delayed`, `Problem`, `AuthorizationRequired`, `NoStatusChange`. Unknown values are rejected as VALIDATION_ERROR. |
-| `request.ecgridId1` | integer \| null | No | Optional ECGrid ID #1 in an interconnect pair filter. Omit unless filtering by a specific pair — do not send `-1`. Supply a concrete (>= 1) value to activate pair filtering; use `-1` on the other side to mean "any". When neither side is concrete, pair filtering is dropped and the search falls back to status/mailbox scoping. |
-| `request.ecgridId2` | integer \| null | No | Optional ECGrid ID #2 in an interconnect pair filter. Same rules as `ecgridId1`. |
-| `request.maxDays` | integer \| null | No | Traffic-recency window in days. `-1` = no limit (default when omitted). A positive N looks back N days and returns only interconnects with traffic within that window. Pass a positive N to restrict by recency. Only meaningful when combined with `status`. |
+| `request.ecgridId1` | integer \| null | Yes | ECGrid ID #1 in an interconnect pair filter — the ANCHOR side. The backend routes on `ecgridId1` as the anchor: if you want to filter by one specific ECGrid ID it MUST go here, not in `ecgridId2`. Pass `null` to skip this filter — do NOT send `-1` as a value. Supply a concrete (>= 1) value to activate pair filtering; set `ecgridId2` to `-1` or `null` to mean "any partner". |
+| `request.ecgridId2` | integer \| null | Yes | ECGrid ID #2 in an interconnect pair filter — the SECONDARY side only. A concrete value here is only meaningful when `ecgridId1` is also concrete (filtering for the exact pair). Pass `null` to skip this filter. Set to `-1` to mean "any" on this side when `ecgridId1` holds the anchor ID. |
+| `request.status` | string \| null | Yes | Filter by interconnect status. Pass `null` to skip this filter (treated as `NoStatusChange` — list every visible interconnect regardless of status). Allowed values: `Pending`, `Completed`, `Canceled`, `Delayed`, `Problem`, `AuthorizationRequired`, `NoStatusChange`. Unknown values are rejected as VALIDATION_ERROR. Routing impact: see Routing matrix above. |
+| `request.networkId` | integer \| null | Yes | Restrict results to one ECGrid network. Pass `null` to skip this filter. Sentinel: `-1` = any network. Only meaningful when combined with `status`; ignored otherwise. |
+| `request.mailboxId` | integer \| null | Yes | Restrict results to one mailbox. Pass `null` to skip this filter. A concrete value (>= 1) works without `networkId` — the tool resolves the owning network automatically. Sentinels: `-1` = any mailbox, `0` = the network's root mailbox. The `-1` / `0` sentinels still require `networkId` to be meaningful. A `mailboxId` matching no mailbox surfaces as NOT_FOUND. |
+| `request.maxDays` | integer \| null | Yes | Traffic-recency window in days. Pass `null` to skip this filter — the tool sends `-1` (no limit), NOT the backend's built-in 30-day default, so a bare call also surfaces older / idle interconnects. A positive N looks back N days and returns only interconnects with traffic within that window. Only meaningful when combined with `status`. |
 
 ## Response
 

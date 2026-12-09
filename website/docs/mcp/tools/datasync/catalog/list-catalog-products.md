@@ -7,6 +7,7 @@ sidebar_position: 3
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-20: datasync_catalog_list-products tool reference - Greg Kolinski
+2026-12-09: Lift missing semantics from tools.json spec (variants array + variantCount per product row) - Greg Kolinski
 */}
 
 # list-catalog-products
@@ -47,7 +48,7 @@ Company-scoped callers are auto-scoped. Host / NetworkAdmin callers must pass `c
 
 ## Response
 
-Returns a page of products plus pagination totals.
+Returns a page of products plus pagination totals. Every product row carries a `variants` array of compact rows plus a `variantCount` integer. Each variant row includes variant id, SKU, UPC, NRF colour code, NRF size code, and stock. An empty array means the product genuinely has no variants. Variant pricing and option names are omitted here — call [get-product-details](../product/get-product-details.md) with the product's id for those.
 
 ```json
 {
@@ -62,11 +63,54 @@ Returns a page of products plus pagination totals.
       "productCategoryGlobal": "Apparel",
       "price": 29.99,
       "currencyCodeIso": "USD",
-      "availableQuantity": 500
+      "availableQuantity": 500,
+      "variantCount": 2,
+      "variants": [
+        {
+          "id": "e5f6a7b8-c9d0-1234-efab-345678901234",
+          "sku": "SKU-POLO-M-BLU-S",
+          "upc": "012345678905",
+          "nrfColorCode": "162",
+          "nrfSizeCode": "SML",
+          "availableQuantity": 120
+        },
+        {
+          "id": "f6a7b8c9-d0e1-2345-fabc-456789012345",
+          "sku": "SKU-POLO-M-BLU-M",
+          "upc": "012345678912",
+          "nrfColorCode": "162",
+          "nrfSizeCode": "MED",
+          "availableQuantity": 380
+        }
+      ]
     }
   ]
 }
 ```
+
+## Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `totalCount` | integer | Total number of products in the catalog matching the filter |
+| `totalPages` | integer | Total pages at the requested page size |
+| `products` | array | Page of product records |
+| `products[].id` | string | Product GUID — use as `productId` in [get-product-details](../product/get-product-details.md) |
+| `products[].name` | string | Product name |
+| `products[].skuInternalIdentifier` | string | Internal SKU identifier |
+| `products[].status` | string | Lifecycle status: Active, Draft, or Archived |
+| `products[].productCategoryGlobal` | string | Global product-category code |
+| `products[].price` | number | Selling price |
+| `products[].currencyCodeIso` | string | ISO currency code (e.g. USD) |
+| `products[].availableQuantity` | integer | Current available stock quantity |
+| `products[].variantCount` | integer | Number of variants for this product (`0` when the product has no variants) |
+| `products[].variants` | array | Compact variant rows for this product; may be empty. Variant pricing and option names are excluded — use [get-product-details](../product/get-product-details.md) for those. |
+| `products[].variants[].id` | string | Variant GUID |
+| `products[].variants[].sku` | string | Variant SKU |
+| `products[].variants[].upc` | string | Variant UPC / GTIN |
+| `products[].variants[].nrfColorCode` | string | NRF standard colour code |
+| `products[].variants[].nrfSizeCode` | string | NRF standard size code |
+| `products[].variants[].availableQuantity` | integer | Current available stock for this variant |
 
 ## Example Call
 

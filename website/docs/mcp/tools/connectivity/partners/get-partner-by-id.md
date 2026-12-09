@@ -6,6 +6,7 @@ title: get-partner-by-id
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: get-partner-by-id tool reference - Greg Kolinski
+2026-12-09: Fix parameter name — schema property is `interconnectId`, not `partnerId` (would fail validation as previously written) - Greg Kolinski
 */}
 
 # get-partner-by-id
@@ -26,7 +27,7 @@ Any (scoped to caller's APIKey)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `request.partnerId` | integer | Yes | The numeric interconnect (trading-partner) ID. Positive integer >= 1. Example: 12345. Same value as `InterconnectIDInfo.interconnectId` returned by list calls. |
+| `request.interconnectId` | integer | Yes | The numeric interconnect (trading-partner) ID. Positive integer >= 1. Example: 12345. Same value as `InterconnectIDInfo.interconnectId` returned by list calls. |
 
 ## Response
 
@@ -118,7 +119,7 @@ When this tool is called from Claude Desktop or Claude.ai, the response includes
   "params": {
     "name": "connectivity_partner_get-partner-by-id",
     "arguments": {
-      "request": { "partnerId": 12345 }
+      "request": { "interconnectId": 12345 }
     }
   }
 }

@@ -6,11 +6,14 @@ title: get-user-by-login
 AI Attribution — Loren Data AI Use Policy §8.2
 Tool: Claude Code (Anthropic)
 2026-07-06: get-user-by-login tool reference - Greg Kolinski
+2026-12-09: Lift missing semantics from tools.json spec (EXACT MATCH ONLY — no wildcards) - Greg Kolinski
 */}
 
 # get-user-by-login
 
 Look up a single ECGrid user by their login name or email address. Use when the caller has a textual identifier (most ECGrid logins ARE full email addresses, e.g. `jane.smith@example.com`). Returns the same profile shape as `connectivity_user_get-user-by-id`. Returns NOT_FOUND when no user matches; VALIDATION_ERROR when the input contains control characters, null bytes, or injection characters (`< > { } ' " ; \`) — those are rejected before the backend is called. Results are limited to the caller's APIKey scope. If you only have a numeric ID use `connectivity_user_get-user-by-id`; for substring / partial-match discovery use `connectivity_user_list-users` with `name`.
+
+**EXACT MATCH ONLY** — this tool performs a case-insensitive exact lookup. No wildcards of any kind are supported: neither `%` (SQL LIKE) nor `*` (glob) wildcards work here — they are treated as literal characters and will return NOT_FOUND rather than matching results. For substring / partial-match discovery use [list-users](./list-users.md) with the `name` filter, or [find-edi-ids](../ecgrid-ids/find-edi-ids.md) for wildcard searches over EDI identifiers.
 
 ## Tool Name
 
